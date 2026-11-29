@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071B20">
+<meta name="description" content="Learn the introduction to the normal distribution, probability, mean, standard deviation and the empirical rule with interactive EduNova diagrams.">
+<title>EduNova | Introduction to the Normal Distribution</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+  --ocean:#398C83;--ocean-dark:#286D65;--ocean-light:#80B8AE;
+  --mist:#E5F2EF;--mist-2:#F1F7F5;--ink:#10191B;--muted:#657477;
+  --black:#071B20;--line:#DCE6E4;--white:#fff;
+  --shadow:0 16px 42px rgba(7,27,32,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{font-family:"DM Sans",sans-serif;background:#F6F8F7;color:var(--ink);line-height:1.75}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+nav{height:78px;background:var(--black);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(128,184,174,.15)}
+.logo{font-family:"Playfair Display",serif;font-size:28px;font-weight:700;letter-spacing:.4px;white-space:nowrap}
+.logo span{color:#80B8AE}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:13px;font-weight:800;letter-spacing:1.2px;color:#EAF4F2;transition:.25s}
+.nav-links a:hover{color:#80B8AE}
+.hero{min-height:510px;background:var(--black);color:#fff;position:relative;overflow:hidden;display:flex;align-items:center;padding:82px 7% 95px;isolation:isolate}
+.hero:before{content:"";position:absolute;width:620px;height:620px;border:1px solid rgba(128,184,174,.17);border-radius:50%;right:-95px;top:-190px;z-index:-1;animation:orbit 18s linear infinite}
+.hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(128,184,174,.13);border-radius:50%;right:0;top:-100px;z-index:-1;animation:orbit 24s linear infinite reverse}
+.hero-glow{position:absolute;width:520px;height:520px;right:5%;top:-40px;border-radius:50%;background:radial-gradient(circle,rgba(57,140,131,.24),rgba(57,140,131,0) 68%);filter:blur(8px);animation:pulse 6s ease-in-out infinite}
+.hero-wave{position:absolute;left:48%;right:-10%;bottom:-120px;height:260px;border:1px solid rgba(128,184,174,.2);border-radius:50%;transform:rotate(-12deg);box-shadow:0 -15px 0 -14px rgba(128,184,174,.16),0 -31px 0 -30px rgba(128,184,174,.13),0 -47px 0 -46px rgba(128,184,174,.1);animation:wave 8s ease-in-out infinite}
+.hero-symbol{position:absolute;right:13%;top:100px;color:rgba(128,184,174,.12);font-family:"Playfair Display",serif;font-size:clamp(120px,20vw,260px);line-height:1;transform:rotate(-9deg);animation:float 7s ease-in-out infinite;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:850px}
+.eyebrow{color:#80B8AE;font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(45px,7vw,78px);line-height:1.08;letter-spacing:-1.4px;margin-bottom:24px;max-width:820px}
+.hero h1 span{color:#80B8AE}
+.hero p{max-width:690px;color:#C7D8D5;font-size:18px;line-height:1.8}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-meta span{border:1px solid rgba(128,184,174,.3);background:rgba(57,140,131,.12);padding:8px 13px;border-radius:30px;color:#D7E9E5;font-size:12px;font-weight:700;letter-spacing:.5px}
+main{max-width:1160px;margin:0 auto;padding:78px 28px 90px}
+.section{margin-bottom:88px}
+.section-kicker{color:var(--ocean-dark);font-size:12px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;margin-bottom:12px}
+.section h2{font-family:"Playfair Display",serif;font-size:clamp(31px,4vw,43px);line-height:1.2;margin-bottom:22px;letter-spacing:-.5px}
+.section h3{font-size:23px;line-height:1.35;margin:36px 0 14px}
+.section p{font-size:17px;color:#3E4C4E;max-width:940px;margin-bottom:18px}
+.lead{font-size:19px!important;color:#293A3C!important}
+.intro-card,.info-card,.definition-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:27px 30px;box-shadow:var(--shadow);margin:25px 0}
+.intro-card{border-left:5px solid var(--ocean)}
+.intro-card p:last-child,.info-card p:last-child{margin-bottom:0}
+.math-display{background:var(--black);color:#fff;border-radius:16px;padding:25px 20px;text-align:center;font-family:"Playfair Display",serif;font-size:clamp(25px,4vw,36px);margin:25px 0;box-shadow:var(--shadow);overflow-x:auto}
+.math-display .accent{color:#80B8AE}
+.probability-scale{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;margin:25px 0;box-shadow:var(--shadow)}
+.scale-track{height:12px;border-radius:20px;background:linear-gradient(90deg,#B9DCD5,#398C83);position:relative;margin:25px 12px 12px}
+.scale-marker{position:absolute;top:50%;left:50%;width:22px;height:22px;background:var(--black);border:4px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--ocean);transition:left .2s}
+.scale-labels{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--ocean-dark)}
+.scale-readout{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:18px}
+.scale-readout strong{font-family:"Playfair Display",serif;font-size:26px;color:var(--ocean-dark)}
+input[type=range]{width:100%;accent-color:var(--ocean);cursor:pointer}
+.probability-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.case-card{background:var(--mist-2);border:1px solid #D4E7E2;border-radius:14px;padding:20px}
+.case-card strong{display:block;color:var(--ocean-dark);font-family:"Playfair Display",serif;font-size:25px;margin-bottom:5px}
+.case-card span{font-weight:800;font-size:13px;letter-spacing:.5px}
+.case-card p{font-size:14px;margin:7px 0 0}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:25px}
+.feature-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:23px;box-shadow:0 8px 25px rgba(7,27,32,.045)}
+.feature-index{color:var(--ocean);font-size:12px;font-weight:800;letter-spacing:2px}
+.feature-card h4{font-family:"Playfair Display",serif;font-size:21px;margin:8px 0}
+.feature-card p{font-size:15px;margin:0}
+.curve-intro{background:var(--black);color:#fff;border-radius:18px;padding:26px;margin:25px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
+.curve-intro p{color:#D1E1DE;margin:0}
+.curve-intro svg{width:100%;height:auto}
+.diagram-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+.diagram-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);min-width:0}
+.diagram-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.diagram-number{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--ocean-dark)}
+.diagram-card h3{font-family:"Playfair Display",serif;font-size:25px;margin:5px 0 4px}
+.diagram-tag{border-radius:30px;background:var(--mist);color:var(--ocean-dark);font-size:11px;font-weight:800;padding:7px 10px;white-space:nowrap}
+.diagram-card>p{font-size:14px;margin:5px 0 12px}
+.chart-wrap{width:100%;overflow:hidden;background:linear-gradient(180deg,#F7FBFA,#fff);border:1px solid #E5EFEC;border-radius:12px;padding:8px 5px 0}
+.normal-svg{width:100%;height:auto;display:block}
+.normal-svg text{font-family:"DM Sans",sans-serif}
+.chart-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.small-button{border:1px solid #C9DEDA;background:#F1F7F5;color:var(--ocean-dark);border-radius:9px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer;transition:.2s}
+.small-button:hover,.small-button.active{background:var(--ocean-dark);color:#fff;border-color:var(--ocean-dark)}
+.region-panel{display:none;margin-top:14px;padding:15px;background:#F5F9F8;border-radius:12px;border:1px solid #DCEAE6}
+.region-panel.open{display:block}
+.region-panel p{font-size:13px;margin:0 0 8px}
+.region-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.region-item{display:flex;justify-content:space-between;gap:8px;background:#fff;padding:8px 10px;border-radius:8px;font-size:12px}
+.region-item strong{color:var(--ocean-dark)}
+.diagram-insight{margin-top:13px;background:var(--mist-2);border-left:3px solid var(--ocean);padding:13px 15px;border-radius:0 9px 9px 0;font-size:13px;color:#35514D}
+.diagram-insight strong{color:var(--ocean-dark)}
+.axis-note{font-size:12px;color:#70817E;text-align:center;margin-top:8px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.legend span{display:flex;align-items:center;gap:7px;font-size:12px;color:#52615F}
+.swatch{width:12px;height:12px;border-radius:3px;display:inline-block}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}
+.compare-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px}
+.compare-card h4{font-family:"Playfair Display",serif;font-size:20px;margin-bottom:8px}
+.compare-card p{font-size:14px;margin:0}
+.compare-card svg{width:100%;height:auto;margin:8px 0}
+.property-list{display:grid;gap:12px;margin-top:22px}
+.property{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px 20px}
+.property strong{color:var(--ocean-dark)}
+.property span{color:#4D5B5D;font-size:15px}
+.common-mistake{background:#EAF3F1;border:1px solid #D4E7E2;border-radius:14px;padding:22px;margin-top:20px}
+.common-mistake strong{color:var(--ocean-dark)}
+.summary-box{background:var(--black);color:#fff;border-radius:17px;padding:30px;margin-top:25px}
+.summary-box li{color:#D4E1DF;margin:11px 0 11px 22px;padding-left:5px}
+.summary-box li::marker{color:#80B8AE}
+.completion-section{position:relative;overflow:hidden;background:var(--black);color:#fff;padding:65px 30px;margin-top:75px;text-align:center;border-radius:18px;isolation:isolate}
+.completion-section:before{content:"";position:absolute;inset:-80%;background:radial-gradient(circle at 50% 50%,rgba(57,140,131,.23),transparent 38%);z-index:-1}
+.completion-content{position:relative;z-index:2}
+.completion-label{color:#80B8AE;font-size:12px;font-weight:800;letter-spacing:3px;margin-bottom:14px}
+.completion-section h2{font-family:"Playfair Display",serif;font-size:clamp(32px,5vw,46px);margin-bottom:12px}
+.completion-section p{color:#C7D8D5;max-width:650px;margin:0 auto 25px;font-size:16px}
+.complete-button{background:#398C83;color:#fff;border:1px solid #80B8AE;padding:15px 26px;border-radius:8px;font-weight:800;letter-spacing:.6px;cursor:pointer;transition:.25s}
+.complete-button:hover{background:#80B8AE;color:#071B20;transform:translateY(-2px)}
+.complete-button:disabled{opacity:.75;cursor:default;transform:none}
+.completed-message{display:none}
+.completion-section.completed .completion-prompt{display:none}
+.completion-section.completed .completed-message{display:block}
+.party-strip{position:absolute;width:8px;height:65px;top:-80px;opacity:0;border-radius:4px}
+.party-strip:nth-of-type(1){left:8%;background:#80B8AE}.party-strip:nth-of-type(2){left:19%;background:#fff}.party-strip:nth-of-type(3){left:30%;background:#398C83}.party-strip:nth-of-type(4){left:41%;background:#B9DCD5}.party-strip:nth-of-type(5){left:52%;background:#fff}.party-strip:nth-of-type(6){left:63%;background:#398C83}.party-strip:nth-of-type(7){left:74%;background:#80B8AE}.party-strip:nth-of-type(8){left:85%;background:#fff}.party-strip:nth-of-type(9){left:94%;background:#398C83}
+.completion-section.completed .party-strip{animation:confetti 1.35s ease-out forwards}
+.completion-section.completed .party-strip:nth-of-type(2){animation-delay:.08s}.completion-section.completed .party-strip:nth-of-type(3){animation-delay:.16s}.completion-section.completed .party-strip:nth-of-type(4){animation-delay:.24s}.completion-section.completed .party-strip:nth-of-type(5){animation-delay:.32s}.completion-section.completed .party-strip:nth-of-type(6){animation-delay:.4s}.completion-section.completed .party-strip:nth-of-type(7){animation-delay:.48s}.completion-section.completed .party-strip:nth-of-type(8){animation-delay:.56s}.completion-section.completed .party-strip:nth-of-type(9){animation-delay:.64s}
+@keyframes confetti{0%{top:-80px;opacity:0;transform:rotate(0)}15%{opacity:1}100%{top:110%;opacity:0;transform:rotate(240deg)}}
+footer{background:var(--black);color:#fff;padding:43px 7%;display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.footer-tagline{color:#91A6A2;font-size:12px;margin-top:4px}
+.footer-right{text-align:right}
+footer p{color:#AABBB8;font-size:13px}
+.policy-links{display:flex;gap:15px;justify-content:flex-end;margin-top:9px;font-size:12px;color:#D3E2DF}
+.policy-links a:hover{color:#80B8AE}
+.status-message{min-height:22px;margin-top:13px;color:#B9DCD5;font-size:13px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes orbit{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}@keyframes wave{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-18px) rotate(-9deg)}}@keyframes float{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-17px) rotate(-5deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:800px){nav{padding:0 5%;height:70px}.nav-links{gap:14px}.nav-links a{font-size:11px}.hero{padding:70px 6% 85px;min-height:450px}.hero-symbol{right:2%;top:170px;opacity:.65}.hero p{font-size:16px}main{padding:60px 20px 75px}.diagram-grid,.compare-grid{grid-template-columns:1fr}.curve-intro{grid-template-columns:1fr}.probability-cases{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.property{grid-template-columns:1fr;gap:4px}footer{padding:38px 6%}.footer-right{text-align:left}.policy-links{justify-content:flex-start}}
+@media(max-width:480px){.logo{font-size:23px}.nav-links{gap:10px}.nav-links a{font-size:10px;letter-spacing:.5px}.hero h1{font-size:44px}.hero-symbol{font-size:145px;right:-12px}.section p{font-size:16px}.diagram-card{padding:16px}.diagram-card h3{font-size:22px}.region-list{grid-template-columns:1fr}.scale-readout{align-items:flex-start}.completion-section{padding:52px 20px}}
+/* Keep the same EduNova premium access gate used by lesson pages. */
+html:not(.premium-access-granted) body{visibility:hidden}
+</style>
+</head>
+
+<body>
+<nav>
+  <a href="index.html" class="logo">Edu<span>Nova</span></a>
+  <div class="nav-links">
+    <a href="index.html">HOME</a>
+    <a href="index.html#curriculum">CHAPTERS</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-glow"></div><div class="hero-wave"></div><div class="hero-symbol">μ σ</div>
+  <div class="hero-content">
+    <div class="eyebrow">CHAPTER 08 · TOPIC 01</div>
+    <h1>Introduction to the <span>Normal Distribution</span></h1>
+    <p>Discover the shape, symmetry and probabilities of the normal curve. Build the foundations before exploring the 68%, 95% and 99.7% rules.</p>
+    <div class="hero-meta"><span>GRADE 12 ADVANCED MATHEMATICS</span><span>CONTINUOUS RANDOM VARIABLES</span><span>LESSON 01</span></div>
+  </div>
+</header>
+
+<main id="lesson-content">
+<section class="section reveal">
+  <div class="section-kicker">01 / Before we begin</div>
+  <h2>Prerequisite Knowledge: Understanding Probability</h2>
+  <p class="lead">Before studying the normal distribution, remember that probability measures how likely an event is to occur.</p>
+  <p>A probability can never be negative, and it can never be greater than 1. Therefore, the probability of any event lies between 0 and 1, including both endpoints.</p>
+  <div class="math-display"> <span class="accent">0</span> ≤ P(A) ≤ <span class="accent">1</span> </div>
+  <p>Here, P(A) represents the probability of event A. The endpoints describe two special situations:</p>
+  <div class="probability-cases">
+    <div class="case-card"><strong>0</strong><span>IMPOSSIBLE</span><p>An event that cannot happen has probability zero.</p></div>
+    <div class="case-card"><strong>Between 0 and 1</strong><span>UNCERTAIN</span><p>An event that may or may not happen has a probability between zero and one.</p></div>
+    <div class="case-card"><strong>1</strong><span>CERTAIN</span><p>An event that must happen has probability one.</p></div>
+  </div>
+  <div class="probability-scale">
+    <strong>Explore the probability scale</strong>
+    <p style="font-size:14px;margin:7px 0 0">Move the marker to see how a probability changes from impossible to certain.</p>
+    <div class="scale-track"><div class="scale-marker" id="probMarker"></div></div>
+    <div class="scale-labels"><span>0 · Impossible</span><span>1 · Certain</span></div>
+    <input id="probSlider" type="range" min="0" max="100" value="50" aria-label="Explore a probability from zero to one">
+    <div class="scale-readout"><span>Selected probability</span><strong id="probValue">0.50 · 50%</strong></div>
+  </div>
+  <div class="info-card"><strong>Three equivalent ways to write a probability</strong><p>A probability may be expressed as a fraction, a decimal or a percentage. For example, 0.5 = ½ = 50%.</p></div>
+</section>
+
+<section class="section reveal">
+  <div class="section-kicker">02 / The big idea</div>
+  <h2>What Is a Normal Distribution?</h2>
+  <p>Imagine recording the heights of a large group of people. Most measurements would tend to gather around the average height. Measurements far below or far above the average would generally be less common.</p>
+  <p>When the values of a continuous random variable follow this pattern, their distribution can be represented by a smooth, symmetrical, bell-shaped curve. This is called a <strong>normal distribution</strong>.</p>
+  <div class="curve-intro">
+    <div><div class="eyebrow">THE NORMAL CURVE</div><p>The highest point is at the mean. Values become less common as we move away from the centre in either direction. The curve is perfectly balanced around its middle.</p></div>
+    <svg viewBox="0 0 440 220" role="img" aria-label="Symmetrical bell-shaped normal curve with a vertical line through its mean">
+      <defs><linearGradient id="introFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#80B8AE" stop-opacity=".55"/><stop offset="1" stop-color="#80B8AE" stop-opacity=".03"/></linearGradient></defs>
+      <path d="M20 180 C75 180 92 164 125 113 C151 72 170 26 220 22 C270 26 289 72 315 113 C348 164 365 180 420 180 L420 180 L20 180Z" fill="url(#introFill)"/>
+      <path d="M20 180 C75 180 92 164 125 113 C151 72 170 26 220 22 C270 26 289 72 315 113 C348 164 365 180 420 180" fill="none" stroke="#80B8AE" stroke-width="3"/>
+      <path d="M220 20V184" stroke="#D7E9E5" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <path d="M15 181H425" stroke="#91A6A2" stroke-width="1.3"/>
+      <text x="220" y="205" text-anchor="middle" fill="#D7E9E5" font-size="13">Mean (μ)</text>
+      <text x="235" y="42" fill="#D7E9E5" font-size="12">Line of symmetry</text>
+    </svg>
+  </div>
+  <h3>Recognising the shape</h3>
+  <div class="feature-grid">
+    <div class="feature-card"><div class="feature-index">01 / SHAPE</div><h4>Bell-shaped</h4><p>The curve rises to one central peak and then falls smoothly on the other side.</p></div>
+    <div class="feature-card"><div class="feature-index">02 / SYMMETRY</div><h4>Symmetrical</h4><p>The left and right sides are mirror images across the vertical line through the mean.</p></div>
+    <div class="feature-card"><div class="feature-index">03 / CENTRE</div><h4>One central mean</h4><p>The mean, μ, lies at the centre and marks the line of symmetry.</p></div>
+    <div class="feature-card"><div class="feature-index">04 / TAILS</div><h4>Asymptotic tails</h4><p>The two ends approach the horizontal axis but never actually touch it.</p></div>
+  </div>
+  <div class="intro-card"><strong>What does asymptotically mean?</strong><p>The tails of the normal curve get closer and closer to the horizontal axis as they extend outwards, but the curve never meets the axis.</p></div>
+</section>
+
+<section class="section reveal">
+  <div class="section-kicker">03 / The centre and spread</div>
+  <h2>The Mean and Standard Deviation</h2>
+  <p>Every normal distribution is determined by two parameters. These tell us where the curve is centred and how widely its values are spread.</p>
+  <div class="feature-grid">
+    <div class="feature-card"><div class="feature-index">μ / MU</div><h4>The mean</h4><p>The mean gives the central value of the distribution. It is located at the highest point of the curve and forms the line of symmetry.</p></div>
+    <div class="feature-card"><div class="feature-index">σ / SIGMA</div><h4>The standard deviation</h4><p>The standard deviation measures how spread out the values are around the mean. A larger standard deviation means a wider distribution.</p></div>
+  </div>
+  <div class="math-display"><span class="accent">μ</span> = mean &nbsp;&nbsp; | &nbsp;&nbsp; <span class="accent">σ</span> = standard deviation</div>
+  <p>The horizontal axis is marked in standard deviation steps. Each step to the right adds σ, while each step to the left subtracts σ.</p>
+  <div class="info-card">
+    <strong>Read the horizontal axis from left to right</strong>
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:16px;text-align:center">
+      <div style="background:#E5F2EF;padding:10px 2px;border-radius:8px;font-size:12px">μ−3σ</div><div style="background:#E5F2EF;padding:10px 2px;border-radius:8px;font-size:12px">μ−2σ</div><div style="background:#E5F2EF;padding:10px 2px;border-radius:8px;font-size:12px">μ−σ</div><div style="background:#286D65;color:white;padding:10px 2px;border-radius:8px;font-size:12px;font-weight:800">μ</div><div style="background:#E5F2EF;padding:10px 2px;border-radius:8px;font-size:12px">μ+σ</div><div style="background:#E5F2EF;padding:10px 2px;border-radius:8px;font-size:12px">μ+2σ</div><div style="background:#E5F2EF;padding:10px 2px;border-radius:8px;font-size:12px">μ+3σ</div>
+    </div>
+    <p style="font-size:13px;margin:13px 0 0">The central mark is μ. The symbols σ, 2σ and 3σ show distances of one, two and three standard deviations from the mean.</p>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-kicker">04 / A fundamental property</div>
+  <h2>The Total Area Under the Curve</h2>
+  <p>The area under a normal distribution curve represents the total probability of all possible values of the continuous random variable.</p>
+  <p>Because the variable must take some value within its complete range, the total probability is 1, or 100%.</p>
+  <div class="math-display">Total area = <span class="accent">1</span> = <span class="accent">100%</span></div>
+  <p>The curve is symmetrical about the mean. Therefore, the mean divides the total area into two equal halves:</p>
+  <div class="math-display">Left half = <span class="accent">0.5</span> = 50%<br>Right half = <span class="accent">0.5</span> = 50%</div>
+  <div class="intro-card"><strong>Remember</strong><p>The mean is not just the middle value on the horizontal axis. Its vertical line is the line of symmetry, and it divides the area under the curve equally.</p></div>
+</section>
+
+<section class="section reveal" id="empirical-rule">
+  <div class="section-kicker">05 / The four essential diagrams</div>
+  <h2>The 68–95–99.7 Rule</h2>
+  <p class="lead">These four diagrams show how the area under a normal curve is distributed as we move away from the mean.</p>
+  <p>Use the controls below each graph to reveal the exact region breakdown. The shaded parts show the area being discussed, and the axis always uses the same seven positions.</p>
+  <div class="legend">
+    <span><i class="swatch" style="background:#286D65"></i>Central shaded area</span>
+    <span><i class="swatch" style="background:#80B8AE"></i>Additional bands</span>
+    <span><i class="swatch" style="background:#DCEAE6"></i>Remaining tails</span>
+  </div>
+  <div class="diagram-grid">
+    <article class="diagram-card" data-diagram="68">
+      <div class="diagram-top"><div><div class="diagram-number">DIAGRAM 01</div><h3>Within one standard deviation</h3></div><span class="diagram-tag">±1σ</span></div>
+      <p>The area between μ−σ and μ+σ is approximately 68% of the total area.</p>
+      <div class="chart-wrap"><svg class="normal-svg" data-curve="68" viewBox="0 0 560 285" role="img" aria-label="Normal curve with the area between one standard deviation below and above the mean shaded"></svg></div>
+      <div class="diagram-insight"><strong>Central area: 68% = 0.68</strong><br>Left half: 34% = 0.34 · Right half: 34% = 0.34</div>
+      <div class="chart-actions"><button class="small-button breakdown-btn" type="button">Show region breakdown</button><button class="small-button shade-btn" type="button">Hide shading</button></div>
+      <div class="region-panel"><p>Each region's share of the entire area:</p><div class="region-list"><div class="region-item"><span>Left outer tail</span><strong>16% · 0.16</strong></div><div class="region-item"><span>μ−σ to μ</span><strong>34% · 0.34</strong></div><div class="region-item"><span>μ to μ+σ</span><strong>34% · 0.34</strong></div><div class="region-item"><span>Right outer tail</span><strong>16% · 0.16</strong></div></div></div>
+    </article>
+
+    <article class="diagram-card" data-diagram="95">
+      <div class="diagram-top"><div><div class="diagram-number">DIAGRAM 02</div><h3>Within two standard deviations</h3></div><span class="diagram-tag">±2σ</span></div>
+      <p>The area between μ−2σ and μ+2σ is approximately 95% of the total area.</p>
+      <div class="chart-wrap"><svg class="normal-svg" data-curve="95" viewBox="0 0 560 285" role="img" aria-label="Normal curve with the area within two standard deviations shaded"></svg></div>
+      <div class="diagram-insight"><strong>Central area: 95% = 0.95</strong><br>Left half: 47.5% = 0.475 · Right half: 47.5% = 0.475</div>
+      <div class="chart-actions"><button class="small-button breakdown-btn" type="button">Show region breakdown</button><button class="small-button shade-btn" type="button">Hide shading</button></div>
+      <div class="region-panel"><p>Each region's share of the entire area:</p><div class="region-list"><div class="region-item"><span>Left outer tail</span><strong>2.5% · 0.025</strong></div><div class="region-item"><span>μ−2σ to μ−σ</span><strong>13.5% · 0.135</strong></div><div class="region-item"><span>μ−σ to μ</span><strong>34% · 0.34</strong></div><div class="region-item"><span>μ to μ+σ</span><strong>34% · 0.34</strong></div><div class="region-item"><span>μ+σ to μ+2σ</span><strong>13.5% · 0.135</strong></div><div class="region-item"><span>Right outer tail</span><strong>2.5% · 0.025</strong></div></div></div>
+    </article>
+
+    <article class="diagram-card" data-diagram="997">
+      <div class="diagram-top"><div><div class="diagram-number">DIAGRAM 03</div><h3>Within three standard deviations</h3></div><span class="diagram-tag">±3σ</span></div>
+      <p>The area between μ−3σ and μ+3σ is approximately 99.7% of the total area.</p>
+      <div class="chart-wrap"><svg class="normal-svg" data-curve="997" viewBox="0 0 560 285" role="img" aria-label="Normal curve with the area within three standard deviations shaded"></svg></div>
+      <div class="diagram-insight"><strong>Central area: 99.7% = 0.997</strong><br>Left half: 49.85% = 0.4985 · Right half: 49.85% = 0.4985</div>
+      <div class="chart-actions"><button class="small-button breakdown-btn" type="button">Show region breakdown</button><button class="small-button shade-btn" type="button">Hide shading</button></div>
+      <div class="region-panel"><p>Each region's share of the entire area:</p><div class="region-list"><div class="region-item"><span>Left outer tail</span><strong>0.15% · 0.0015</strong></div><div class="region-item"><span>μ−3σ to μ−2σ</span><strong>2.35% · 0.0235</strong></div><div class="region-item"><span>μ−2σ to μ−σ</span><strong>13.5% · 0.135</strong></div><div class="region-item"><span>μ−σ to μ</span><strong>34% · 0.34</strong></div><div class="region-item"><span>μ to μ+σ</span><strong>34% · 0.34</strong></div><div class="region-item"><span>μ+σ to μ+2σ</span><strong>13.5% · 0.135</strong></div><div class="region-item"><span>μ+2σ to μ+3σ</span><strong>2.35% · 0.0235</strong></div><div class="region-item"><span>Right outer tail</span><strong>0.15% · 0.0015</strong></div></div></div>
+    </article>
+
+    <article class="diagram-card" data-diagram="100">
+      <div class="diagram-top"><div><div class="diagram-number">DIAGRAM 04</div><h3>The entire area under the curve</h3></div><span class="diagram-tag">100%</span></div>
+      <p>The complete area beneath the normal curve represents all possible values.</p>
+      <div class="chart-wrap"><svg class="normal-svg" data-curve="100" viewBox="0 0 560 285" role="img" aria-label="Normal curve with the entire area under the curve shaded"></svg></div>
+      <div class="diagram-insight"><strong>Total area: 100% = 1</strong><br>Left half: 50% = 0.5 · Right half: 50% = 0.5</div>
+      <div class="chart-actions"><button class="small-button breakdown-btn" type="button">Show region breakdown</button><button class="small-button shade-btn" type="button">Hide shading</button></div>
+      <div class="region-panel"><p>The mean divides the complete area into two equal halves:</p><div class="region-list"><div class="region-item"><span>Left of μ</span><strong>50% · 0.5</strong></div><div class="region-item"><span>Right of μ</span><strong>50% · 0.5</strong></div><div class="region-item"><span>Entire curve</span><strong>100% · 1</strong></div></div></div>
+    </article>
+  </div>
+  <div class="info-card" style="margin-top:25px"><strong>Why do the percentages add up?</strong><p>The regions are parts of the same total area. For example, the 68% within one standard deviation plus the two 16% outer regions gives 100%. The percentages shown are rounded standard approximations.</p></div>
+</section>
+
+<section class="section reveal">
+  <div class="section-kicker">06 / Comparing curves</div>
+  <h2>How the Mean and Standard Deviation Change the Curve</h2>
+  <p>The mean controls the centre of a normal distribution, while the standard deviation controls its spread. Changing either parameter changes the appearance of the curve.</p>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>Same mean, different standard deviations</h4>
+      <svg viewBox="0 0 440 210" role="img" aria-label="Three normal curves with the same mean and different spreads">
+        <path d="M15 178 C90 178 125 153 165 105 C190 74 205 48 220 48 C235 48 250 74 275 105 C315 153 350 178 425 178" fill="none" stroke="#398C83" stroke-width="3"/>
+        <path d="M15 178 C105 178 145 165 180 110 C198 82 210 68 220 68 C230 68 242 82 260 110 C295 165 335 178 425 178" fill="none" stroke="#80B8AE" stroke-width="3"/>
+        <path d="M15 178 C70 178 112 148 155 112 C185 86 202 15 220 15 C238 15 255 86 285 112 C328 148 370 178 425 178" fill="none" stroke="#286D65" stroke-width="3"/>
+        <path d="M220 10V183" stroke="#9AAEAA" stroke-dasharray="4 4"/><text x="220" y="202" text-anchor="middle" font-size="12" fill="#52615F">Same mean (μ)</text>
+      </svg>
+      <p>All curves share the same centre. A larger standard deviation produces a wider, flatter curve; a smaller one produces a narrower, taller curve.</p>
+    </div>
+    <div class="compare-card">
+      <h4>Same standard deviation, different means</h4>
+      <svg viewBox="0 0 440 210" role="img" aria-label="Three normal curves with the same spread but different centres">
+        <path d="M15 178 C70 178 90 150 120 105 C145 68 160 42 180 42 C200 42 215 68 240 105 C270 150 290 178 345 178" fill="none" stroke="#398C83" stroke-width="3"/>
+        <path d="M55 178 C110 178 130 150 160 105 C185 68 200 42 220 42 C240 42 255 68 280 105 C310 150 330 178 385 178" fill="none" stroke="#80B8AE" stroke-width="3"/>
+        <path d="M95 178 C150 178 170 150 200 105 C225 68 240 42 260 42 C280 42 295 68 320 105 C350 150 370 178 425 178" fill="none" stroke="#286D65" stroke-width="3"/>
+        <path d="M15 180H425" stroke="#9AAEAA"/><text x="220" y="202" text-anchor="middle" font-size="12" fill="#52615F">Different means (μ)</text>
+      </svg>
+      <p>The curves have the same shape and spread, but their centres are in different positions because their means differ.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-kicker">07 / Important properties</div>
+  <h2>Key Facts to Remember</h2>
+  <div class="property-list">
+    <div class="property"><strong>Total area</strong><span>The area under the entire normal curve equals 1, or 100%.</span></div>
+    <div class="property"><strong>Symmetry</strong><span>The curve is symmetrical about the vertical line through the mean, μ.</span></div>
+    <div class="property"><strong>Mean, μ</strong><span>The mean determines the central location of the distribution.</span></div>
+    <div class="property"><strong>Standard deviation, σ</strong><span>The standard deviation determines how spread out the distribution is.</span></div>
+    <div class="property"><strong>Points of inflection</strong><span>They occur at μ−σ and μ+σ, where the curve changes its concavity.</span></div>
+    <div class="property"><strong>Exact value</strong><span>For a continuous random variable, the probability of one exact value is zero: P(X = a) = 0.</span></div>
+    <div class="property"><strong>Area and probability</strong><span>The area between two values on the horizontal axis represents the probability that the variable lies between those values.</span></div>
+  </div>
+  <div class="common-mistake"><strong>Do not confuse these two ideas.</strong><p style="margin:8px 0 0;font-size:15px">P(X = a) = 0 does not mean that the value a cannot occur. It means that a single exact point has zero area. Probabilities for continuous variables are measured over intervals.</p></div>
+</section>
+
+<section class="section reveal">
+  <div class="section-kicker">08 / Lesson recap</div>
+  <h2>What Have We Learned?</h2>
+  <div class="summary-box">
+    <ol>
+      <li>Probability always lies between 0 and 1, inclusive.</li>
+      <li>A normal distribution is a continuous, symmetrical, bell-shaped probability distribution.</li>
+      <li>The mean, μ, is at the centre and forms the line of symmetry.</li>
+      <li>The standard deviation, σ, measures the spread of the values.</li>
+      <li>The total area under the curve is 1, or 100%, with 0.5 on each side of the mean.</li>
+      <li>Approximately 68%, 95% and 99.7% of the area lie within one, two and three standard deviations of the mean, respectively.</li>
+      <li>The tails approach the horizontal axis asymptotically.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="completion-section" id="completionSection">
+  <span class="party-strip"></span><span class="party-strip"></span><span class="party-strip"></span><span class="party-strip"></span><span class="party-strip"></span><span class="party-strip"></span><span class="party-strip"></span><span class="party-strip"></span><span class="party-strip"></span>
+  <div class="completion-content">
+    <div class="completion-prompt">
+      <div class="completion-label">NORMAL DISTRIBUTION · TOPIC 01</div>
+      <h2>Ready to mark this lesson complete?</h2>
+      <p>You have explored probability, the normal curve, its symmetry, the mean and standard deviation, and the four essential area diagrams.</p>
+      <button class="complete-button" id="completeButton" type="button">✓ COMPLETE LESSON</button>
+      <div class="status-message" id="completionStatus" role="status" aria-live="polite"></div>
+    </div>
+    <div class="completed-message">
+      <div class="completion-label">NORMAL DISTRIBUTION · TOPIC 01</div>
+      <h2>Congratulations!</h2>
+      <p>You have completed <strong>Introduction to the Normal Distribution</strong>. Your lesson progress has been saved.</p>
+      <div style="font-size:30px;color:#80B8AE">✦ &nbsp; ✓ &nbsp; ✦</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><div class="logo">Edu<span>Nova</span></div><div class="footer-tagline">Mathematics made clear.</div></div>
+  <div class="footer-right"><p>© 2026 EduNova. All rights reserved.</p><div class="policy-links"><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy Policy</a></div></div>
+</footer>
+
+<script>
+/* Probability scale */
+const probSlider=document.getElementById("probSlider");
+const probValue=document.getElementById("probValue");
+const probMarker=document.getElementById("probMarker");
+function updateProbability(){
+  const value=Number(probSlider.value)/100;
+  probValue.textContent=value.toFixed(2)+" · "+Math.round(value*100)+"%";
+  probMarker.style.left=(Number(probSlider.value))+"%";
+}
+probSlider.addEventListener("input",updateProbability);
+updateProbability();
+
+/* Draw the four normal-distribution diagrams from one consistent SVG template. */
+(function(){
+  const NS="http://www.w3.org/2000/svg";
+  const left=34,right=526,base=220,top=30;
+  const x=v=>left+(v+3.5)/7*(right-left);
+  const y=v=>base-166*Math.exp(-.5*v*v);
+  const make=(tag,attrs,parent)=>{
+    const el=document.createElementNS(NS,tag);
+    Object.entries(attrs||{}).forEach(([k,v])=>el.setAttribute(k,v));
+    if(parent)parent.appendChild(el);
+    return el;
+  };
+  function curvePath(){
+    let d="";
+    for(let i=0;i<=220;i++){
+      const v=-3.5+i/220*7;
+      d+=(i===0?"M":"L")+x(v).toFixed(2)+" "+y(v).toFixed(2)+" ";
+    }
+    return d;
+  }
+  function areaPath(a,b){
+    let d="M "+x(a)+" "+base+" ";
+    for(let i=0;i<=70;i++){
+      const v=a+(b-a)*i/70;
+      d+="L "+x(v).toFixed(2)+" "+y(v).toFixed(2)+" ";
+    }
+    d+="L "+x(b)+" "+base+" Z";
+    return d;
+  }
+  const shades={
+    "68":[[-1,0],[0,1]],
+    "95":[[-2,-1],[-1,0],[0,1],[1,2]],
+    "997":[[-3,-2],[-2,-1],[-1,0],[0,1],[1,2],[2,3]],
+    "100":[[-3.5,0],[0,3.5]]
+  };
+  document.querySelectorAll(".normal-svg").forEach(svg=>{
+    const type=svg.dataset.curve;
+    const group=make("g",{},svg);
+    const segments=shades[type];
+    segments.forEach((range,i)=>{
+      const colors=type==="100"?["#80B8AE","#80B8AE"]:type==="68"?["#398C83","#398C83"]:type==="95"?["#80B8AE","#398C83","#398C83","#80B8AE"]:["#D2E8E2","#80B8AE","#398C83","#398C83","#80B8AE","#D2E8E2"];
+      make("path",{d:areaPath(range[0],range[1]),fill:colors[i],opacity:type==="100"?.78:.82,class:"shade-segment"},group);
+    });
+    make("path",{d:curvePath(),fill:"none",stroke:"#286D65","stroke-width":"3.2","stroke-linecap":"round"},group);
+    make("path",{d:`M ${left} ${base} H ${right}`,stroke:"#81938F","stroke-width":"1.4"},group);
+    for(let k=-3;k<=3;k++){
+      make("path",{d:`M ${x(k)} ${base} V ${base+7}`,stroke:k===0?"#286D65":"#9EAEAA","stroke-width":k===0?"2.2":"1"},group);
+      if(k!==0)make("path",{d:`M ${x(k)} ${base} V ${y(0)-5}`,stroke:"#B8C9C5","stroke-width":"1","stroke-dasharray":"3 5"},group);
+      const label=k===0?"μ":k<0?(k===-1?"μ−σ":`μ${k}σ`):(k===1?"μ+σ":`μ+${k}σ`);
+      const t=make("text",{x:x(k),y:base+24,"text-anchor":"middle",fill:k===0?"#286D65":"#60716D","font-size":"11","font-weight":k===0?"800":"600"},group);
+      t.textContent=label;
+    }
+    make("path",{d:`M ${x(0)} ${top-5} V ${base+1}`,stroke:"#286D65","stroke-width":"1.6","stroke-dasharray":"4 4"},group);
+    const mean=make("text",{x:x(0)+8,y:top+6,fill:"#286D65","font-size":"11","font-weight":"800"},group);
+    mean.textContent="μ";
+    const axis=make("text",{x:(left+right)/2,y:base+48,"text-anchor":"middle",fill:"#82918E","font-size":"10"},group);
+    axis.textContent="Standard deviation positions";
+    if(type==="68"||type==="95"||type==="997"||type==="100"){
+      const label=make("text",{x:x(0),y:y(0)+55,"text-anchor":"middle",fill:"#fff","font-size":"15","font-weight":"800"},group);
+      label.textContent=type==="68"?"68%":type==="95"?"95%":type==="997"?"99.7%":"100%";
+      if(type==="100")label.setAttribute("fill","#174E48");
+    }
+  });
+
+  document.querySelectorAll(".diagram-card").forEach(card=>{
+    const panel=card.querySelector(".region-panel");
+    const breakdown=card.querySelector(".breakdown-btn");
+    const shade=card.querySelector(".shade-btn");
+    breakdown.addEventListener("click",()=>{
+      panel.classList.toggle("open");
+      breakdown.classList.toggle("active",panel.classList.contains("open"));
+      breakdown.textContent=panel.classList.contains("open")?"Hide region breakdown":"Show region breakdown";
+    });
+    shade.addEventListener("click",()=>{
+      const paths=card.querySelectorAll(".shade-segment");
+      const hidden=shade.dataset.hidden!=="true";
+      paths.forEach(p=>p.style.opacity=hidden?"0":"0.82");
+      shade.dataset.hidden=hidden?"true":"false";
+      shade.textContent=hidden?"Show shading":"Hide shading";
+      shade.classList.toggle("active",hidden);
+    });
+  });
+})();
+
+/* Gentle section reveals */
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");revealObserver.unobserve(entry.target);}});
+},{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+
+/* Supabase lesson progress: Chapter 08, Topic 01. */
+const SUPABASE_URL="https://majvqtbortonsrgdknms.supabase.co";
+const SUPABASE_KEY="sb_publishable_J3xbJWRcBIei3PLPg9GG3Q_JAjemfD_";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const LESSON_CHAPTER="Normal Distribution";
+const LESSON_TOPIC_NUMBER=1;
+
+function showCompletedState(){
+  document.getElementById("completionSection").classList.add("completed");
+  const button=document.getElementById("completeButton");
+  button.disabled=true;
+  button.textContent="✓ LESSON COMPLETED";
+  document.getElementById("completionStatus").textContent="";
+}
+async function checkSessionAndProgress(){
+  try{
+    const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
+    if(sessionError)throw sessionError;
+    if(!session){window.location.href="index.html";return;}
+    const {data,error}=await supabaseClient.from("lesson_progress").select("user_id").eq("user_id",session.user.id).eq("chapter",LESSON_CHAPTER).eq("topic_number",LESSON_TOPIC_NUMBER).maybeSingle();
+    if(error)throw error;
+    if(data)showCompletedState();
+  }catch(error){
+    console.error("Unable to check lesson progress:",error);
+    document.getElementById("completionStatus").textContent="Your progress could not be checked. Please refresh the page and try again.";
+  }
+}
+async function completeLesson(){
+  const button=document.getElementById("completeButton");
+  const status=document.getElementById("completionStatus");
+  button.disabled=true;
+  button.textContent="SAVING...";
+  status.textContent="";
+  try{
+    const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
+    if(sessionError)throw sessionError;
+    if(!session){window.location.href="index.html";return;}
+    const {error}=await supabaseClient.from("lesson_progress").upsert({
+      user_id:session.user.id,
+      chapter:LESSON_CHAPTER,
+      topic_number:LESSON_TOPIC_NUMBER,
+      completed_at:new Date().toISOString()
+    },{onConflict:"user_id,chapter,topic_number"});
+    if(error)throw error;
+    showCompletedState();
+  }catch(error){
+    console.error("Unable to save lesson progress:",error);
+    status.textContent="We couldn't save your progress. Please try again.";
+    button.disabled=false;
+    button.textContent="✓ COMPLETE LESSON";
+  }
+}
+document.getElementById("completeButton").addEventListener("click",completeLesson);
+checkSessionAndProgress();
+</script>
+<script src="premium-access.js"></script>
+</body>
+</html>
