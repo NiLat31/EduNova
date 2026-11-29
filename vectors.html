@@ -1,23 +1,32 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b1c">
+<meta name="description" content="Explore the EduNova Vectors chapter through carefully structured lessons in vector definitions, geometry, magnitude and position vectors.">
 
 <title>EduNova | Vectors</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-
-/* =========================================================
-   RESET
-========================================================= */
+:root{
+    --purple:#7c3aed;
+    --purple-light:#a78bfa;
+    --purple-pale:#ede4ff;
+    --ink:#100b1c;
+    --paper:#f7f5fa;
+    --muted:#77717f;
+    --line:#e7e2ec;
+    --white:#fff;
+    --green:#25865b;
+}
 
 *{
     box-sizing:border-box;
@@ -25,973 +34,1039 @@
     padding:0;
 }
 
+html{
+    scroll-behavior:smooth;
+}
+
 body{
-    font-family:"DM Sans", sans-serif;
-    background:#f7f6f2;
-    color:#111;
+    font-family:"DM Sans",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    overflow-x:hidden;
 }
 
-button,
+button,a{
+    font:inherit;
+}
+
 a{
-    font-family:inherit;
+    color:inherit;
 }
 
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
+/* NAVIGATION */
 
 nav{
-    height:82px;
+    height:78px;
     padding:0 7%;
     display:flex;
     align-items:center;
     justify-content:space-between;
-    border-bottom:1px solid #ddd;
-    background:#f7f6f2;
+    background:rgba(16,11,28,.97);
+    color:white;
+    border-bottom:1px solid rgba(255,255,255,.09);
+    position:relative;
+    z-index:10;
 }
 
 .logo{
-    font-family:"Playfair Display", serif;
-    font-size:28px;
+    font-family:"Playfair Display",serif;
+    font-size:27px;
     font-weight:700;
     letter-spacing:-1px;
 }
 
 .logo span{
-    color:#7c3aed;
+    color:var(--purple-light);
 }
 
-.nav-links{
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:24px;
+}
+
+.nav-link{
+    color:#d4cbdc;
+    text-decoration:none;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.2px;
+    transition:.2s;
+}
+
+.nav-link:hover{
+    color:white;
+}
+
+.logout{
+    border:1px solid rgba(255,255,255,.2);
+    background:transparent;
+    color:white;
+    padding:11px 17px;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.logout:hover{
+    background:var(--purple);
+    border-color:var(--purple);
+}
+
+/* HERO */
+
+.hero{
+    min-height:600px;
+    position:relative;
+    overflow:hidden;
+    background:
+        radial-gradient(ellipse at 78% 45%,rgba(124,58,237,.27),transparent 36%),
+        radial-gradient(ellipse at 10% 100%,rgba(85,42,150,.18),transparent 45%),
+        #100b1c;
+    color:white;
+    padding:92px 7% 80px;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    opacity:.17;
+    background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+    background-size:58px 58px;
+    mask-image:linear-gradient(to right,transparent,black);
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    width:470px;
+    height:470px;
+    border:1px solid rgba(167,139,250,.15);
+    border-radius:50%;
+    right:8%;
+    top:50%;
+    transform:translateY(-50%);
+    box-shadow:
+        0 0 0 45px rgba(167,139,250,.025),
+        0 0 0 90px rgba(167,139,250,.02);
+}
+
+.hero-inner{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    align-items:center;
+    gap:45px;
+    max-width:1400px;
+    margin:auto;
+}
+
+.eyebrow{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:var(--purple-light);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:3px;
+    margin-bottom:28px;
+}
+
+.eyebrow::before{
+    content:"";
+    width:28px;
+    height:2px;
+    background:var(--purple-light);
+}
+
+.hero h1{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(68px,9vw,116px);
+    font-weight:500;
+    line-height:.92;
+    letter-spacing:-5px;
+}
+
+.hero h1 span{
+    display:block;
+    color:var(--purple-light);
+    font-style:italic;
+}
+
+.hero-description{
+    max-width:510px;
+    margin-top:28px;
+    color:#b9afc6;
+    font-size:14px;
+    line-height:1.95;
+}
+
+.hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:34px;
+}
+
+.meta-pill{
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.045);
+    color:#e5dced;
+    padding:10px 14px;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+/* VECTOR ARTWORK */
+
+.vector-stage{
+    position:relative;
+    height:360px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    perspective:900px;
+}
+
+.vector-orbit{
+    position:absolute;
+    width:290px;
+    height:290px;
+    border:1px solid rgba(167,139,250,.3);
+    border-radius:50%;
+    transform:rotateX(62deg) rotateZ(-20deg);
+}
+
+.vector-orbit.two{
+    width:360px;
+    height:360px;
+    border-color:rgba(167,139,250,.12);
+    transform:rotateX(62deg) rotateZ(40deg);
+}
+
+.vector-core{
+    width:185px;
+    height:185px;
+    background:linear-gradient(145deg,#a78bfa,#6d28d9);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    transform:rotate(-8deg);
+    box-shadow:0 25px 90px rgba(124,58,237,.38);
+    animation:coreFloat 6s ease-in-out infinite;
+}
+
+.vector-core span{
+    color:#160d27;
+    font-family:"Playfair Display",serif;
+    font-size:130px;
+    font-weight:600;
+    line-height:1;
+}
+
+.vector-core::after{
+    content:"";
+    position:absolute;
+    inset:12px;
+    border:1px solid rgba(20,10,40,.3);
+}
+
+.vector-svg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:visible;
+}
+
+.vector-svg line{
+    stroke:#d7c5ff;
+    stroke-width:2;
+    stroke-dasharray:5 7;
+    animation:dash 12s linear infinite;
+}
+
+.vector-svg circle{
+    fill:#d7c5ff;
+}
+
+.vector-caption{
+    position:absolute;
+    right:0;
+    bottom:10px;
+    color:#a99ab9;
+    font-size:9px;
+    letter-spacing:2px;
+    font-weight:700;
+}
+
+@keyframes coreFloat{
+    0%,100%{transform:translateY(0) rotate(-8deg)}
+    50%{transform:translateY(-13px) rotate(-4deg)}
+}
+
+@keyframes dash{
+    to{stroke-dashoffset:-100}
+}
+
+/* MAIN */
+
+main{
+    max-width:1500px;
+    margin:auto;
+    padding:90px 7% 110px;
+}
+
+/* PROGRESS OVERVIEW */
+
+.progress-panel{
+    background:white;
+    border:1px solid var(--line);
+    padding:30px 34px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:30px;
+    align-items:center;
+    margin-top:-137px;
+    position:relative;
+    z-index:4;
+    box-shadow:0 20px 65px rgba(20,10,35,.08);
+}
+
+.progress-kicker{
+    color:var(--purple);
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:9px;
+}
+
+.progress-title{
+    font-family:"Playfair Display",serif;
+    font-size:27px;
+    font-weight:600;
+}
+
+.progress-subtitle{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:6px;
+}
+
+.progress-visual{
     display:flex;
     align-items:center;
     gap:20px;
 }
 
-.home-link{
-    text-decoration:none;
-    color:#111;
-    font-size:11px;
-    font-weight:700;
-    letter-spacing:.4px;
-}
-
-.home-link:hover{
-    color:#7c3aed;
-}
-
-.logout{
-    border:0;
-    background:#111;
-    color:#fff;
-    padding:11px 17px;
-    font-size:10px;
-    font-weight:700;
-    letter-spacing:.5px;
-    cursor:pointer;
-    transition:.25s ease;
-}
-
-.logout:hover{
-    background:#7c3aed;
-}
-
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero{
-    position:relative;
-    overflow:hidden;
-    background:#111;
-    color:#fff;
-    padding:92px 7% 72px;
-    min-height:390px;
-}
-
-.hero-content{
-    position:relative;
-    z-index:3;
-}
-
-.hero-label{
-    color:#a78bfa;
-    font-size:11px;
-    font-weight:700;
-    letter-spacing:3px;
-    margin-bottom:18px;
-}
-
-.hero h1{
-    font-family:"Playfair Display", serif;
-    font-size:clamp(48px, 7vw, 82px);
+.progress-number{
+    font-family:"Playfair Display",serif;
+    font-size:42px;
+    color:var(--purple);
     line-height:1;
-    letter-spacing:-4px;
+    white-space:nowrap;
 }
 
-.hero p{
-    max-width:600px;
-    margin-top:22px;
-    color:#aaa;
-    font-size:15px;
-    line-height:1.8;
+.progress-number small{
+    font-family:"DM Sans",sans-serif;
+    font-size:12px;
+    color:#999;
 }
 
-
-/* =========================================================
-   HERO DECORATION
-   Purple V with arrow above it
-========================================================= */
-
-.hero-decoration{
-    position:absolute;
-    right:5%;
-    top:50%;
-    transform:translateY(-50%);
-    width:330px;
-    height:270px;
-    background:#7c3aed;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+.progress-track{
+    width:190px;
+    height:7px;
+    background:#eee9f3;
     overflow:hidden;
 }
 
-.hero-decoration svg{
-    width:245px;
-    height:245px;
-    overflow:visible;
+.progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#7c3aed,#b69aff);
+    transition:width 1s ease;
 }
 
-.hero-decoration .v-letter{
-    font-family:"Playfair Display", serif;
-    font-size:175px;
-    font-weight:500;
-    fill:#111;
-}
+/* SECTION HEADING */
 
-.hero-decoration .vector-arrow{
-    stroke:#111;
-    stroke-width:8;
-    stroke-linecap:square;
-    stroke-linejoin:miter;
-    fill:none;
-}
-
-.hero-decoration .arrow-head{
-    fill:#111;
-}
-
-
-/* =========================================================
-   MAIN
-========================================================= */
-
-main{
-    padding:88px 7% 110px;
-}
-
-.section-heading{
+.section-intro{
+    margin-top:88px;
     display:flex;
     justify-content:space-between;
     align-items:flex-end;
     gap:35px;
-    margin-bottom:46px;
+    margin-bottom:35px;
 }
 
-.section-label{
-    color:#7c3aed;
+.section-kicker{
+    color:var(--purple);
     font-size:10px;
-    font-weight:700;
+    font-weight:800;
     letter-spacing:2.5px;
-    margin-bottom:12px;
+    margin-bottom:13px;
 }
 
-.section-heading h2{
-    font-family:"Playfair Display", serif;
-    font-size:clamp(38px, 5vw, 60px);
+.section-intro h2{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(38px,5vw,58px);
     line-height:1;
-    letter-spacing:-2.5px;
+    letter-spacing:-2px;
 }
 
-.section-heading p{
-    max-width:410px;
-    color:#666;
-    font-size:13px;
-    line-height:1.8;
+.section-intro p{
+    max-width:390px;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.9;
 }
 
+/* LEARNING PATH */
 
-/* =========================================================
-   TOPIC GRID
-========================================================= */
+.learning-path{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:27px;
+    color:#827a8c;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1.5px;
+}
+
+.path-line{
+    height:1px;
+    flex:1;
+    background:var(--line);
+}
+
+/* TOPIC GRID */
 
 .topics{
     display:grid;
-    grid-template-columns:repeat(2, 1fr);
+    grid-template-columns:repeat(2,minmax(0,1fr));
     gap:18px;
 }
 
 .topic{
-    position:relative;
-    background:#fff;
-    border:1px solid #ddd;
-    min-height:265px;
+    background:white;
+    border:1px solid var(--line);
+    min-height:310px;
     padding:30px;
+    position:relative;
+    overflow:hidden;
     display:flex;
     flex-direction:column;
-    transition:.3s ease;
+    transition:transform .35s,box-shadow .35s,border-color .35s;
+}
+
+.topic::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:3px;
+    background:linear-gradient(90deg,var(--purple),#c4b5fd);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .4s;
 }
 
 .topic:hover{
-    transform:translateY(-5px);
-    box-shadow:0 18px 35px rgba(0,0,0,.07);
+    transform:translateY(-7px);
+    border-color:#cbb7f4;
+    box-shadow:0 22px 50px rgba(50,25,80,.09);
+}
+
+.topic:hover::before{
+    transform:scaleX(1);
 }
 
 .topic.completed{
-    border-color:#111;
+    border-color:#c6dfd1;
 }
 
-
-/* =========================================================
-   TOP ROW
-========================================================= */
+.topic.completed::before{
+    background:var(--green);
+    transform:scaleX(1);
+}
 
 .topic-top{
     display:flex;
     justify-content:space-between;
-    align-items:flex-start;
+    align-items:center;
 }
 
-.topic-number{
-    color:#7c3aed;
+.topic-index{
+    color:#a29aa9;
     font-size:10px;
-    font-weight:700;
-    letter-spacing:1.5px;
+    font-weight:800;
+    letter-spacing:2px;
 }
 
-
-/* =========================================================
-   MATHEMATICAL MINI LOGOS
-========================================================= */
-
-.math-icon{
-    width:62px;
-    height:62px;
-    border:1px solid #ddd;
-    background:#f7f6f2;
+.topic-symbol{
+    width:67px;
+    height:67px;
+    background:#f2edfb;
+    color:var(--purple);
     display:flex;
     align-items:center;
     justify-content:center;
+    font-family:"Playfair Display",serif;
+    font-size:32px;
+    position:relative;
 }
 
-.math-icon svg{
-    width:43px;
-    height:43px;
+.topic-symbol::after{
+    content:"";
+    position:absolute;
+    inset:6px;
+    border:1px solid rgba(124,58,237,.17);
 }
-
-.math-icon text{
-    font-family:"Playfair Display", serif;
-    fill:#111;
-}
-
-.math-icon line,
-.math-icon path{
-    stroke:#111;
-}
-
-.math-icon .arrow{
-    fill:#111;
-    stroke:none;
-}
-
-
-/* =========================================================
-   TOPIC CONTENT
-========================================================= */
 
 .topic h3{
-    font-family:"Playfair Display", serif;
-    font-size:28px;
-    line-height:1.08;
-    letter-spacing:-.7px;
-    margin:27px 0 10px;
+    font-family:"Playfair Display",serif;
+    font-size:29px;
+    font-weight:600;
+    line-height:1.12;
+    letter-spacing:-.6px;
+    margin-top:28px;
 }
 
-.topic p{
-    color:#666;
-    font-size:13px;
-    line-height:1.7;
+.topic-description{
+    color:#77717f;
+    font-size:12px;
+    line-height:1.85;
+    margin-top:12px;
     max-width:470px;
 }
 
-
-/* =========================================================
-   TOPIC BUTTON
-========================================================= */
+.topic-bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:auto;
+    padding-top:28px;
+}
 
 .open-topic{
     display:inline-flex;
     align-items:center;
-    gap:8px;
-    width:max-content;
-    margin-top:auto;
-    padding:11px 16px;
-    background:#111;
-    color:#fff;
+    gap:13px;
+    background:var(--ink);
+    color:white;
     text-decoration:none;
-    font-size:10px;
-    font-weight:700;
-    letter-spacing:.7px;
-    transition:.25s ease;
+    padding:13px 17px;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1px;
+    transition:.25s;
+}
+
+.open-topic span{
+    font-size:15px;
+    transition:transform .25s;
 }
 
 .open-topic:hover{
-    background:#7c3aed;
+    background:var(--purple);
 }
 
-.completed .open-topic{
-    background:#7c3aed;
+.open-topic:hover span{
+    transform:translateX(4px);
 }
 
-
-/* =========================================================
-   COMPLETED BADGE
-========================================================= */
-
-.completed-badge{
-    display:none;
-    color:#111;
+.topic-status{
+    color:#aaa2b1;
     font-size:9px;
-    font-weight:700;
-    letter-spacing:1.3px;
-    margin-top:13px;
+    font-weight:800;
+    letter-spacing:1px;
 }
 
-.topic.completed .completed-badge{
-    display:block;
+.topic.completed .topic-status{
+    color:var(--green);
 }
 
+/* CHAPTER FINISH PANEL */
 
-/* =========================================================
-   BOTTOM STRIP
-========================================================= */
-
-.strip{
-    margin-top:55px;
-    background:#7c3aed;
-    color:#fff;
-    padding:31px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:30px;
+.finish-panel{
+    margin-top:70px;
+    background:
+        radial-gradient(circle at 90% 20%,rgba(167,139,250,.22),transparent 28%),
+        #171020;
+    color:white;
+    padding:48px;
+    position:relative;
+    overflow:hidden;
 }
 
-.strip strong{
-    font-family:"Playfair Display", serif;
-    font-size:25px;
+.finish-panel::after{
+    content:"∴";
+    position:absolute;
+    right:45px;
+    top:-45px;
+    color:rgba(255,255,255,.055);
+    font-family:"Playfair Display",serif;
+    font-size:220px;
+}
+
+.finish-content{
+    position:relative;
+    z-index:2;
+    max-width:650px;
+}
+
+.finish-kicker{
+    color:var(--purple-light);
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:2.5px;
+    margin-bottom:16px;
+}
+
+.finish-panel h3{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(30px,4vw,43px);
+    line-height:1.12;
     font-weight:500;
 }
 
-.strip p{
-    max-width:510px;
-    color:rgba(255,255,255,.86);
+.finish-panel p{
+    color:#bdb2c9;
     font-size:12px;
-    line-height:1.7;
+    line-height:1.9;
+    margin-top:16px;
+    max-width:560px;
 }
 
-
-/* =========================================================
-   FOOTER
-========================================================= */
+/* FOOTER */
 
 footer{
-    background:#111;
-    color:#fff;
-    padding:42px 7%;
+    background:#100b1c;
+    color:white;
+    padding:38px 7%;
     display:flex;
     justify-content:space-between;
     align-items:center;
+    gap:20px;
 }
 
 .footer-logo{
-    font-family:"Playfair Display", serif;
-    font-size:24px;
+    font-family:"Playfair Display",serif;
+    font-size:25px;
     font-weight:600;
 }
 
 .footer-logo span{
-    color:#7c3aed;
+    color:var(--purple-light);
+}
+
+.footer-right{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:12px;
 }
 
 footer p{
-    color:#888;
-    font-size:11px;
+    color:#8e8499;
+    font-size:10px;
 }
 
+.policy-links{
+    display:flex;
+    gap:16px;
+    font-size:10px;
+}
 
-/* =========================================================
-   MOBILE
-========================================================= */
+.policy-links a{
+    color:#aaa0b5;
+    text-decoration:none;
+    transition:.2s;
+}
+
+.policy-links a:hover{
+    color:white;
+}
+
+/* LOADING */
+
+body.loading .topics{
+    opacity:.45;
+    pointer-events:none;
+}
+
+/* RESPONSIVE */
 
 @media(max-width:900px){
-
-    .hero-decoration{
-        right:-70px;
-        opacity:.95;
-        width:270px;
-        height:230px;
+    .hero-inner{
+        grid-template-columns:1fr .75fr;
     }
 
-    .hero-decoration svg{
-        width:205px;
-        height:205px;
-    }
-
-    .hero-decoration .v-letter{
-        font-size:145px;
-    }
-
-    .section-heading{
-        flex-direction:column;
-        align-items:flex-start;
-    }
-
-}
-
-
-@media(max-width:700px){
-
-    nav{
-        height:auto;
-        padding:18px 5%;
-        gap:15px;
-    }
-
-    .logo{
-        font-size:25px;
-    }
-
-    .nav-links{
-        gap:12px;
-    }
-
-    .home-link{
-        font-size:10px;
-    }
-
-    .logout{
-        padding:10px 13px;
-    }
-
-    .hero{
-        padding:70px 5% 65px;
-        min-height:430px;
-    }
-
-    .hero h1{
-        font-size:55px;
-        letter-spacing:-3px;
-    }
-
-    .hero p{
-        max-width:470px;
-    }
-
-    .hero-decoration{
-        width:220px;
-        height:185px;
-        right:-45px;
-        top:auto;
-        bottom:-20px;
-        transform:none;
-        opacity:.9;
-    }
-
-    .hero-decoration svg{
-        width:165px;
-        height:165px;
-    }
-
-    .hero-decoration .v-letter{
-        font-size:120px;
-    }
-
-    .hero-decoration .vector-arrow{
-        stroke-width:6;
+    .vector-stage{
+        transform:scale(.85);
     }
 
     main{
-        padding:70px 5% 85px;
+        padding-left:5%;
+        padding-right:5%;
+    }
+
+    .hero{
+        padding-left:5%;
+        padding-right:5%;
+    }
+}
+
+@media(max-width:700px){
+    nav{
+        padding:0 5%;
+        height:70px;
+    }
+
+    .logo{
+        font-size:23px;
+    }
+
+    .nav-right{
+        gap:13px;
+    }
+
+    .nav-link{
+        font-size:9px;
+    }
+
+    .logout{
+        padding:10px 12px;
+        font-size:9px;
+    }
+
+    .hero{
+        padding:72px 6% 85px;
+        min-height:650px;
+    }
+
+    .hero-inner{
+        grid-template-columns:1fr;
+        gap:10px;
+    }
+
+    .hero h1{
+        font-size:76px;
+        letter-spacing:-4px;
+    }
+
+    .hero-description{
+        font-size:13px;
+    }
+
+    .vector-stage{
+        height:265px;
+        transform:scale(.75);
+        margin-top:-5px;
+    }
+
+    .progress-panel{
+        margin-top:-65px;
+        padding:24px;
+        grid-template-columns:1fr;
+        gap:22px;
+    }
+
+    .progress-visual{
+        justify-content:space-between;
+    }
+
+    .progress-track{
+        flex:1;
+    }
+
+    main{
+        padding:60px 5% 80px;
+    }
+
+    .section-intro{
+        flex-direction:column;
+        align-items:flex-start;
+        margin-top:70px;
     }
 
     .topics{
         grid-template-columns:1fr;
     }
 
-    .strip{
-        flex-direction:column;
-        align-items:flex-start;
+    .topic{
+        min-height:290px;
+        padding:25px;
+    }
+
+    .topic h3{
+        font-size:27px;
+    }
+
+    .finish-panel{
+        padding:32px 25px;
     }
 
     footer{
         flex-direction:column;
-        gap:14px;
         text-align:center;
+        padding:35px 5%;
     }
 
+    .footer-right{
+        align-items:center;
+    }
 }
 
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        scroll-behavior:auto!important;
+        transition-duration:.01ms!important;
+    }
+}
 </style>
-
 </head>
 
-
-<body>
-
-
-<!-- =========================================================
-     NAVIGATION
-========================================================= -->
+<body class="loading">
 
 <nav>
+    <div class="logo">Edu<span>Nova</span></div>
 
-    <div class="logo">
-        Edu<span>Nova</span>
+    <div class="nav-right">
+        <a href="dashboard.html" class="nav-link">← DASHBOARD</a>
+        <button class="logout" onclick="logout()">LOG OUT</button>
     </div>
-
-    <div class="nav-links">
-
-        <a href="dashboard.html" class="home-link">
-            ← DASHBOARD
-        </a>
-
-        <button class="logout" onclick="logout()">
-            LOG OUT
-        </button>
-
-    </div>
-
 </nav>
 
-
-<!-- =========================================================
-     HERO
-========================================================= -->
-
 <header class="hero">
+    <div class="hero-inner">
 
-    <div class="hero-content">
+        <div>
+            <div class="eyebrow">CHAPTER 06 · VECTORS</div>
 
-        <div class="hero-label">
-            CHAPTER 06 • VECTORS
+            <h1>
+                The art of
+                <span>direction.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover how mathematics gives direction a language.
+                Explore the geometry of vectors, understand magnitude,
+                and learn how position can be represented with precision.
+            </p>
+
+            <div class="hero-meta">
+                <div class="meta-pill">04 LEARNING TOPICS</div>
+                <div class="meta-pill">MATHEMATICAL GEOMETRY</div>
+                <div class="meta-pill">YOUR LEARNING JOURNEY</div>
+            </div>
         </div>
 
-        <h1>
-            Vectors.
-        </h1>
+        <div class="vector-stage" aria-hidden="true">
+            <div class="vector-orbit"></div>
+            <div class="vector-orbit two"></div>
 
-        <p>
-            Learn how mathematics describes direction, magnitude
-            and position through vectors and their geometric meaning.
-        </p>
+            <svg class="vector-svg" viewBox="0 0 400 360">
+                <line x1="55" y1="270" x2="320" y2="80"/>
+                <line x1="75" y1="75" x2="320" y2="275"/>
+                <line x1="200" y1="35" x2="200" y2="320"/>
+                <circle cx="55" cy="270" r="5"/>
+                <circle cx="320" cy="80" r="5"/>
+                <circle cx="75" cy="75" r="5"/>
+                <circle cx="320" cy="275" r="5"/>
+                <circle cx="200" cy="35" r="5"/>
+                <circle cx="200" cy="320" r="5"/>
+            </svg>
 
-    </div>
+            <div class="vector-core">
+                <span>V</span>
+            </div>
 
-
-    <!-- Purple hero decoration -->
-    <div class="hero-decoration">
-
-        <svg viewBox="0 0 250 250" aria-hidden="true">
-
-            <!-- V -->
-            <text
-                x="125"
-                y="205"
-                text-anchor="middle"
-                class="v-letter">
-                V
-            </text>
-
-            <!-- Arrow above V -->
-            <line
-                x1="48"
-                y1="62"
-                x2="194"
-                y2="62"
-                class="vector-arrow">
-            </line>
-
-            <polygon
-                points="194,62 174,50 174,74"
-                class="arrow-head">
-            </polygon>
-
-        </svg>
+            <div class="vector-caption">MAGNITUDE · DIRECTION · POSITION</div>
+        </div>
 
     </div>
-
 </header>
-
-
-<!-- =========================================================
-     MAIN CONTENT
-========================================================= -->
 
 <main>
 
-
-    <div class="section-heading">
-
+    <section class="progress-panel">
         <div>
+            <div class="progress-kicker">YOUR CHAPTER PROGRESS</div>
+            <div class="progress-title" id="progressTitle">Your journey starts here.</div>
+            <p class="progress-subtitle" id="progressSubtitle">
+                Every completed topic moves you forward.
+            </p>
+        </div>
 
-            <div class="section-label">
-                CHAPTER TOPICS
+        <div class="progress-visual">
+            <div class="progress-number">
+                <span id="progressCount">0</span><small> / 4</small>
             </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </section>
 
-            <h2>
-                Understand direction.
-            </h2>
-
+    <section class="section-intro">
+        <div>
+            <div class="section-kicker">THE LEARNING EXPERIENCE</div>
+            <h2>Explore the chapter.</h2>
         </div>
 
         <p>
-            Build the foundations of vector mathematics, from basic
-            definitions and geometry to magnitude and position vectors.
+            Begin with the foundations, then move through the geometric
+            ideas and calculations that make vector mathematics work.
+            Each topic builds on the knowledge developed before it.
         </p>
+    </section>
 
+    <div class="learning-path">
+        <span>YOUR LEARNING PATH</span>
+        <div class="path-line"></div>
+        <span>01 — 04</span>
     </div>
 
-
-    <!-- =====================================================
-         TOPIC CARDS
-    ====================================================== -->
-
-    <div class="topics">
-
-
-        <!-- =================================================
-             TOPIC 01
-        ================================================== -->
+    <section class="topics">
 
         <article class="topic" data-topic-number="1">
-
             <div class="topic-top">
-
-                <div class="math-icon">
-
-                    <svg viewBox="0 0 50 50" aria-hidden="true">
-
-                        <text
-                            x="24"
-                            y="34"
-                            text-anchor="middle"
-                            font-size="28">
-                            a
-                        </text>
-
-                        <line
-                            x1="12"
-                            y1="10"
-                            x2="38"
-                            y2="10"
-                            stroke-width="2">
-                        </line>
-
-                        <polygon
-                            points="38,10 32,7 32,13"
-                            class="arrow">
-                        </polygon>
-
-                    </svg>
-
-                </div>
-
-                <div class="topic-number">
-                    01 / 04
-                </div>
-
+                <div class="topic-index">TOPIC 01 / 04</div>
+                <div class="topic-symbol">a⃗</div>
             </div>
 
-            <h3>
-                Definition of Vectors
-            </h3>
+            <h3>Definition of Vectors</h3>
 
-            <p>
-                Understand what a vector is, how it represents
-                magnitude and direction, and how vectors are written.
+            <p class="topic-description">
+                Understand what a vector represents, distinguish
+                magnitude from direction, and become familiar with
+                vector notation.
             </p>
 
-            <a
-                href="definition-of-vectors.html"
-                class="open-topic">
-                OPEN TOPIC →
-            </a>
-
-            <div class="completed-badge">
-                ✓ COMPLETED
+            <div class="topic-bottom">
+                <a href="definition-of-vectors.html" class="open-topic">
+                    EXPLORE TOPIC <span>↗</span>
+                </a>
+                <div class="topic-status">NOT STARTED</div>
             </div>
-
         </article>
-
-
-        <!-- =================================================
-             TOPIC 02
-        ================================================== -->
 
         <article class="topic" data-topic-number="2">
-
             <div class="topic-top">
-
-                <div class="math-icon">
-
-                    <svg viewBox="0 0 50 50" aria-hidden="true">
-
-                        <line
-                            x1="10"
-                            y1="38"
-                            x2="37"
-                            y2="11"
-                            stroke-width="2.5">
-                        </line>
-
-                        <polygon
-                            points="37,11 28,13 35,20"
-                            class="arrow">
-                        </polygon>
-
-                        <line
-                            x1="10"
-                            y1="38"
-                            x2="38"
-                            y2="38"
-                            stroke-width="1.5"
-                            opacity=".35">
-                        </line>
-
-                        <line
-                            x1="10"
-                            y1="38"
-                            x2="10"
-                            y2="10"
-                            stroke-width="1.5"
-                            opacity=".35">
-                        </line>
-
-                    </svg>
-
-                </div>
-
-                <div class="topic-number">
-                    02 / 04
-                </div>
-
+                <div class="topic-index">TOPIC 02 / 04</div>
+                <div class="topic-symbol">↗</div>
             </div>
 
-            <h3>
-                Vector Geometry
-            </h3>
+            <h3>Vector Geometry</h3>
 
-            <p>
-                Explore vectors geometrically and learn how direction,
-                displacement and geometric relationships work together.
+            <p class="topic-description">
+                Explore vectors through geometric representations,
+                displacement and the relationships between
+                different points and directions.
             </p>
 
-            <a
-                href="vectors-geometry.html"
-                class="open-topic">
-                OPEN TOPIC →
-            </a>
-
-            <div class="completed-badge">
-                ✓ COMPLETED
+            <div class="topic-bottom">
+                <a href="vectors-geometry.html" class="open-topic">
+                    EXPLORE TOPIC <span>↗</span>
+                </a>
+                <div class="topic-status">NOT STARTED</div>
             </div>
-
         </article>
-
-
-        <!-- =================================================
-             TOPIC 03
-        ================================================== -->
 
         <article class="topic" data-topic-number="3">
-
             <div class="topic-top">
-
-                <div class="math-icon">
-
-                    <svg viewBox="0 0 50 50" aria-hidden="true">
-
-                        <text
-                            x="25"
-                            y="34"
-                            text-anchor="middle"
-                            font-size="24">
-                            |v|
-                        </text>
-
-                    </svg>
-
-                </div>
-
-                <div class="topic-number">
-                    03 / 04
-                </div>
-
+                <div class="topic-index">TOPIC 03 / 04</div>
+                <div class="topic-symbol">|v|</div>
             </div>
 
-            <h3>
-                Magnitude of a Vector
-            </h3>
+            <h3>Magnitude of a Vector</h3>
 
-            <p>
-                Calculate the length of a vector and connect magnitude
-                with distance and geometric interpretation.
+            <p class="topic-description">
+                Calculate vector lengths and understand how
+                magnitude connects algebraic calculations
+                with geometric distance.
             </p>
 
-            <a
-                href="magnitude-of-a-vector.html"
-                class="open-topic">
-                OPEN TOPIC →
-            </a>
-
-            <div class="completed-badge">
-                ✓ COMPLETED
+            <div class="topic-bottom">
+                <a href="magnitude-of-a-vector.html" class="open-topic">
+                    EXPLORE TOPIC <span>↗</span>
+                </a>
+                <div class="topic-status">NOT STARTED</div>
             </div>
-
         </article>
-
-
-        <!-- =================================================
-             TOPIC 04
-        ================================================== -->
 
         <article class="topic" data-topic-number="4">
-
             <div class="topic-top">
-
-                <div class="math-icon">
-
-                    <svg viewBox="0 0 50 50" aria-hidden="true">
-
-                        <circle
-                            cx="12"
-                            cy="38"
-                            r="3"
-                            fill="#111">
-                        </circle>
-
-                        <circle
-                            cx="38"
-                            cy="12"
-                            r="3"
-                            fill="#111">
-                        </circle>
-
-                        <line
-                            x1="14"
-                            y1="36"
-                            x2="36"
-                            y2="14"
-                            stroke-width="2">
-                        </line>
-
-                        <polygon
-                            points="36,14 28,16 34,22"
-                            class="arrow">
-                        </polygon>
-
-                    </svg>
-
-                </div>
-
-                <div class="topic-number">
-                    04 / 04
-                </div>
-
+                <div class="topic-index">TOPIC 04 / 04</div>
+                <div class="topic-symbol">OP</div>
             </div>
 
-            <h3>
-                Position Vectors
-            </h3>
+            <h3>Position Vectors</h3>
 
-            <p>
+            <p class="topic-description">
                 Represent points using position vectors and connect
-                coordinates with vector notation and geometry.
+                coordinate systems with vector notation and
+                geometric reasoning.
             </p>
 
-            <a
-                href="position-vectors.html"
-                class="open-topic">
-                OPEN TOPIC →
-            </a>
-
-            <div class="completed-badge">
-                ✓ COMPLETED
+            <div class="topic-bottom">
+                <a href="position-vectors.html" class="open-topic">
+                    EXPLORE TOPIC <span>↗</span>
+                </a>
+                <div class="topic-status">NOT STARTED</div>
             </div>
-
         </article>
 
+    </section>
 
-    </div>
-
-
-    <!-- =====================================================
-         BOTTOM STRIP
-    ====================================================== -->
-
-    <div class="strip">
-
-        <strong>
-            Vectors, one direction at a time.
-        </strong>
-
-        <p>
-            Start with the language of vectors, then build toward
-            the geometry and calculations that make them powerful.
-        </p>
-
-    </div>
-
+    <section class="finish-panel">
+        <div class="finish-content">
+            <div class="finish-kicker">THE BIGGER PICTURE</div>
+            <h3>Mathematics is more than remembering formulas.</h3>
+            <p>
+                The aim is to understand why mathematical ideas work,
+                recognize their structure and apply them with confidence.
+                Take each topic at your own pace and build your understanding
+                one step at a time.
+            </p>
+        </div>
+    </section>
 
 </main>
 
-
-<!-- =========================================================
-     FOOTER
-========================================================= -->
-
 <footer>
+    <div class="footer-logo">Edu<span>Nova</span></div>
 
-    <div class="footer-logo">
-        Edu<span>Nova</span>
+    <div class="footer-right">
+        <p>© 2026 EduNova. Mathematics, reimagined.</p>
+
+        <div class="policy-links">
+            <a href="terms.html">Terms of Use</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </div>
     </div>
-
-    <p>
-        © 2026 EduNova. Mathematics, reimagined.
-    </p>
-
-
-<div class="policy-links" style="font-size:12px;display:flex;gap:14px;flex-wrap:wrap;margin-top:12px"><a href="terms.html" style="color:inherit;text-decoration:none">Terms of Use</a><a href="privacy.html" style="color:inherit;text-decoration:none">Privacy Policy</a></div>
 </footer>
 
-
-<!-- =========================================================
-     SUPABASE
-========================================================= -->
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
+/* SUPABASE */
 
 const SUPABASE_URL =
     "https://majvqtbortonsrgdknms.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_J3xbJWRcBIei3PLPg9GG3Q_JAjemfD_";
-
 
 const { createClient } = supabase;
 
@@ -1000,99 +1075,140 @@ const supabaseClient = createClient(
     SUPABASE_PUBLISHABLE_KEY
 );
 
-
-/* =========================================================
-   LOAD VECTOR PROGRESS
-========================================================= */
+/* LOAD PROGRESS */
 
 async function loadVectorsProgress(){
 
-    const {
-        data: { session }
-    } = await supabaseClient.auth.getSession();
+    try{
 
+        const {
+            data: { session },
+            error: sessionError
+        } = await supabaseClient.auth.getSession();
 
-    /* No signed-in user */
+        if(sessionError){
+            throw sessionError;
+        }
 
-    if(!session){
+        if(!session){
+            window.location.href = "index.html";
+            return;
+        }
 
-        location.href = "index.html";
+        const { data, error } = await supabaseClient
+            .from("lesson_progress")
+            .select("topic_number")
+            .eq("user_id", session.user.id)
+            .eq("chapter", "Vectors");
 
-        return;
-    }
+        if(error){
+            throw error;
+        }
 
-
-    /* Get completed Vector topics */
-
-    const { data, error } = await supabaseClient
-        .from("lesson_progress")
-        .select("topic_number")
-        .eq("user_id", session.user.id)
-        .eq("chapter", "Vectors");
-
-
-    if(error){
-
-        console.error(
-            "Could not load Vectors progress:",
-            error
+        const completedTopics = new Set(
+            (data || []).map(row => Number(row.topic_number))
         );
 
-        return;
-    }
+        const cards = document.querySelectorAll(
+            ".topic[data-topic-number]"
+        );
 
+        cards.forEach(card => {
 
-    /* Mark completed topics */
+            const number = Number(card.dataset.topicNumber);
+            const status = card.querySelector(".topic-status");
 
-    if(data){
+            if(completedTopics.has(number)){
 
-        data.forEach(progress => {
+                card.classList.add("completed");
+                status.textContent = "✓ COMPLETED";
 
-            const topic =
-                document.querySelector(
-                    `.topic[data-topic-number="${progress.topic_number}"]`
-                );
+            }else{
 
-            if(topic){
-
-                topic.classList.add("completed");
+                card.classList.remove("completed");
+                status.textContent = "NOT STARTED";
 
             }
 
         });
 
+        updateProgress(completedTopics.size);
+
+    }catch(error){
+
+        console.error("Could not load Vectors progress:",error);
+
+    }finally{
+
+        document.body.classList.remove("loading");
+
     }
 
 }
 
+/* UPDATE PROGRESS DISPLAY */
 
-/* =========================================================
-   LOG OUT
-========================================================= */
+function updateProgress(completed){
+
+    const total = 4;
+    const percentage = (completed / total) * 100;
+
+    document.getElementById("progressCount").textContent = completed;
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+
+    const title = document.getElementById("progressTitle");
+    const subtitle = document.getElementById("progressSubtitle");
+
+    if(completed === 0){
+
+        title.textContent = "Your journey starts here.";
+        subtitle.textContent =
+            "Every completed topic moves you forward.";
+
+    }else if(completed === total){
+
+        title.textContent = "Chapter completed!";
+        subtitle.textContent =
+            "You have completed all four Vectors topics.";
+
+    }else{
+
+        title.textContent = "You're making progress.";
+        subtitle.textContent =
+            `${completed} of ${total} topics completed. Keep building your understanding.`;
+
+    }
+
+}
+
+/* LOG OUT */
 
 async function logout(){
 
-    await supabaseClient.auth.signOut();
+    const { error } = await supabaseClient.auth.signOut();
+
+    if(error){
+        console.error("Logout error:",error);
+        return;
+    }
 
     localStorage.removeItem("eduNovaUsername");
     localStorage.removeItem("eduNovaEmail");
 
-    location.href = "index.html";
+    window.location.href = "index.html";
 
 }
 
-
-/* =========================================================
-   PAGE START
-========================================================= */
+/* START */
 
 document.addEventListener(
     "DOMContentLoaded",
     loadVectorsProgress
 );
-
 </script>
-
 
 </body>
 </html>
+```
