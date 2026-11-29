@@ -1,17 +1,32 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Explore all eight Grade 12 Integration topics on EduNova.">
 
 <title>EduNova | Integration</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+:root{
+    --red:#e52b20;
+    --red-dark:#bd2018;
+    --red-light:#fff0ed;
+    --ink:#111111;
+    --paper:#f7f6f2;
+    --white:#ffffff;
+    --muted:#77736f;
+    --line:#e6e2dc;
+    --green:#16865a;
+}
 
 *{
     box-sizing:border-box;
@@ -19,990 +34,1168 @@
     padding:0;
 }
 
+html{
+    scroll-behavior:smooth;
+}
+
 body{
     font-family:"DM Sans",sans-serif;
-    background:#f7f6f2;
-    color:#111;
+    background:var(--paper);
+    color:var(--ink);
+    overflow-x:hidden;
+}
+
+button,a{
+    -webkit-tap-highlight-color:transparent;
+}
+
+a{
+    color:inherit;
 }
 
 /* NAVIGATION */
 
 nav{
-    height:82px;
+    height:78px;
     padding:0 7%;
     display:flex;
-    align-items:center;
     justify-content:space-between;
-    border-bottom:1px solid #ddd;
-    background:#f7f6f2;
+    align-items:center;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    position:relative;
+    z-index:10;
 }
 
 .logo{
-    font-family:"Playfair Display",serif;
-    font-size:28px;
-    font-weight:700;
+    font:700 28px "Playfair Display",serif;
+    letter-spacing:-1px;
+    text-decoration:none;
 }
 
-.logo span{
-    color:#e52b20;
+.logo span,
+.footer-logo span{
+    color:var(--red);
 }
 
 .nav{
     display:flex;
-    gap:12px;
     align-items:center;
+    gap:12px;
 }
 
 .nav a{
     text-decoration:none;
-    color:#111;
     font-size:10px;
-    font-weight:700;
+    font-weight:800;
     letter-spacing:1px;
-    padding:11px 15px;
+    padding:11px 14px;
+    transition:.2s;
 }
 
 .nav a:hover{
-    color:#e52b20;
+    color:var(--red);
 }
 
 .logout{
     border:0;
-    background:#111;
-    color:#fff;
-    padding:11px 17px;
-    font:700 10px "DM Sans";
+    background:var(--ink);
+    color:white;
+    padding:12px 18px;
+    font:800 10px "DM Sans",sans-serif;
+    letter-spacing:1px;
     cursor:pointer;
+    transition:.25s;
 }
 
 .logout:hover{
-    background:#e52b20;
+    background:var(--red);
 }
-
 
 /* HERO */
 
 .hero{
-    background:#111;
-    color:#fff;
-    padding:85px 7% 75px;
     position:relative;
     overflow:hidden;
+    background:var(--ink);
+    color:white;
+    padding:83px 7% 78px;
+    isolation:isolate;
 }
 
-.hero:after{
+.hero::before{
+    content:"";
+    position:absolute;
+    width:520px;
+    height:520px;
+    right:-100px;
+    top:-220px;
+    border:1px solid rgba(229,43,32,.35);
+    border-radius:50%;
+    box-shadow:
+        0 0 0 45px rgba(229,43,32,.035),
+        0 0 0 95px rgba(229,43,32,.025),
+        0 0 0 145px rgba(229,43,32,.02);
+    z-index:-1;
+}
+
+.hero::after{
     content:"∫";
     position:absolute;
-    right:7%;
-    top:-40px;
-    font:300 330px "Playfair Display";
-    color:#202020;
+    right:11%;
+    bottom:-115px;
+    color:rgba(229,43,32,.13);
+    font:300 440px/1 "Playfair Display",serif;
+    z-index:-1;
+    transform:rotate(-9deg);
 }
 
-.label{
-    color:#e52b20;
-    font-size:11px;
-    font-weight:700;
-    letter-spacing:3px;
-    margin-bottom:18px;
+.hero-inner{
+    max-width:1250px;
+    margin:auto;
     position:relative;
-    z-index:2;
+    z-index:1;
+    animation:heroEnter .8s ease both;
+}
+
+@keyframes heroEnter{
+    from{
+        opacity:0;
+        transform:translateY(18px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.eyebrow{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#ff746b;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:3px;
+    margin-bottom:24px;
+}
+
+.eyebrow::before{
+    content:"";
+    width:27px;
+    height:2px;
+    background:var(--red);
 }
 
 .hero h1{
-    font:600 clamp(50px,7vw,90px)/1 "Playfair Display";
-    letter-spacing:-4px;
-    position:relative;
-    z-index:2;
+    font:600 clamp(58px,9vw,112px)/.98 "Playfair Display",serif;
+    letter-spacing:-5px;
+    max-width:850px;
 }
 
-.hero p{
-    max-width:650px;
-    color:#aaa;
-    margin-top:25px;
-    font-size:15px;
-    line-height:1.8;
-    position:relative;
-    z-index:2;
+.hero h1 span{
+    color:var(--red);
+    font-style:italic;
 }
 
+.hero-description{
+    max-width:590px;
+    margin-top:28px;
+    color:#aaa7a3;
+    font-size:14px;
+    line-height:1.9;
+}
+
+.hero-bottom{
+    display:flex;
+    align-items:center;
+    gap:35px;
+    margin-top:48px;
+    flex-wrap:wrap;
+}
+
+.hero-stat{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.hero-stat strong{
+    font:600 27px "Playfair Display",serif;
+}
+
+.hero-stat span{
+    color:#888;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1.5px;
+}
+
+.hero-divider{
+    width:1px;
+    height:42px;
+    background:#393939;
+}
 
 /* MAIN */
 
 main{
-    padding:85px 7% 110px;
+    max-width:1250px;
+    margin:auto;
+    padding:82px 7% 100px;
 }
 
-.intro{
+/* PROGRESS */
+
+.progress-panel{
+    background:white;
+    border:1px solid var(--line);
+    padding:27px 30px;
+    margin-bottom:78px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+    position:relative;
+    overflow:hidden;
+}
+
+.progress-panel::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    bottom:0;
+    width:4px;
+    background:var(--red);
+}
+
+.progress-copy{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.progress-copy span{
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:2px;
+    color:var(--muted);
+}
+
+.progress-copy strong{
+    font:600 25px "Playfair Display",serif;
+}
+
+.progress-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    min-width:43%;
+}
+
+.progress-track{
+    height:7px;
+    flex:1;
+    background:#eeeae5;
+    overflow:hidden;
+    border-radius:20px;
+}
+
+.progress-fill{
+    width:0%;
+    height:100%;
+    background:var(--red);
+    border-radius:20px;
+    transition:width .8s ease;
+}
+
+.progress-count{
+    white-space:nowrap;
+    font-size:12px;
+    font-weight:800;
+}
+
+.progress-count span{
+    color:var(--red);
+}
+
+/* SECTION INTRO */
+
+.section-heading{
     display:flex;
     justify-content:space-between;
     align-items:end;
-    gap:35px;
-    margin-bottom:50px;
+    gap:25px;
+    margin-bottom:35px;
 }
 
-.intro h2{
-    font:600 clamp(38px,4.5vw,60px)/1.05 "Playfair Display";
+.section-kicker{
+    color:var(--red);
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:2.5px;
+    margin-bottom:15px;
+}
+
+.section-heading h2{
+    font:600 clamp(39px,5vw,63px)/1.05 "Playfair Display",serif;
     letter-spacing:-2px;
 }
 
-.intro p{
-    max-width:430px;
-    color:#666;
-    font-size:14px;
+.section-heading p{
+    max-width:350px;
+    color:var(--muted);
+    font-size:12px;
     line-height:1.8;
+    padding-bottom:5px;
 }
-
 
 /* TOPIC GRID */
 
 .topics{
     display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:18px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:17px;
 }
 
 .topic{
-    background:#fff;
-    border:1px solid #ddd;
-    padding:32px;
-    min-height:250px;
+    min-height:265px;
+    background:white;
+    border:1px solid var(--line);
+    padding:29px;
+    position:relative;
+    overflow:hidden;
     display:flex;
     flex-direction:column;
-    transition:.3s;
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+    animation:cardEnter .65s ease both;
+}
+
+.topic:nth-child(2){animation-delay:.06s}
+.topic:nth-child(3){animation-delay:.12s}
+.topic:nth-child(4){animation-delay:.18s}
+.topic:nth-child(5){animation-delay:.24s}
+.topic:nth-child(6){animation-delay:.30s}
+.topic:nth-child(7){animation-delay:.36s}
+.topic:nth-child(8){animation-delay:.42s}
+
+@keyframes cardEnter{
+    from{
+        opacity:0;
+        transform:translateY(16px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
 .topic:hover{
     transform:translateY(-5px);
-    box-shadow:0 18px 35px rgba(0,0,0,.07);
-}
-/* COMPLETED TOPIC */
-
-.topic.completed{
-    border-color:#111;
-    position:relative;
+    border-color:#d5c9c5;
+    box-shadow:0 17px 40px rgba(25,15,10,.075);
 }
 
-.topic.completed::after{
-    content:"✓ COMPLETED";
+.topic::after{
+    content:attr(data-symbol);
     position:absolute;
-    top:18px;
-    right:18px;
-    background:#111;
-    color:#fff;
-    padding:7px 10px;
-    font-size:8px;
-    font-weight:700;
-    letter-spacing:1.5px;
+    right:22px;
+    bottom:-42px;
+    font:600 125px "Playfair Display",serif;
+    color:rgba(229,43,32,.045);
+    pointer-events:none;
+    transition:.3s;
 }
 
-.topic.completed .topic-symbol{
-    background:#111;
-    color:#fff;
-    border-color:#111;
+.topic:hover::after{
+    color:rgba(229,43,32,.09);
+    transform:translateY(-5px) rotate(-5deg);
 }
 
-.topic.completed .topic-number{
-    color:#111;
-}
-
-.topic.completed .open-topic{
-    background:#e52b20;
-}
-
-.topic.completed .open-topic:hover{
-    background:#111;
-}
 .topic-top{
     display:flex;
     justify-content:space-between;
-    align-items:start;
+    align-items:center;
 }
 
 .topic-number{
-    color:#e52b20;
+    color:var(--red);
     font-size:10px;
-    font-weight:700;
+    font-weight:800;
     letter-spacing:2px;
 }
 
 .topic-symbol{
-    width:58px;
-    height:58px;
-    border:1px solid #ddd;
-    background:#f7f6f2;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font:600 25px "Playfair Display";
+    width:49px;
+    height:49px;
+    display:grid;
+    place-items:center;
+    border:1px solid #f0d5d1;
+    background:var(--red-light);
+    color:var(--red);
+    font:600 23px "Playfair Display",serif;
 }
 
 .topic h3{
-    font:600 27px/1.12 "Playfair Display";
-    margin:27px 0 11px;
+    position:relative;
+    z-index:1;
+    max-width:450px;
+    font:600 26px/1.17 "Playfair Display",serif;
+    letter-spacing:-.5px;
+    margin:28px 0 12px;
 }
 
 .topic p{
-    color:#666;
-    font-size:13px;
-    line-height:1.7;
-    max-width:520px;
+    position:relative;
+    z-index:1;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.8;
+    max-width:450px;
 }
 
-.open-topic{
-    margin-top:auto;
-    align-self:flex-start;
-    border:0;
-    background:#111;
-    color:#fff;
-    padding:12px 18px;
-    font:700 10px "DM Sans";
-    cursor:pointer;
-}
-
-.open-topic:hover{
-    background:#e52b20;
-}
-
-
-/* TOPIC CONTENT */
-
-.lesson{
-    display:none;
-    margin-top:50px;
-    background:#fff;
-    border:1px solid #ddd;
-    padding:45px;
-}
-
-.lesson.active{
-    display:block;
-}
-
-.lesson-label{
-    color:#e52b20;
-    font-size:10px;
-    font-weight:700;
-    letter-spacing:2px;
-    margin-bottom:15px;
-}
-
-.lesson h2{
-    font:600 clamp(34px,4vw,52px)/1.1 "Playfair Display";
-    letter-spacing:-1.5px;
-    margin-bottom:20px;
-}
-
-.lesson p{
-    color:#555;
-    font-size:15px;
-    line-height:1.9;
-}
-
-.close-topic{
-    margin-top:30px;
-    border:1px solid #111;
-    background:#fff;
-    color:#111;
-    padding:11px 18px;
-    font:700 10px "DM Sans";
-    cursor:pointer;
-}
-
-.close-topic:hover{
-    background:#111;
-    color:#fff;
-}
-
-
-/* BOTTOM STRIP */
-
-.strip{
-    margin-top:55px;
-    background:#e52b20;
-    color:#fff;
-    padding:32px;
+.topic-bottom{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    gap:25px;
+    margin-top:auto;
+    padding-top:25px;
+    position:relative;
+    z-index:2;
 }
 
-.strip strong{
-    font:25px "Playfair Display";
+.topic-type{
+    color:#aaa39c;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1.3px;
+    text-transform:uppercase;
 }
 
-.strip p{
-    font-size:12px;
-    line-height:1.6;
+.open-topic{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+    padding:12px 16px;
+    background:var(--ink);
+    color:white;
+    text-decoration:none;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1px;
+    transition:.25s;
+}
+
+.open-topic span{
+    color:#ff766c;
+    font-size:15px;
+    line-height:10px;
+    transition:.25s;
+}
+
+.open-topic:hover{
+    background:var(--red);
+}
+
+.open-topic:hover span{
+    color:white;
+    transform:translateX(4px);
+}
+
+/* COMPLETED */
+
+.topic.completed{
+    border-color:#b9dfce;
+    background:#fbfffc;
+}
+
+.topic.completed .topic-symbol{
+    background:#e7f5ed;
+    color:var(--green);
+    border-color:#c9e7d7;
+}
+
+.topic.completed .topic-number{
+    color:var(--green);
+}
+
+.topic.completed .topic-type{
+    color:var(--green);
+}
+
+.topic.completed .open-topic{
+    background:var(--green);
+}
+
+.topic.completed .open-topic span{
+    color:white;
+}
+
+.topic.completed::before{
+    content:"✓ COMPLETED";
+    position:absolute;
+    top:0;
+    right:0;
+    padding:8px 12px;
+    background:var(--green);
+    color:white;
+    font-size:8px;
+    font-weight:800;
+    letter-spacing:1.2px;
+}
+
+/* BOTTOM FEATURE */
+
+.closing{
+    margin-top:75px;
+    background:var(--ink);
+    color:white;
+    padding:43px 42px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:30px;
+    position:relative;
+    overflow:hidden;
+}
+
+.closing::after{
+    content:"∫";
+    position:absolute;
+    right:8%;
+    top:-80px;
+    color:rgba(229,43,32,.16);
+    font:300 220px "Playfair Display",serif;
+}
+
+.closing-content{
+    position:relative;
+    z-index:1;
+}
+
+.closing-label{
+    color:#ff7167;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:13px;
+}
+
+.closing h3{
+    font:600 clamp(25px,3vw,37px)/1.15 "Playfair Display",serif;
     max-width:520px;
-    color:rgba(255,255,255,.88);
 }
 
+.closing p{
+    color:#999;
+    font-size:11px;
+    line-height:1.8;
+    max-width:470px;
+    margin-top:12px;
+}
+
+.closing-mark{
+    width:75px;
+    height:75px;
+    border:1px solid rgba(229,43,32,.6);
+    display:grid;
+    place-items:center;
+    color:var(--red);
+    font:400 45px "Playfair Display",serif;
+    position:relative;
+    z-index:1;
+    flex-shrink:0;
+}
 
 /* FOOTER */
 
 footer{
     background:#111;
-    color:#fff;
-    padding:40px 7%;
+    color:white;
+    padding:38px 7%;
+}
+
+.footer-inner{
+    max-width:1250px;
+    margin:auto;
     display:flex;
     justify-content:space-between;
     align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
 }
 
 .footer-logo{
-    font:600 24px "Playfair Display";
+    font:600 25px "Playfair Display",serif;
 }
 
-.footer-logo span{
-    color:#e52b20;
+.footer-meta{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:12px;
 }
 
 footer p{
     color:#888;
-    font-size:11px;
+    font-size:10px;
 }
 
+.policy-links{
+    display:flex;
+    gap:18px;
+}
 
-/* MOBILE */
+.policy-links a{
+    color:#aaa;
+    text-decoration:none;
+    font-size:10px;
+    transition:.2s;
+}
 
-@media(max-width:800px){
+.policy-links a:hover{
+    color:var(--red);
+}
 
+/* COMPLETION MESSAGE */
+
+.completion-message{
+    display:none;
+    margin-top:22px;
+    padding:20px 23px;
+    background:#e7f5ed;
+    border:1px solid #b9dfce;
+    color:#176d49;
+    font-size:12px;
+    line-height:1.7;
+    animation:heroEnter .5s ease both;
+}
+
+.completion-message.visible{
+    display:block;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
     nav{
-        height:auto;
-        padding:18px 5%;
-        gap:15px;
-    }
-
-    .nav{
-        gap:3px;
-    }
-
-    .nav a{
-        padding:9px 7px;
-        font-size:9px;
+        padding:0 5%;
     }
 
     .hero{
-        padding:70px 5% 60px;
+        padding:75px 5% 68px;
     }
 
     main{
-        padding:70px 5% 85px;
+        padding:65px 5% 80px;
     }
 
-    .intro{
+    .hero::after{
+        right:-3%;
+        font-size:340px;
+    }
+
+    .progress-panel{
+        margin-bottom:65px;
+    }
+
+    .section-heading{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+}
+
+@media(max-width:600px){
+    nav{
+        height:auto;
+        min-height:72px;
+        padding:14px 5%;
+        gap:10px;
+    }
+
+    .logo{
+        font-size:24px;
+    }
+
+    .nav{
+        gap:2px;
+    }
+
+    .nav a{
+        padding:9px 6px;
+        font-size:8px;
+        letter-spacing:.5px;
+    }
+
+    .logout{
+        padding:10px 9px;
+        font-size:8px;
+    }
+
+    .hero{
+        padding:65px 6% 58px;
+    }
+
+    .hero h1{
+        font-size:clamp(54px,13vw,76px);
+        letter-spacing:-3px;
+    }
+
+    .hero-description{
+        font-size:12px;
+    }
+
+    .hero-bottom{
+        gap:22px;
+        margin-top:35px;
+    }
+
+    .hero-stat strong{
+        font-size:23px;
+    }
+
+    main{
+        padding:55px 5% 70px;
+    }
+
+    .progress-panel{
+        padding:22px 20px;
         flex-direction:column;
         align-items:flex-start;
+        gap:20px;
+    }
+
+    .progress-right{
+        width:100%;
+        min-width:0;
+    }
+
+    .section-heading h2{
+        font-size:43px;
     }
 
     .topics{
         grid-template-columns:1fr;
+        gap:13px;
     }
 
-    .lesson{
-        padding:30px;
+    .topic{
+        min-height:245px;
+        padding:25px;
     }
 
-    .strip{
+    .topic h3{
+        font-size:24px;
+    }
+
+    .closing{
+        padding:31px 25px;
+    }
+
+    .closing-mark{
+        display:none;
+    }
+
+    .footer-inner{
         flex-direction:column;
-        align-items:flex-start;
-    }
-
-    footer{
-        flex-direction:column;
-        gap:15px;
+        align-items:center;
         text-align:center;
     }
 
+    .footer-meta{
+        align-items:center;
+    }
 }
 
+@media(prefers-reduced-motion:reduce){
+    *,
+    *::before,
+    *::after{
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+        scroll-behavior:auto !important;
+    }
+}
 </style>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
-
 <body>
-
 
 <!-- NAVIGATION -->
 
 <nav>
-
-    <div class="logo">
-        Edu<span>Nova</span>
-    </div>
+    <a href="index.html" class="logo">Edu<span>Nova</span></a>
 
     <div class="nav">
-
-        <a href="index.html">
-            ← HOME
-        </a>
-
-        <a href="dashboard.html">
-            DASHBOARD
-        </a>
-
-        <button class="logout" onclick="logout()">
-            LOG OUT
-        </button>
-
+        <a href="index.html">← HOME</a>
+        <a href="dashboard.html">DASHBOARD</a>
+        <button class="logout" onclick="logout()">LOG OUT</button>
     </div>
-
 </nav>
-
-
 
 <!-- HERO -->
 
 <header class="hero">
+    <div class="hero-inner">
 
-    <div class="label">
-        CHAPTER 05 • INTEGRATION
+        <div class="eyebrow">CHAPTER 05 &nbsp; / &nbsp; ADVANCED MATHEMATICS</div>
+
+        <h1>
+            The art of<br>
+            <span>Integration.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover how integration brings mathematical expressions
+            together. Explore numerical methods, standard forms and
+            powerful techniques, building your understanding one method
+            at a time.
+        </p>
+
+        <div class="hero-bottom">
+
+            <div class="hero-stat">
+                <strong>08</strong>
+                <span>TOPICS</span>
+            </div>
+
+            <div class="hero-divider"></div>
+
+            <div class="hero-stat">
+                <strong>01</strong>
+                <span>CHAPTER</span>
+            </div>
+
+            <div class="hero-divider"></div>
+
+            <div class="hero-stat">
+                <strong>∞</strong>
+                <span>WAYS TO EXPLORE</span>
+            </div>
+
+        </div>
+
     </div>
-
-    <h1>
-        Integration.
-    </h1>
-
-    <p>
-        Build your understanding of integration step by step.
-        Explore each method, recognize the structure of an integral,
-        and learn when each technique should be used.
-    </p>
-
 </header>
-
-
 
 <!-- MAIN -->
 
 <main>
 
+    <!-- PROGRESS -->
 
-    <div class="intro">
+    <section class="progress-panel">
 
-        <div>
+        <div class="progress-copy">
+            <span>YOUR CHAPTER PROGRESS</span>
+            <strong id="progress-title">Your journey starts here.</strong>
+        </div>
 
-            <div class="label">
-                CHAPTER TOPICS
+        <div class="progress-right">
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
             </div>
 
-            <h2>
-                Learn the methods.
-            </h2>
-
-        </div>
-
-        <p>
-            Work through the eight topics in order. Each section
-            focuses on one important integration technique or idea.
-        </p>
-
-    </div>
-
-
-
-    <!-- TOPICS -->
-
-    <div class="topics">
-
-
-        <!-- 01 -->
-
-       <div class="topic" data-topic-number="1">
-
-            <div class="topic-top">
-
-                <div class="topic-symbol">
-                    ∼
-                </div>
-
-                <div class="topic-number">
-                    01 / 08
-                </div>
-
+            <div class="progress-count">
+                <span id="completed-count">0</span> / 8
             </div>
 
-            <h3>
-                Trapezium Rule
-            </h3>
-
-            <p>
-                Approximate the area under a curve using trapezia
-                and understand how numerical integration works.
-            </p>
-
-            <a href="trapezium-rule.html" class="open-topic">
-                OPEN TOPIC →
-           </a>
-
         </div>
-
-
-
-        <!-- 02 -->
-
-       <div class="topic" data-topic-number="2">
-
-            <div class="topic-top">
-
-                <div class="topic-symbol">
-                    ∫
-                </div>
-
-                <div class="topic-number">
-                    02 / 08
-                </div>
-
-            </div>
-
-            <h3>
-                Recognize Integrals
-            </h3>
-
-            <p>
-                Learn to recognize common integral forms and identify
-                the appropriate antiderivative.
-            </p>
-
-         <a href="recognize-integrals.html" class="open-topic">
-    OPEN TOPIC →
-</a>
-
-        </div>
-
-
-
-        <!-- 03 -->
-
-       <div class="topic" data-topic-number="3">
-
-            <div class="topic-top">
-
-                <div class="topic-symbol">
-                    θ
-                </div>
-
-                <div class="topic-number">
-                    03 / 08
-                </div>
-
-            </div>
-
-            <h3>
-                Integration Using Trigonometrical Relationships
-            </h3>
-
-            <p>
-                Use trigonometric identities and relationships to
-                simplify expressions before integrating.
-            </p>
-
-           <a href="trigonometrical-relationships.html" class="open-topic">
-    OPEN TOPIC →
-</a>
-
-        </div>
-
-
-
-        <!-- 04 -->
-
-        <div class="topic" data-topic-number="4">
-
-            <div class="topic-top">
-
-                <div class="topic-symbol">
-                    a²
-                </div>
-
-                <div class="topic-number">
-                    04 / 08
-                </div>
-
-            </div>
-
-            <h3>
-                Integration of 1/(x² + a²)
-            </h3>
-
-            <p>
-                Study the standard integral involving x² + a²
-                and understand the form used to evaluate it.
-            </p>
-
-           <a href="integration-1-x2-a2.html" class="open-topic">
-    OPEN TOPIC →
-</a>
-
-        </div>
-
-
-
-        <!-- 05 -->
-
-       <div class="topic" data-topic-number="5">
-
-            <div class="topic-top">
-
-                <div class="topic-symbol">
-                    f′
-                </div>
-
-                <div class="topic-number">
-                    05 / 08
-                </div>
-
-            </div>
-
-            <h3>
-                Integrating Functions in the Form f'(x)/f(x)
-            </h3>
-
-            <p>
-                Recognize the relationship between a function and
-                its derivative when integrating quotients of this form.
-            </p>
-
-            <a href="integration-fprime-over-f.html" class="open-topic">
-    OPEN TOPIC →
-</a>
-        </div>
-
-
-
-        <!-- 06 -->
-
-       <div class="topic" data-topic-number="6">
-
-            <div class="topic-top">
-
-                <div class="topic-symbol">
-                    A/B
-                </div>
-
-                <div class="topic-number">
-                    06 / 08
-                </div>
-
-            </div>
-
-            <h3>
-                Integration Using Partial Fractions
-            </h3>
-
-            <p>
-                Break rational expressions into simpler fractions
-                that can be integrated separately.
-            </p>
-
-            <a href="integration-partial-fractions.html" class="open-topic">
-    OPEN TOPIC →
-</a>
-
-        </div>
-
-
-
-        <!-- 07 -->
-
-       <div class="topic" data-topic-number="7">
-
-            <div class="topic-top">
-
-                <div class="topic-symbol">
-                    u
-                </div>
-
-                <div class="topic-number">
-                    07 / 08
-                </div>
-
-            </div>
-
-            <h3>
-                Integration Using Substitution
-            </h3>
-
-            <p>
-                Use substitution to transform difficult integrals
-                into simpler expressions that can be integrated.
-            </p>
-
-           <a href="integration-substitution.html" class="open-topic">
-    OPEN TOPIC →
-</a>
-        </div>
-
-
-
-        <!-- 08 -->
-
-       <div class="topic" data-topic-number="8">
-
-            <div class="topic-top">
-
-                <div class="topic-symbol">
-                    uv
-                </div>
-
-                <div class="topic-number">
-                    08 / 08
-                </div>
-
-            </div>
-
-            <h3>
-                Integration by Parts
-            </h3>
-
-            <p>
-                Apply integration by parts to products of functions
-                and understand how the method transforms an integral.
-            </p>
-
-           <a href="integration-by-parts.html" class="open-topic">
-    OPEN TOPIC →
-</a>
-        </div>
-
-
-    </div>
-
-
-
-    <!-- LESSON 01 -->
-
-    <section class="lesson" id="lesson1">
-
-        <div class="lesson-label">
-            TOPIC 01 / 08
-        </div>
-
-        <h2>
-            Trapezium Rule
-        </h2>
-
-        <p>
-            This lesson will contain the full explanation,
-            formulas, worked examples and practice questions
-            for the Trapezium Rule.
-        </p>
-
-        <button class="close-topic" onclick="closeLessons()">
-            ← BACK TO TOPICS
-        </button>
 
     </section>
 
+    <!-- TOPICS INTRO -->
 
+    <section>
 
-    <!-- LESSON 02 -->
+        <div class="section-heading">
 
-    <section class="lesson" id="lesson2">
+            <div>
+                <div class="section-kicker">EXPLORE THE CHAPTER</div>
+                <h2>Eight ways to<br>understand integration.</h2>
+            </div>
 
-        <div class="lesson-label">
-            TOPIC 02 / 08
+            <p>
+                Follow the topics in order, explore each technique
+                and develop the confidence to recognize which method
+                an integral requires.
+            </p>
+
         </div>
 
-        <h2>
-            Recognize Integrals
-        </h2>
+        <!-- TOPIC CARDS -->
 
-        <p>
-            This lesson will contain the full explanation,
-            examples and practice for recognizing common
-            integral forms.
-        </p>
+        <div class="topics">
 
-        <button class="close-topic" onclick="closeLessons()">
-            ← BACK TO TOPICS
-        </button>
+            <!-- 01 -->
+
+            <article class="topic" data-topic-number="1" data-symbol="∼">
+
+                <div class="topic-top">
+                    <div class="topic-number">TOPIC 01 / 08</div>
+                    <div class="topic-symbol">∼</div>
+                </div>
+
+                <h3>Trapezium Rule</h3>
+
+                <p>
+                    Approximate the area under a curve using trapezia
+                    and understand how numerical integration works.
+                </p>
+
+                <div class="topic-bottom">
+                    <span class="topic-type">Numerical integration</span>
+                    <a href="trapezium-rule.html" class="open-topic">
+                        OPEN TOPIC <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+            <!-- 02 -->
+
+            <article class="topic" data-topic-number="2" data-symbol="∫">
+
+                <div class="topic-top">
+                    <div class="topic-number">TOPIC 02 / 08</div>
+                    <div class="topic-symbol">∫</div>
+                </div>
+
+                <h3>Recognize Integrals</h3>
+
+                <p>
+                    Learn to recognize common integral forms and identify
+                    the appropriate antiderivative.
+                </p>
+
+                <div class="topic-bottom">
+                    <span class="topic-type">Standard forms</span>
+                    <a href="recognize-integrals.html" class="open-topic">
+                        OPEN TOPIC <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+            <!-- 03 -->
+
+            <article class="topic" data-topic-number="3" data-symbol="θ">
+
+                <div class="topic-top">
+                    <div class="topic-number">TOPIC 03 / 08</div>
+                    <div class="topic-symbol">θ</div>
+                </div>
+
+                <h3>Integration Using Trigonometrical Relationships</h3>
+
+                <p>
+                    Use trigonometric identities and relationships to
+                    simplify expressions before integrating.
+                </p>
+
+                <div class="topic-bottom">
+                    <span class="topic-type">Trigonometric methods</span>
+                    <a href="trigonometrical-relationships.html" class="open-topic">
+                        OPEN TOPIC <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+            <!-- 04 -->
+
+            <article class="topic" data-topic-number="4" data-symbol="a²">
+
+                <div class="topic-top">
+                    <div class="topic-number">TOPIC 04 / 08</div>
+                    <div class="topic-symbol">a²</div>
+                </div>
+
+                <h3>Integration of 1/(x² + a²)</h3>
+
+                <p>
+                    Study the standard integral involving x² + a²
+                    and understand the form used to evaluate it.
+                </p>
+
+                <div class="topic-bottom">
+                    <span class="topic-type">Special integral forms</span>
+                    <a href="integration-1-x2-a2.html" class="open-topic">
+                        OPEN TOPIC <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+            <!-- 05 -->
+
+            <article class="topic" data-topic-number="5" data-symbol="f′">
+
+                <div class="topic-top">
+                    <div class="topic-number">TOPIC 05 / 08</div>
+                    <div class="topic-symbol">f′</div>
+                </div>
+
+                <h3>Integrating Functions in the Form f′(x)/f(x)</h3>
+
+                <p>
+                    Recognize the relationship between a function and
+                    its derivative when integrating quotients of this form.
+                </p>
+
+                <div class="topic-bottom">
+                    <span class="topic-type">Function relationships</span>
+                    <a href="integration-fprime-over-f.html" class="open-topic">
+                        OPEN TOPIC <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+            <!-- 06 -->
+
+            <article class="topic" data-topic-number="6" data-symbol="A/B">
+
+                <div class="topic-top">
+                    <div class="topic-number">TOPIC 06 / 08</div>
+                    <div class="topic-symbol">A/B</div>
+                </div>
+
+                <h3>Integration Using Partial Fractions</h3>
+
+                <p>
+                    Break rational expressions into simpler fractions
+                    that can be integrated separately.
+                </p>
+
+                <div class="topic-bottom">
+                    <span class="topic-type">Algebraic techniques</span>
+                    <a href="integration-partial-fractions.html" class="open-topic">
+                        OPEN TOPIC <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+            <!-- 07 -->
+
+            <article class="topic" data-topic-number="7" data-symbol="u">
+
+                <div class="topic-top">
+                    <div class="topic-number">TOPIC 07 / 08</div>
+                    <div class="topic-symbol">u</div>
+                </div>
+
+                <h3>Integration Using Substitution</h3>
+
+                <p>
+                    Use substitution to transform difficult integrals
+                    into simpler expressions that can be integrated.
+                </p>
+
+                <div class="topic-bottom">
+                    <span class="topic-type">Substitution methods</span>
+                    <a href="integration-substitution.html" class="open-topic">
+                        OPEN TOPIC <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+            <!-- 08 -->
+
+            <article class="topic" data-topic-number="8" data-symbol="uv">
+
+                <div class="topic-top">
+                    <div class="topic-number">TOPIC 08 / 08</div>
+                    <div class="topic-symbol">uv</div>
+                </div>
+
+                <h3>Integration by Parts</h3>
+
+                <p>
+                    Apply integration by parts to products of functions
+                    and understand how the method transforms an integral.
+                </p>
+
+                <div class="topic-bottom">
+                    <span class="topic-type">Advanced techniques</span>
+                    <a href="integration-by-parts.html" class="open-topic">
+                        OPEN TOPIC <span>→</span>
+                    </a>
+                </div>
+
+            </article>
+
+        </div>
+
+        <div class="completion-message" id="completion-message">
+            <strong>Chapter completed!</strong>
+            <br>
+            You have completed all eight Integration topics.
+            An excellent milestone in your mathematical journey.
+        </div>
 
     </section>
 
+    <!-- CLOSING -->
 
+    <section class="closing">
 
-    <!-- LESSON 03 -->
+        <div class="closing-content">
+            <div class="closing-label">MATHEMATICS, MADE CLEAR.</div>
 
-    <section class="lesson" id="lesson3">
+            <h3>Every method has a purpose. Learn to recognize it.</h3>
 
-        <div class="lesson-label">
-            TOPIC 03 / 08
+            <p>
+                From numerical approximation to integration by parts,
+                each topic adds another tool to your mathematical toolkit.
+            </p>
         </div>
 
-        <h2>
-            Integration Using Trigonometrical Relationships
-        </h2>
-
-        <p>
-            This lesson will contain the relevant trigonometric
-            relationships, worked examples and exercises.
-        </p>
-
-        <button class="close-topic" onclick="closeLessons()">
-            ← BACK TO TOPICS
-        </button>
+        <div class="closing-mark">∫</div>
 
     </section>
-
-
-
-    <!-- LESSON 04 -->
-
-    <section class="lesson" id="lesson4">
-
-        <div class="lesson-label">
-            TOPIC 04 / 08
-        </div>
-
-        <h2>
-            Integration of 1/(x² + a²)
-        </h2>
-
-        <p>
-            This lesson will explain the standard form,
-            its structure and how to apply it correctly.
-        </p>
-
-        <button class="close-topic" onclick="closeLessons()">
-            ← BACK TO TOPICS
-        </button>
-
-    </section>
-
-
-
-
-
-    <!-- LESSON 06 -->
-
-    <section class="lesson" id="lesson6">
-
-        <div class="lesson-label">
-            TOPIC 06 / 08
-        </div>
-
-        <h2>
-            Integration Using Partial Fractions
-        </h2>
-
-        <p>
-            This lesson will explain how to decompose rational
-            functions and integrate the resulting expressions.
-        </p>
-
-        <button class="close-topic" onclick="closeLessons()">
-            ← BACK TO TOPICS
-        </button>
-
-    </section>
-
-
-
-    <!-- LESSON 07 -->
-
-    <section class="lesson" id="lesson7">
-
-        <div class="lesson-label">
-            TOPIC 07 / 08
-        </div>
-
-        <h2>
-            Integration Using Substitution
-        </h2>
-
-        <p>
-            This lesson will explain substitution step by step,
-            including how to select a suitable substitution.
-        </p>
-
-        <button class="close-topic" onclick="closeLessons()">
-            ← BACK TO TOPICS
-        </button>
-
-    </section>
-
-
-
-    <!-- LESSON 08 -->
-
-    <section class="lesson" id="lesson8">
-
-        <div class="lesson-label">
-            TOPIC 08 / 08
-        </div>
-
-        <h2>
-            Integration by Parts
-        </h2>
-
-        <p>
-            This lesson will explain the integration-by-parts
-            formula, when to use it and how to apply it.
-        </p>
-
-        <button class="close-topic" onclick="closeLessons()">
-            ← BACK TO TOPICS
-        </button>
-
-    </section>
-
-
-
-    <!-- STRIP -->
-
-    <div class="strip">
-
-        <strong>
-            Integration, one method at a time.
-        </strong>
-
-        <p>
-            Eight topics designed to take you from recognizing
-            an integral to confidently choosing the right method.
-        </p>
-
-    </div>
-
 
 </main>
-
-
 
 <!-- FOOTER -->
 
 <footer>
+    <div class="footer-inner">
 
-    <div class="footer-logo">
-        Edu<span>Nova</span>
+        <div class="footer-logo">Edu<span>Nova</span></div>
+
+        <div class="footer-meta">
+            <p>© 2026 EduNova. Mathematics, reimagined.</p>
+
+            <div class="policy-links">
+                <a href="terms.html">Terms of Use</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+        </div>
+
     </div>
-
-    <p>
-        © 2026 EduNova. Mathematics, reimagined.
-    </p>
-
-
-<div class="policy-links" style="font-size:12px;display:flex;gap:14px;flex-wrap:wrap;margin-top:12px"><a href="terms.html" style="color:inherit;text-decoration:none">Terms of Use</a><a href="privacy.html" style="color:inherit;text-decoration:none">Privacy Policy</a></div>
 </footer>
 
-
+<!-- SUPABASE AND PROGRESS -->
 
 <script>
-
 /* ================================
-   SUPABASE
+   SUPABASE CONFIGURATION
 ================================ */
 
 const SUPABASE_URL = "https://majvqtbortonsrgdknms.supabase.co";
 
-/*
-   Paste the same Supabase publishable key
-   you are already using on your lesson pages.
-*/
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_J3xbJWRcBIei3PLPg9GG3Q_JAjemfD_";
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_J3xbJWRcBIei3PLPg9GG3Q_JAjemfD_";
 
 const { createClient } = supabase;
 
@@ -1013,41 +1206,25 @@ const supabaseClient = createClient(
 
 
 /* ================================
-   CHECK LOGIN + LOAD PROGRESS
+   LOAD STUDENT PROGRESS
 ================================ */
 
-async function loadIntegrationProgress() {
+async function loadIntegrationProgress(){
 
     const {
         data: { session },
         error: sessionError
     } = await supabaseClient.auth.getSession();
 
-    if (sessionError) {
-
-        console.error(
-            "Session error:",
-            sessionError
-        );
-
+    if(sessionError){
+        console.error("Session error:", sessionError);
         return;
     }
 
-    /*
-       If there is no active Supabase session,
-       send the user back to the login page.
-    */
-
-    if (!session) {
-
+    if(!session){
         window.location.href = "index.html";
         return;
     }
-
-
-    /* ================================
-       GET COMPLETED TOPICS
-    ================================= */
 
     const {
         data,
@@ -1058,55 +1235,71 @@ async function loadIntegrationProgress() {
         .eq("user_id", session.user.id)
         .eq("chapter", "Integration");
 
-
-    if (error) {
-
-        console.error(
-            "Progress loading error:",
-            error
-        );
-
+    if(error){
+        console.error("Progress loading error:", error);
         return;
     }
 
-
-    /*
-       Create a Set containing the completed
-       topic numbers for this student.
-    */
-
     const completedTopics = new Set(
-        (data || []).map(function(row) {
-            return Number(row.topic_number);
-        })
+        (data || [])
+            .map(row => Number(row.topic_number))
+            .filter(number => Number.isInteger(number) && number >= 1 && number <= 8)
     );
 
+    const topicCards = document.querySelectorAll(
+        ".topic[data-topic-number]"
+    );
 
-    /* ================================
-       UPDATE TOPIC CARDS
-    ================================= */
+    topicCards.forEach(card => {
 
-    const topicCards =
-        document.querySelectorAll(
-            ".topic[data-topic-number]"
-        );
+        const topicNumber = Number(card.dataset.topicNumber);
 
-
-    topicCards.forEach(function(card) {
-
-        const topicNumber =
-            Number(
-                card.dataset.topicNumber
-            );
-
-
-        if (completedTopics.has(topicNumber)) {
-
+        if(completedTopics.has(topicNumber)){
             card.classList.add("completed");
-
         }
 
     });
+
+    updateProgressDisplay(completedTopics.size);
+
+}
+
+
+/* ================================
+   UPDATE PROGRESS DISPLAY
+================================ */
+
+function updateProgressDisplay(completed){
+
+    const total = 8;
+
+    const percentage = (completed / total) * 100;
+
+    document.getElementById("completed-count").textContent =
+        completed;
+
+    document.getElementById("progress-fill").style.width =
+        percentage + "%";
+
+    const title = document.getElementById("progress-title");
+
+    if(completed === 0){
+        title.textContent = "Your journey starts here.";
+    }
+    else if(completed === total){
+        title.textContent = "A chapter mastered.";
+    }
+    else if(completed >= 5){
+        title.textContent = "You're making excellent progress.";
+    }
+    else{
+        title.textContent = "Keep building your understanding.";
+    }
+
+    if(completed === total){
+        document.getElementById("completion-message")
+            .classList.add("visible");
+    }
 
 }
 
@@ -1115,17 +1308,17 @@ async function loadIntegrationProgress() {
    LOG OUT
 ================================ */
 
-async function logout() {
+async function logout(){
 
-    await supabaseClient.auth.signOut();
+    const { error } = await supabaseClient.auth.signOut();
 
-    localStorage.removeItem(
-        "eduNovaUsername"
-    );
+    if(error){
+        console.error("Logout error:", error);
+        return;
+    }
 
-    localStorage.removeItem(
-        "eduNovaEmail"
-    );
+    localStorage.removeItem("eduNovaUsername");
+    localStorage.removeItem("eduNovaEmail");
 
     window.location.href = "index.html";
 
@@ -1136,13 +1329,12 @@ async function logout() {
    START
 ================================ */
 
-document.addEventListener(
-    "DOMContentLoaded",
-    function() {
+document.addEventListener("DOMContentLoaded", function(){
 
-        loadIntegrationProgress();
+    loadIntegrationProgress();
 
-    }
-);
-
+});
 </script>
+
+</body>
+</html>
