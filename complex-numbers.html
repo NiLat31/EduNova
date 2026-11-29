@@ -3,50 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#211915">
-<meta name="description" content="Explore the Complex Numbers chapter on EduNova. Learn complex number operations, roots, polynomial equations, and polar form.">
-
+<meta name="theme-color" content="#100C0A">
+<meta name="description" content="Explore Complex Numbers through EduNova's interactive mathematical learning experience.">
 <title>EduNova | Complex Numbers</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
-  --accent:#B85C38;
-  --bright:#D97745;
-  --light:#F2C6A8;
-  --pale:#F9E8DC;
-  --paper:#FFF9F5;
-  --white:#FFFFFF;
-  --ink:#35251F;
-  --muted:#88766D;
-  --line:#EADBD2;
-  --dark:#211915;
-  --dark-soft:#30221C;
-  --green:#397B61;
-  --shadow:0 18px 55px rgba(67,38,25,.08);
+  --orange:#FF884D;
+  --copper:#B85C38;
+  --gold:#FFD0A8;
+  --bg:#100C0A;
+  --panel:#19110E;
+  --text:#FFF3E9;
+  --muted:#A99589;
+  --line:rgba(255,190,150,.14);
+  --green:#83D6A8;
 }
 
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-html{
-  scroll-behavior:smooth;
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{
+  background:var(--bg);
+  color:var(--text);
   font-family:"DM Sans",sans-serif;
-  background:var(--paper);
-  color:var(--ink);
   overflow-x:hidden;
 }
+body::selection{background:var(--orange);color:#160C07}
+
+#universe{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+  opacity:.8;
+}
+
+.noise{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+main,nav,footer{position:relative;z-index:2}
 
 /* NAVIGATION */
 
@@ -56,759 +64,743 @@ nav{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  background:rgba(255,249,245,.96);
   border-bottom:1px solid var(--line);
-  position:relative;
-  z-index:10;
+  background:rgba(16,12,10,.78);
+  backdrop-filter:blur(18px);
+  position:sticky;
+  top:0;
+  z-index:20;
 }
 
 .logo{
-  font:700 27px "Playfair Display",serif;
-  color:var(--ink);
+  color:white;
   text-decoration:none;
-  letter-spacing:-.7px;
+  font:700 27px "Playfair Display",serif;
+  letter-spacing:-1px;
 }
-
-.logo span,
-.footer-logo span{
-  color:var(--accent);
-}
+.logo span{color:var(--orange)}
 
 .nav{
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:12px;
 }
-
 .nav a{
-  color:var(--ink);
+  color:#D9C9BF;
   text-decoration:none;
-  font-size:10px;
+  font-size:9px;
   font-weight:800;
-  letter-spacing:1px;
-  padding:12px 14px;
-  transition:color .2s;
+  letter-spacing:1.3px;
+  padding:12px;
+  transition:.25s;
 }
-
-.nav a:hover{
-  color:var(--accent);
-}
+.nav a:hover{color:var(--orange)}
 
 .logout{
-  border:0;
-  background:var(--dark);
+  border:1px solid var(--line);
+  background:transparent;
   color:white;
-  padding:12px 18px;
-  font:800 10px "DM Sans",sans-serif;
-  letter-spacing:.8px;
+  padding:11px 17px;
+  font:800 9px "DM Sans";
+  letter-spacing:1px;
   cursor:pointer;
-  transition:background .2s;
+  transition:.25s;
 }
-
 .logout:hover{
-  background:var(--accent);
+  background:var(--orange);
+  border-color:var(--orange);
+  color:#160C07;
 }
 
-/* HERO */
+/* INTRO */
 
 .hero{
-  min-height:510px;
-  background:
-    radial-gradient(ellipse at 82% 45%,rgba(184,92,56,.19),transparent 37%),
-    linear-gradient(115deg,#211915 0%,#2B1E18 55%,#38241B 100%);
-  color:white;
-  padding:82px 7% 78px;
-  position:relative;
-  overflow:hidden;
+  min-height:calc(100vh - 78px);
   display:flex;
   align-items:center;
+  padding:85px 7%;
+  position:relative;
+  overflow:hidden;
 }
 
-.hero::before{
-  content:"";
+.hero-glow{
   position:absolute;
-  inset:0;
-  opacity:.13;
-  background-image:
-    linear-gradient(rgba(242,198,168,.13) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(242,198,168,.13) 1px,transparent 1px);
-  background-size:48px 48px;
-  mask-image:linear-gradient(90deg,transparent 5%,black 100%);
-}
-
-.hero::after{
-  content:"";
-  position:absolute;
-  width:500px;
-  height:500px;
-  border:1px solid rgba(242,198,168,.09);
+  width:650px;
+  height:650px;
   border-radius:50%;
-  right:8%;
+  right:0;
   top:50%;
-  transform:translateY(-50%);
-  box-shadow:
-    0 0 0 55px rgba(242,198,168,.025),
-    0 0 0 110px rgba(242,198,168,.018);
+  transform:translate(12%,-50%);
+  background:radial-gradient(circle,rgba(184,92,56,.18),rgba(184,92,56,.045) 43%,transparent 70%);
+  animation:breathing 7s ease-in-out infinite;
+}
+
+@keyframes breathing{
+  0%,100%{transform:translate(12%,-50%) scale(.9);opacity:.65}
+  50%{transform:translate(12%,-50%) scale(1.13);opacity:1}
 }
 
 .hero-content{
+  max-width:650px;
   position:relative;
-  z-index:2;
-  max-width:680px;
+  z-index:4;
 }
 
 .eyebrow{
   display:flex;
   align-items:center;
-  gap:12px;
-  color:var(--light);
+  gap:13px;
+  color:var(--orange);
   font-size:10px;
   font-weight:800;
-  letter-spacing:3px;
-  text-transform:uppercase;
+  letter-spacing:4px;
+  animation:rise .9s both;
 }
-
 .eyebrow::before{
   content:"";
-  width:28px;
+  width:35px;
   height:1px;
-  background:var(--bright);
+  background:var(--orange);
+  box-shadow:0 0 12px var(--orange);
 }
 
 .hero h1{
-  font:600 clamp(52px,7vw,91px)/.99 "Playfair Display",serif;
-  letter-spacing:-3.5px;
-  margin-top:26px;
+  font:600 clamp(60px,9vw,118px)/.92 "Playfair Display",serif;
+  letter-spacing:-5px;
+  margin-top:30px;
+  animation:rise 1s .12s both;
 }
-
-.hero h1 em{
-  color:var(--light);
-  font-weight:500;
+.hero h1 span{
+  display:block;
+  color:var(--orange);
+  font-style:italic;
+  text-shadow:0 0 55px rgba(255,136,77,.23);
 }
 
 .hero-description{
-  max-width:580px;
-  color:#C9B9AF;
+  max-width:480px;
+  color:#BDA99D;
   font-size:14px;
-  line-height:1.95;
-  margin-top:25px;
+  line-height:2;
+  margin-top:30px;
+  animation:rise 1s .25s both;
 }
 
-.hero-meta{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:32px;
-}
-
-.meta-item{
+.hero-bottom{
   display:flex;
   align-items:center;
-  gap:9px;
-  border:1px solid rgba(242,198,168,.19);
-  background:rgba(255,255,255,.035);
-  padding:11px 15px;
-  color:#E8D9D0;
+  gap:22px;
+  margin-top:37px;
+  animation:rise 1s .4s both;
+}
+
+.enter-button{
+  display:inline-flex;
+  align-items:center;
+  gap:25px;
+  background:var(--orange);
+  color:#1B0E08;
+  padding:16px 21px;
+  text-decoration:none;
   font-size:10px;
-  font-weight:700;
-  letter-spacing:.7px;
+  font-weight:800;
+  letter-spacing:1px;
+  transition:.3s;
+}
+.enter-button:hover{
+  background:#FFD0A8;
+  gap:36px;
+  box-shadow:0 0 35px rgba(255,136,77,.3);
+}
+.enter-button span{font-size:17px}
+
+.hero-caption{
+  color:#88766B;
+  font-size:9px;
+  letter-spacing:1.5px;
+  line-height:1.8;
 }
 
-.meta-dot{
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:var(--bright);
-}
+/* ANIMATED COMPLEX PLANE */
 
-.hero-art{
+.plane-stage{
   position:absolute;
-  z-index:1;
-  width:min(420px,39vw);
-  right:8%;
+  width:min(590px,53vw);
+  aspect-ratio:1;
+  right:3%;
   top:50%;
   transform:translateY(-50%);
-  opacity:.96;
+  z-index:2;
+  animation:stageIn 1.5s .2s both;
 }
 
-.hero-watermark{
+@keyframes stageIn{
+  from{opacity:0;transform:translate(35px,-50%) scale(.85)}
+  to{opacity:1;transform:translate(0,-50%) scale(1)}
+}
+
+.plane-ring{
   position:absolute;
-  right:8%;
-  top:-110px;
-  color:rgba(217,119,69,.055);
-  font:italic 500 520px "Playfair Display",serif;
-  line-height:1;
-  pointer-events:none;
+  inset:9%;
+  border:1px solid rgba(255,170,120,.13);
+  border-radius:50%;
+  animation:spin 35s linear infinite;
+}
+.plane-ring::before,
+.plane-ring::after{
+  content:"";
+  position:absolute;
+  inset:12%;
+  border:1px dashed rgba(255,170,120,.17);
+  border-radius:50%;
+}
+.plane-ring::after{
+  inset:25%;
+  border-style:solid;
+  border-color:rgba(255,170,120,.10);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.plane-svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+.axis{
+  stroke:rgba(255,210,180,.38);
+  stroke-width:1;
+}
+.gridline{
+  stroke:rgba(255,210,180,.09);
+  stroke-width:1;
+}
+.vector-line{
+  stroke:var(--orange);
+  stroke-width:2.5;
+  stroke-linecap:round;
+  stroke-dasharray:500;
+  stroke-dashoffset:500;
+  animation:drawVector 2s 1.2s ease forwards;
+  filter:drop-shadow(0 0 8px rgba(255,136,77,.8));
+}
+@keyframes drawVector{to{stroke-dashoffset:0}}
+
+.orbit{
+  fill:none;
+  stroke:rgba(255,136,77,.38);
+  stroke-width:1.2;
+  stroke-dasharray:5 8;
+  transform-origin:250px 250px;
+  animation:spin 18s linear infinite reverse;
+}
+.moving-point{
+  fill:var(--gold);
+  filter:drop-shadow(0 0 10px var(--orange));
+}
+.point-halo{
+  fill:none;
+  stroke:var(--orange);
+  stroke-width:1;
+  animation:pulse 2s ease-out infinite;
+  transform-origin:350px 130px;
+}
+@keyframes pulse{
+  0%{transform:scale(.6);opacity:1}
+  100%{transform:scale(2.7);opacity:0}
 }
 
-/* MAIN */
+.plane-label{
+  fill:#F4C6A8;
+  font:italic 17px "Playfair Display";
+}
+.plane-small{
+  fill:#B99C8C;
+  font:11px "DM Sans";
+  letter-spacing:1px;
+}
+.hero-formula{
+  position:absolute;
+  right:10%;
+  bottom:13%;
+  color:rgba(255,205,170,.65);
+  font:italic 21px "Playfair Display";
+  letter-spacing:1px;
+  animation:formulaFloat 5s ease-in-out infinite;
+}
+@keyframes formulaFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
 
-main{
-  padding:82px 7% 100px;
-  max-width:1600px;
+@keyframes rise{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* CHAPTER INTRO */
+
+.chapter{
+  padding:110px 7% 100px;
+  max-width:1500px;
   margin:auto;
 }
 
-.section-heading{
+.section-top{
   display:flex;
   justify-content:space-between;
   align-items:end;
-  gap:35px;
-  margin-bottom:35px;
+  gap:30px;
+  margin-bottom:65px;
 }
 
-.section-kicker{
-  color:var(--accent);
-  font-size:10px;
+.section-label{
+  color:var(--orange);
+  font-size:9px;
   font-weight:800;
-  letter-spacing:3px;
-  margin-bottom:13px;
+  letter-spacing:4px;
+  margin-bottom:17px;
 }
-
-.section-heading h2{
-  font:600 clamp(35px,4.5vw,54px)/1.08 "Playfair Display",serif;
-  letter-spacing:-1.8px;
+.section-top h2{
+  font:600 clamp(40px,6vw,69px)/1.05 "Playfair Display";
+  letter-spacing:-2px;
 }
-
-.section-description{
-  max-width:430px;
+.section-top h2 em{
+  color:var(--orange);
+  font-weight:500;
+}
+.section-top p{
+  max-width:380px;
   color:var(--muted);
   font-size:13px;
   line-height:1.9;
-  padding-bottom:4px;
 }
 
-/* PROGRESS */
+/* PROGRESS ORBIT */
 
-.progress-panel{
-  background:var(--white);
-  border:1px solid var(--line);
-  padding:25px 29px;
-  margin-bottom:27px;
+.progress-universe{
+  position:relative;
   display:grid;
-  grid-template-columns:auto 1fr auto;
+  grid-template-columns:180px 1fr;
   align-items:center;
-  gap:25px;
-  box-shadow:0 8px 28px rgba(67,38,25,.035);
-}
-
-.progress-icon{
-  width:48px;
-  height:48px;
-  background:var(--pale);
-  color:var(--accent);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font:600 22px "Playfair Display",serif;
-}
-
-.progress-info{
-  min-width:0;
-}
-
-.progress-topline{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  align-items:center;
-  margin-bottom:12px;
-}
-
-.progress-title{
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.2px;
-}
-
-.progress-count{
-  color:var(--accent);
-  font-size:11px;
-  font-weight:800;
-  white-space:nowrap;
-}
-
-.progress-track{
-  height:6px;
-  background:#F0E6E0;
+  gap:35px;
+  padding:30px 38px;
+  margin-bottom:65px;
+  background:linear-gradient(110deg,rgba(255,136,77,.09),rgba(255,255,255,.018));
+  border:1px solid var(--line);
   overflow:hidden;
 }
-
-.progress-fill{
-  width:0%;
-  height:100%;
-  background:linear-gradient(90deg,var(--accent),var(--bright));
-  transition:width .7s ease;
+.progress-universe::after{
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  right:-120px;
+  top:-180px;
+  border:1px solid rgba(255,136,77,.12);
+  border-radius:50%;
+  box-shadow:0 0 0 35px rgba(255,136,77,.025),0 0 0 70px rgba(255,136,77,.02);
 }
-
-.progress-note{
-  color:var(--muted);
-  font-size:10px;
-  margin-top:10px;
-}
-
-.progress-percent{
-  font:600 31px "Playfair Display",serif;
-  color:var(--accent);
-  min-width:55px;
-  text-align:right;
-}
-
-/* TOPIC CARDS */
-
-.topic-grid{
+.progress-orbit{
+  width:145px;
+  height:145px;
+  position:relative;
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  place-items:center;
+}
+.progress-orbit svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  transform:rotate(-90deg);
+}
+.progress-orbit circle{
+  fill:none;
+  stroke-width:3;
+}
+.progress-track{stroke:rgba(255,255,255,.09)}
+.progress-arc{
+  stroke:var(--orange);
+  stroke-dasharray:408;
+  stroke-dashoffset:408;
+  stroke-linecap:round;
+  transition:stroke-dashoffset 1s ease;
+  filter:drop-shadow(0 0 5px var(--orange));
+}
+.progress-number{
+  font:600 34px "Playfair Display";
+  color:var(--gold);
+}
+.progress-copy{
+  position:relative;
+  z-index:1;
+}
+.progress-copy h3{
+  font:600 27px "Playfair Display";
+  margin-bottom:9px;
+}
+.progress-copy p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+.progress-meta{
+  color:var(--orange);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  margin-top:13px;
+}
+
+/* LESSON WORLDS */
+
+.lesson-worlds{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
   gap:17px;
 }
 
-.topic{
+.world{
+  grid-column:span 2;
   position:relative;
-  background:white;
-  border:1px solid var(--line);
-  padding:29px 30px 26px;
-  min-height:260px;
+  min-height:330px;
+  padding:27px;
+  text-decoration:none;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 50% 30%,rgba(184,92,56,.13),transparent 55%),
+    linear-gradient(145deg,#211612,#17100D);
+  border:1px solid rgba(255,180,140,.14);
+  overflow:hidden;
   display:flex;
   flex-direction:column;
-  overflow:hidden;
-  transition:
-    transform .25s ease,
-    box-shadow .25s ease,
-    border-color .25s ease;
+  transition:transform .4s,border-color .4s,box-shadow .4s;
+  isolation:isolate;
 }
+.world:nth-child(4){grid-column:2 / span 2}
+.world:nth-child(5){grid-column:4 / span 2}
 
-.topic::after{
+.world::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent 20%,rgba(255,136,77,.10),transparent 70%);
+  transform:translateX(-120%);
+  transition:transform .7s;
+  z-index:-1;
+}
+.world:hover{
+  transform:translateY(-9px);
+  border-color:rgba(255,136,77,.65);
+  box-shadow:0 20px 65px rgba(0,0,0,.3),0 0 35px rgba(184,92,56,.10);
+}
+.world:hover::before{transform:translateX(120%)}
+
+.world-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+.world-number{
+  color:#B58C77;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.world-state{
+  display:none;
+  color:var(--green);
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.world.completed .world-state{display:block}
+
+.world-art{
+  height:135px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  margin:7px 0 8px;
+}
+.world-art::before{
+  content:"";
+  position:absolute;
+  width:115px;
+  height:115px;
+  border:1px solid rgba(255,136,77,.18);
+  border-radius:50%;
+  box-shadow:0 0 35px rgba(255,136,77,.08),inset 0 0 35px rgba(255,136,77,.06);
+  transition:transform .5s;
+}
+.world:hover .world-art::before{
+  transform:scale(1.22);
+}
+.world-art::after{
   content:"";
   position:absolute;
   width:145px;
   height:145px;
-  border:1px solid rgba(184,92,56,.09);
+  border:1px dashed rgba(255,136,77,.18);
   border-radius:50%;
-  right:-65px;
-  bottom:-80px;
-  transition:transform .35s ease;
+  animation:spin 25s linear infinite;
 }
-
-.topic:hover{
-  transform:translateY(-5px);
-  border-color:var(--light);
-  box-shadow:var(--shadow);
-}
-
-.topic:hover::after{
-  transform:scale(1.35);
-}
-
-.topic-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+.world-symbol{
   position:relative;
   z-index:1;
+  color:var(--gold);
+  font:italic 600 48px "Playfair Display";
+  text-shadow:0 0 25px rgba(255,136,77,.65);
+  transition:transform .5s;
 }
+.world:hover .world-symbol{transform:scale(1.18) rotate(-5deg)}
 
-.topic-number{
-  color:var(--accent);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:2px;
-}
-
-.topic-symbol{
-  width:53px;
-  height:53px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:var(--paper);
-  border:1px solid var(--line);
-  color:var(--accent);
-  font:italic 600 23px "Playfair Display",serif;
-  transition:background .25s,color .25s;
-}
-
-.topic h3{
-  position:relative;
-  z-index:1;
-  font:600 25px/1.2 "Playfair Display",serif;
-  letter-spacing:-.35px;
-  margin-top:25px;
-  max-width:470px;
-}
-
-.topic-description{
-  position:relative;
-  z-index:1;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.85;
-  margin-top:11px;
-  max-width:490px;
-  margin-bottom:25px;
-}
-
-.topic-bottom{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-top:auto;
+.world h3{
+  font:600 23px/1.18 "Playfair Display";
+  margin-top:8px;
   position:relative;
   z-index:2;
 }
-
-.open-topic{
-  display:inline-flex;
-  align-items:center;
-  gap:17px;
-  text-decoration:none;
-  background:var(--dark);
-  color:white;
-  padding:13px 17px;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:1px;
-  transition:background .2s, gap .2s;
-}
-
-.open-topic:hover{
-  background:var(--accent);
-  gap:23px;
-}
-
-.open-topic span{
-  font-size:15px;
-  line-height:10px;
-}
-
-.topic-status{
-  display:none;
-  align-items:center;
-  gap:6px;
-  color:var(--green);
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:.8px;
-}
-
-.topic.completed{
-  border-color:#D8E6DE;
-}
-
-.topic.completed .topic-symbol{
-  background:var(--accent);
-  border-color:var(--accent);
-  color:white;
-}
-
-.topic.completed .topic-number{
-  color:var(--green);
-}
-
-.topic.completed .topic-status{
-  display:flex;
-}
-
-.topic.completed .topic-status::before{
-  content:"✓";
-  width:17px;
-  height:17px;
-  border-radius:50%;
-  background:#E6F1EA;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:10px;
-}
-
-.topic.completed .open-topic{
-  background:var(--accent);
-}
-
-.topic.completed .open-topic:hover{
-  background:var(--dark);
-}
-
-/* CHAPTER CLOSING */
-
-.closing{
+.world-description{
+  color:#A99589;
+  font-size:11px;
+  line-height:1.8;
+  margin-top:10px;
   position:relative;
-  margin-top:55px;
-  padding:51px 54px;
-  background:
-    radial-gradient(circle at 90% 50%,rgba(255,255,255,.10),transparent 28%),
-    linear-gradient(115deg,#A94F30,#C56A43);
-  color:white;
+  z-index:2;
+}
+.world-bottom{
+  margin-top:auto;
+  padding-top:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--orange);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  position:relative;
+  z-index:2;
+}
+.world-arrow{
+  font-size:19px;
+  transition:transform .3s;
+}
+.world:hover .world-arrow{transform:translate(5px,-3px)}
+
+.world.completed{
+  border-color:rgba(131,214,168,.4);
+}
+.world.completed .world-state{color:var(--green)}
+.world.completed .world-state::before{content:"✓  "}
+
+/* FINAL SCENE */
+
+.final-scene{
+  margin-top:100px;
+  min-height:360px;
+  position:relative;
   overflow:hidden;
+  display:flex;
+  align-items:center;
+  padding:65px 7%;
+  border:1px solid rgba(255,136,77,.2);
+  background:
+    radial-gradient(ellipse at 75% 50%,rgba(255,136,77,.18),transparent 45%),
+    linear-gradient(110deg,#211511,#140E0B);
 }
-
-.closing::after{
-  content:"i";
+.final-scene::before,
+.final-scene::after{
+  content:"";
   position:absolute;
-  right:8%;
-  top:-105px;
-  font:italic 500 310px "Playfair Display",serif;
-  color:rgba(255,255,255,.10);
-  pointer-events:none;
+  width:300px;
+  height:300px;
+  border:1px solid rgba(255,136,77,.18);
+  border-radius:50%;
+  right:9%;
+  top:50%;
+  transform:translateY(-50%);
+  animation:spin 25s linear infinite;
 }
-
-.closing-content{
+.final-scene::after{
+  width:220px;
+  height:220px;
+  border-style:dashed;
+  animation:spin 18s linear infinite reverse;
+}
+.final-copy{
   position:relative;
-  z-index:1;
-  max-width:760px;
-}
-
-.closing-label{
-  color:#F9DCCB;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:3px;
-  margin-bottom:15px;
-}
-
-.closing h2{
-  font:600 clamp(30px,4vw,43px)/1.15 "Playfair Display",serif;
-  letter-spacing:-.7px;
-}
-
-.closing p{
+  z-index:2;
   max-width:700px;
-  margin-top:14px;
-  color:rgba(255,255,255,.88);
-  font-size:13px;
+}
+.final-copy .section-label{margin-bottom:20px}
+.final-copy h2{
+  font:600 clamp(37px,5.5vw,65px)/1.08 "Playfair Display";
+  letter-spacing:-1.8px;
+}
+.final-copy h2 span{
+  color:var(--orange);
+  font-style:italic;
+}
+.final-copy p{
+  color:#B49F92;
+  max-width:500px;
+  font-size:12px;
   line-height:1.9;
+  margin-top:20px;
 }
 
 /* FOOTER */
 
 footer{
-  background:var(--dark);
-  color:white;
-  padding:38px 7%;
+  padding:36px 7%;
+  background:#0B0807;
+  border-top:1px solid var(--line);
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  gap:20px;
+  justify-content:space-between;
   flex-wrap:wrap;
+  gap:20px;
 }
-
 .footer-logo{
-  font:700 24px "Playfair Display",serif;
+  font:700 24px "Playfair Display";
 }
-
+.footer-logo span{color:var(--orange)}
 footer p{
-  color:#AA9990;
+  color:#83736A;
   font-size:10px;
 }
-
-.policy-links{
-  display:flex;
-  gap:19px;
-  flex-wrap:wrap;
-}
-
+.policy-links{display:flex;gap:20px}
 .policy-links a{
-  color:#D0C2BA;
+  color:#B49F92;
   text-decoration:none;
-  font-size:11px;
-  transition:color .2s;
+  font-size:10px;
+  transition:.2s;
 }
+.policy-links a:hover{color:var(--orange)}
 
-.policy-links a:hover{
-  color:var(--light);
+/* SCROLL REVEAL */
+
+.reveal{
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
 }
-
-/* LOADING */
-
-.loading .progress-fill{
-  opacity:.45;
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
 }
 
 /* RESPONSIVE */
 
-@media(max-width:950px){
-  .hero-art{
-    right:1%;
-    width:37vw;
-    opacity:.55;
+@media(max-width:1000px){
+  .plane-stage{
+    right:-7%;
+    opacity:.65;
   }
-
-  .hero-content{
-    max-width:600px;
-  }
-
-  .topic h3{
-    font-size:23px;
-  }
+  .hero-content{max-width:580px}
+  .world{grid-column:span 3}
+  .world:nth-child(4){grid-column:span 3}
+  .world:nth-child(5){grid-column:span 3}
+  .world:nth-child(5){grid-column:2 / span 4}
 }
 
 @media(max-width:700px){
-  nav{
-    padding:14px 5%;
-    min-height:74px;
-    height:auto;
-    gap:10px;
-  }
-
-  .logo{
-    font-size:24px;
-  }
-
-  .nav{
-    gap:1px;
-  }
-
-  .nav a{
-    font-size:8px;
-    padding:9px 6px;
-    letter-spacing:.5px;
-  }
-
-  .logout{
-    padding:10px 11px;
-    font-size:8px;
-  }
+  nav{padding:0 5%;height:70px}
+  .logo{font-size:24px}
+  .nav{gap:0}
+  .nav a{font-size:8px;padding:9px 6px}
+  .logout{font-size:8px;padding:9px 10px}
 
   .hero{
-    min-height:440px;
-    padding:66px 5% 62px;
-  }
-
-  .hero-art{
-    width:280px;
-    right:-65px;
-    top:60%;
-    opacity:.25;
-  }
-
-  .hero-watermark{
-    right:-10%;
-    font-size:400px;
-  }
-
-  .hero h1{
-    font-size:clamp(49px,11vw,72px);
-    letter-spacing:-2.5px;
-  }
-
-  .hero-description{
-    font-size:13px;
-    max-width:500px;
-  }
-
-  main{
-    padding:65px 5% 75px;
-  }
-
-  .section-heading{
-    flex-direction:column;
+    min-height:760px;
     align-items:flex-start;
-    gap:14px;
+    padding:75px 6% 50px;
   }
+  .hero h1{font-size:clamp(59px,13vw,88px)}
+  .hero-description{font-size:13px}
+  .plane-stage{
+    width:min(440px,100vw);
+    right:50%;
+    top:auto;
+    bottom:-90px;
+    transform:translateX(50%);
+    opacity:.75;
+  }
+  .hero-glow{
+    width:450px;
+    height:450px;
+    right:50%;
+    top:auto;
+    bottom:-100px;
+    transform:translateX(50%);
+  }
+  .hero-formula{display:none}
 
-  .section-description{
-    max-width:520px;
+  .chapter{padding:80px 5%}
+  .section-top{display:block;margin-bottom:35px}
+  .section-top p{margin-top:17px}
+  .progress-universe{
+    grid-template-columns:95px 1fr;
+    gap:18px;
+    padding:22px 18px;
   }
+  .progress-orbit{width:90px;height:90px}
+  .progress-number{font-size:25px}
+  .progress-copy h3{font-size:21px}
+  .progress-copy p{font-size:10px}
+  .progress-meta{font-size:8px}
 
-  .progress-panel{
-    grid-template-columns:auto 1fr;
-    gap:15px;
-    padding:21px;
+  .lesson-worlds{grid-template-columns:1fr;gap:13px}
+  .world,.world:nth-child(4),.world:nth-child(5){
+    grid-column:1;
+    min-height:300px;
   }
+  .world-art{height:115px}
+  .world h3{font-size:24px}
 
-  .progress-percent{
-    grid-column:2;
-    grid-row:1;
-    position:absolute;
-    right:7%;
-    margin-top:-1px;
+  .final-scene{
+    min-height:350px;
+    padding:45px 27px;
   }
+  .final-scene::before{right:-35%}
+  .final-scene::after{right:-25%}
 
-  .progress-info{
-    padding-right:60px;
-  }
-
-  .topic-grid{
-    grid-template-columns:1fr;
-  }
-
-  .topic{
-    min-height:245px;
-  }
-
-  .closing{
-    padding:39px 27px;
-  }
-
-  .closing::after{
-    right:-3%;
-    opacity:.7;
-  }
-
-  footer{
-    flex-direction:column;
-    text-align:center;
-    padding:35px 5%;
-  }
-
-  .policy-links{
-    justify-content:center;
-  }
+  footer{flex-direction:column;text-align:center;padding:35px 5%}
+  .policy-links{justify-content:center}
 }
 
 @media(max-width:390px){
-  .logo{
-    font-size:21px;
-  }
-
-  .nav a{
-    font-size:7px;
-    padding:8px 4px;
-  }
-
-  .logout{
-    padding:9px 8px;
-    font-size:7px;
-  }
-
-  .hero h1{
-    font-size:47px;
-  }
-
-  .topic{
-    padding:24px 21px;
-  }
-
-  .topic h3{
-    font-size:22px;
-  }
-
-  .progress-panel{
-    padding:17px;
-  }
-
-  .progress-info{
-    padding-right:48px;
-  }
+  .nav a{font-size:7px;padding:8px 4px}
+  .logout{font-size:7px;padding:8px}
+  .hero{min-height:730px}
+  .hero h1{letter-spacing:-3px}
+  .progress-universe{grid-template-columns:75px 1fr;gap:12px;padding:18px 13px}
+  .progress-orbit{width:73px;height:73px}
 }
 
 @media(prefers-reduced-motion:reduce){
-  *,
-  *::before,
-  *::after{
-    scroll-behavior:auto !important;
-    transition:none !important;
-    animation:none !important;
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
   }
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 
 <body>
 
+<canvas id="universe"></canvas>
+<div class="noise"></div>
+
 <nav>
   <a href="index.html" class="logo">Edu<span>Nova</span></a>
-
   <div class="nav">
     <a href="index.html">← HOME</a>
     <a href="dashboard.html">DASHBOARD</a>
@@ -816,287 +808,273 @@ footer p{
   </div>
 </nav>
 
+<main>
+
 <header class="hero">
+
+  <div class="hero-glow"></div>
 
   <div class="hero-content">
     <div class="eyebrow">CHAPTER 07 · COMPLEX NUMBERS</div>
 
-    <h1>Beyond the<br><em>real numbers.</em></h1>
+    <h1>
+      Beyond
+      <span>reality.</span>
+    </h1>
 
     <p class="hero-description">
-      Step into the complex plane. Discover the imaginary unit, master
-      algebraic operations, investigate polynomial roots, and explore
-      the geometric beauty of polar form.
+      What happens when numbers escape the real number line?
+      Enter a world where algebra meets geometry, imaginary
+      quantities become meaningful, and the complex plane
+      reveals an entirely new dimension of mathematics.
     </p>
 
-    <div class="hero-meta">
-      <div class="meta-item">
-        <span class="meta-dot"></span>
-        5 STRUCTURED LESSONS
-      </div>
-
-      <div class="meta-item">
-        <span class="meta-dot"></span>
-        ALGEBRA & GEOMETRY
+    <div class="hero-bottom">
+      <a href="#journey" class="enter-button">
+        ENTER THE UNIVERSE <span>↘</span>
+      </a>
+      <div class="hero-caption">
+        FIVE LESSONS.<br>
+        ONE NEW DIMENSION.
       </div>
     </div>
   </div>
 
-  <div class="hero-watermark" aria-hidden="true">i</div>
+  <div class="plane-stage" aria-hidden="true">
+    <div class="plane-ring"></div>
 
-  <svg class="hero-art" viewBox="0 0 440 370" role="img" aria-label="Complex plane illustrating a complex number">
+    <svg class="plane-svg" viewBox="0 0 500 500">
+      <g>
+        <path class="gridline" d="M50 100H450 M50 150H450 M50 200H450 M50 250H450 M50 300H450 M50 350H450 M50 400H450"/>
+        <path class="gridline" d="M100 50V450 M150 50V450 M200 50V450 M250 50V450 M300 50V450 M350 50V450 M400 50V450"/>
+      </g>
 
-    <defs>
-      <marker id="axisArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
-        <path d="M0 0 L6 3 L0 6" fill="none" stroke="#D97745" stroke-width="1.2"/>
-      </marker>
+      <path class="axis" d="M35 250H465"/>
+      <path class="axis" d="M250 465V35"/>
 
-      <linearGradient id="vectorGradient" x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0%" stop-color="#B85C38"/>
-        <stop offset="100%" stop-color="#F2C6A8"/>
-      </linearGradient>
-    </defs>
+      <path class="orbit" d="M250 250 m-130 0 a130 130 0 1 0 260 0 a130 130 0 1 0 -260 0"/>
 
-    <g stroke="#B99C8B" stroke-width="1" opacity=".20">
-      <path d="M45 185 H405"/>
-      <path d="M225 25 V345"/>
-      <path d="M105 25 V345" stroke-dasharray="3 8"/>
-      <path d="M345 25 V345" stroke-dasharray="3 8"/>
-      <path d="M45 105 H405" stroke-dasharray="3 8"/>
-      <path d="M45 265 H405" stroke-dasharray="3 8"/>
-    </g>
+      <path class="vector-line" d="M250 250 L365 130"/>
 
-    <g stroke="#D8BDAE" stroke-width="1.5" opacity=".9">
-      <path d="M35 185 H410" marker-end="url(#axisArrow)"/>
-      <path d="M225 350 V17" marker-end="url(#axisArrow)"/>
-    </g>
+      <path d="M365 130V250H250"
+        stroke="#FF884D"
+        stroke-width="1.5"
+        stroke-dasharray="5 7"
+        opacity=".55"
+        fill="none"/>
 
-    <g fill="#D8C4B8" font-family="DM Sans" font-size="12">
-      <text x="391" y="207">Re</text>
-      <text x="239" y="27">Im</text>
-      <text x="239" y="202">0</text>
-      <text x="340" y="202">a</text>
-      <text x="239" y="92">b</text>
-    </g>
+      <path d="M290 250 A40 40 0 0 0 278 222"
+        stroke="#FFD0A8"
+        stroke-width="1.5"
+        fill="none"/>
 
-    <path d="M225 185 L345 91"
-      stroke="url(#vectorGradient)"
-      stroke-width="3"
-      fill="none"
-      stroke-linecap="round"/>
+      <circle cx="365" cy="130" r="6" class="moving-point"/>
+      <circle cx="365" cy="130" r="13" class="point-halo"/>
 
-    <path d="M345 91 V185 H225"
-      stroke="#D97745"
-      stroke-width="1.5"
-      fill="none"
-      stroke-dasharray="5 6"
-      opacity=".9"/>
+      <text x="378" y="119" class="plane-label">z = a + bi</text>
+      <text x="292" y="228" class="plane-label">θ</text>
+      <text x="310" y="180" class="plane-label">r</text>
 
-    <path d="M270 185 A45 45 0 0 0 262 158"
-      stroke="#F2C6A8"
-      stroke-width="1.5"
-      fill="none"/>
+      <text x="440" y="270" class="plane-small">Re</text>
+      <text x="265" y="43" class="plane-small">Im</text>
+      <text x="263" y="270" class="plane-small">0</text>
+      <text x="370" y="270" class="plane-small">a</text>
+      <text x="265" y="140" class="plane-small">b</text>
+    </svg>
 
-    <circle cx="345" cy="91" r="8" fill="#F2C6A8" stroke="#D97745" stroke-width="2.5"/>
-    <circle cx="345" cy="91" r="17" fill="none" stroke="#D97745" stroke-width="1" opacity=".5"/>
-
-    <text x="357" y="78" fill="#F2C6A8" font-family="Playfair Display" font-size="21" font-style="italic">z = a + bi</text>
-    <text x="270" y="145" fill="#D97745" font-family="Playfair Display" font-size="18" font-style="italic">r</text>
-    <text x="278" y="177" fill="#F2C6A8" font-family="Playfair Display" font-size="15" font-style="italic">θ</text>
-
-    <g fill="#D97745" opacity=".8">
-      <circle cx="105" cy="105" r="2"/>
-      <circle cx="345" cy="265" r="2"/>
-      <circle cx="145" cy="265" r="2"/>
-    </g>
-
-  </svg>
+    <div class="hero-formula">z = a + bi</div>
+  </div>
 
 </header>
 
-<main>
 
-  <section class="section-heading">
+<section class="chapter" id="journey">
+
+  <div class="section-top reveal">
     <div>
-      <div class="section-kicker">YOUR LEARNING PATHWAY</div>
-      <h2>Explore the chapter.</h2>
+      <div class="section-label">YOUR JOURNEY STARTS HERE</div>
+      <h2>Five worlds.<br><em>One mathematical universe.</em></h2>
     </div>
 
-    <p class="section-description">
-      Each lesson builds on the previous one, taking you from the foundations
-      of complex numbers to their elegant geometric representation.
+    <p>
+      Each world introduces a new idea. Travel through the
+      lessons in sequence and watch your understanding
+      of complex numbers take shape.
     </p>
-  </section>
+  </div>
 
-  <section class="progress-panel" aria-label="Chapter progress">
 
-    <div class="progress-icon">∑</div>
+  <div class="progress-universe reveal">
 
-    <div class="progress-info">
-      <div class="progress-topline">
-        <span class="progress-title">Your chapter progress</span>
-        <span class="progress-count" id="progressCount">0 of 5 completed</span>
-      </div>
-
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-
-      <p class="progress-note" id="progressNote">
-        Your completed lessons will appear here.
-      </p>
+    <div class="progress-orbit">
+      <svg viewBox="0 0 150 150">
+        <circle class="progress-track" cx="75" cy="75" r="65"/>
+        <circle class="progress-arc" id="progressArc" cx="75" cy="75" r="65"/>
+      </svg>
+      <div class="progress-number" id="progressPercent">0%</div>
     </div>
 
-    <div class="progress-percent" id="progressPercent">0%</div>
+    <div class="progress-copy">
+      <h3>Your universe is unfolding.</h3>
+      <p id="progressNote">
+        Every completed lesson brings you one step further.
+        Your journey is waiting.
+      </p>
+      <div class="progress-meta" id="progressCount">0 / 5 LESSONS COMPLETED</div>
+    </div>
 
-  </section>
+  </div>
 
-  <section class="topic-grid" aria-label="Complex Numbers lessons">
 
-    <article class="topic" data-topic-number="1">
-      <div class="topic-top">
-        <div class="topic-number">LESSON 01 / 05</div>
-        <div class="topic-symbol">z</div>
+  <div class="lesson-worlds">
+
+    <a href="complex-number-definition.html" class="world reveal" data-topic-number="1">
+      <div class="world-head">
+        <span class="world-number">WORLD 01 / 05</span>
+        <span class="world-state">COMPLETED</span>
       </div>
 
-      <h3>Definition of a Complex Number</h3>
+      <div class="world-art">
+        <span class="world-symbol">z = a + bi</span>
+      </div>
 
-      <p class="topic-description">
-        Discover the standard form of a complex number, distinguish
-        its real and imaginary parts, and understand the imaginary unit.
+      <h3>The imaginary beginning.</h3>
+      <p class="world-description">
+        Discover the definition of a complex number, its real
+        and imaginary parts, and the remarkable role of i.
       </p>
 
-      <div class="topic-bottom">
-        <a href="complex-number-definition.html" class="open-topic">
-          EXPLORE LESSON <span>↗</span>
-        </a>
-
-        <div class="topic-status">COMPLETED</div>
+      <div class="world-bottom">
+        <span>DISCOVER THE BASICS</span>
+        <span class="world-arrow">↗</span>
       </div>
-    </article>
+    </a>
 
 
-    <article class="topic" data-topic-number="2">
-      <div class="topic-top">
-        <div class="topic-number">LESSON 02 / 05</div>
-        <div class="topic-symbol">± ×</div>
+    <a href="complex-number-operations.html" class="world reveal" data-topic-number="2">
+      <div class="world-head">
+        <span class="world-number">WORLD 02 / 05</span>
+        <span class="world-state">COMPLETED</span>
       </div>
 
-      <h3>Operations with Complex Numbers</h3>
+      <div class="world-art">
+        <span class="world-symbol">± × ÷</span>
+      </div>
 
-      <p class="topic-description">
-        Build confidence in adding, subtracting, and multiplying
-        complex numbers through their algebraic form.
+      <h3>The algebraic universe.</h3>
+      <p class="world-description">
+        Explore how complex numbers interact through addition,
+        subtraction, and multiplication.
       </p>
 
-      <div class="topic-bottom">
-        <a href="complex-number-operations.html" class="open-topic">
-          EXPLORE LESSON <span>↗</span>
-        </a>
-
-        <div class="topic-status">COMPLETED</div>
+      <div class="world-bottom">
+        <span>EXPLORE OPERATIONS</span>
+        <span class="world-arrow">↗</span>
       </div>
-    </article>
+    </a>
 
 
-    <article class="topic" data-topic-number="3">
-      <div class="topic-top">
-        <div class="topic-number">LESSON 03 / 05</div>
-        <div class="topic-symbol">√z</div>
+    <a href="square-root-complex-number.html" class="world reveal" data-topic-number="3">
+      <div class="world-head">
+        <span class="world-number">WORLD 03 / 05</span>
+        <span class="world-state">COMPLETED</span>
       </div>
 
-      <h3>Square Root of a Complex Number</h3>
+      <div class="world-art">
+        <span class="world-symbol">√z</span>
+      </div>
 
-      <p class="topic-description">
-        Investigate how to determine the square roots of complex
-        numbers and express your answers in the form a + bi.
+      <h3>Inside the roots.</h3>
+      <p class="world-description">
+        Investigate square roots of complex numbers and
+        express their solutions in algebraic form.
       </p>
 
-      <div class="topic-bottom">
-        <a href="square-root-complex-number.html" class="open-topic">
-          EXPLORE LESSON <span>↗</span>
-        </a>
-
-        <div class="topic-status">COMPLETED</div>
+      <div class="world-bottom">
+        <span>INVESTIGATE ROOTS</span>
+        <span class="world-arrow">↗</span>
       </div>
-    </article>
+    </a>
 
 
-    <article class="topic" data-topic-number="4">
-      <div class="topic-top">
-        <div class="topic-number">LESSON 04 / 05</div>
-        <div class="topic-symbol">P(x)</div>
+    <a href="complex-roots-of-polynomial-equations.html" class="world reveal" data-topic-number="4">
+      <div class="world-head">
+        <span class="world-number">WORLD 04 / 05</span>
+        <span class="world-state">COMPLETED</span>
       </div>
 
-      <h3>Complex Roots of Polynomial Equations</h3>
+      <div class="world-art">
+        <span class="world-symbol">P(x)</span>
+      </div>
 
-      <p class="topic-description">
-        Explore polynomial equations with complex roots and
-        investigate the relationships between their solutions.
+      <h3>The hidden solutions.</h3>
+      <p class="world-description">
+        Explore polynomial equations with complex roots
+        and uncover relationships between their solutions.
       </p>
 
-      <div class="topic-bottom">
-        <a href="complex-roots-of-polynomial-equations.html" class="open-topic">
-          EXPLORE LESSON <span>↗</span>
-        </a>
-
-        <div class="topic-status">COMPLETED</div>
+      <div class="world-bottom">
+        <span>UNLOCK THE SOLUTIONS</span>
+        <span class="world-arrow">↗</span>
       </div>
-    </article>
+    </a>
 
 
-    <article class="topic" data-topic-number="5">
-      <div class="topic-top">
-        <div class="topic-number">LESSON 05 / 05</div>
-        <div class="topic-symbol">r∠θ</div>
+    <a href="complex-numbers-polar-form.html" class="world reveal" data-topic-number="5">
+      <div class="world-head">
+        <span class="world-number">WORLD 05 / 05</span>
+        <span class="world-state">COMPLETED</span>
       </div>
 
-      <h3>Polar Form</h3>
+      <div class="world-art">
+        <span class="world-symbol">r ∠ θ</span>
+      </div>
 
-      <p class="topic-description">
-        Represent complex numbers using modulus and argument,
-        connecting algebraic expressions with the geometry of the plane.
+      <h3>The geometric dimension.</h3>
+      <p class="world-description">
+        Discover polar form, modulus, and argument,
+        connecting complex numbers with the geometry of the plane.
       </p>
 
-      <div class="topic-bottom">
-        <a href="complex-numbers-polar-form.html" class="open-topic">
-          EXPLORE LESSON <span>↗</span>
-        </a>
-
-        <div class="topic-status">COMPLETED</div>
+      <div class="world-bottom">
+        <span>ENTER POLAR FORM</span>
+        <span class="world-arrow">↗</span>
       </div>
-    </article>
+    </a>
 
-  </section>
+  </div>
 
-  <section class="closing">
-    <div class="closing-content">
-      <div class="closing-label">A NEW WAY TO SEE MATHEMATICS</div>
 
-      <h2>There is more to numbers than meets the eye.</h2>
-
+  <section class="final-scene reveal">
+    <div class="final-copy">
+      <div class="section-label">THE JOURNEY CONTINUES</div>
+      <h2>The real numbers<br>were only the <span>beginning.</span></h2>
       <p>
-        From the imaginary unit to the complex plane, this chapter
-        connects algebraic ideas with geometric meaning. Take each
-        lesson step by step and build a deeper understanding.
+        Five lessons. A different way of thinking.
+        Discover how complex numbers bring together
+        algebra, geometry, and mathematical imagination.
       </p>
     </div>
   </section>
+
+</section>
 
 </main>
 
+
 <footer>
   <div class="footer-logo">Edu<span>Nova</span></div>
-
   <p>© 2026 EduNova. Mathematics made clear.</p>
-
   <div class="policy-links">
     <a href="terms.html">Terms of Use</a>
     <a href="privacy.html">Privacy Policy</a>
   </div>
 </footer>
 
+
 <script>
+/* SUPABASE */
+
 const SUPABASE_URL = "https://majvqtbortonsrgdknms.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
@@ -1110,106 +1088,88 @@ const supabaseClient = createClient(
 );
 
 
-function updateProgress(completedTopics) {
+async function loadComplexNumbersProgress(){
 
-  const totalTopics = 5;
-  const completedCount = Math.min(completedTopics.size, totalTopics);
-
-  const percentage = Math.round(
-    (completedCount / totalTopics) * 100
-  );
-
-  document.getElementById("progressCount").textContent =
-    `${completedCount} of ${totalTopics} completed`;
-
-  document.getElementById("progressPercent").textContent =
-    `${percentage}%`;
-
-  document.getElementById("progressFill").style.width =
-    `${percentage}%`;
-
-  const note = document.getElementById("progressNote");
-
-  if (completedCount === 0) {
-    note.textContent = "Your learning journey starts with the first lesson.";
-  } else if (completedCount === totalTopics) {
-    note.textContent = "All five lessons completed. Excellent progress!";
-  } else {
-    note.textContent =
-      `${totalTopics - completedCount} more lesson${totalTopics - completedCount === 1 ? "" : "s"} to complete this chapter.`;
-  }
-
-}
-
-
-async function loadComplexNumbersProgress() {
-
-  document.body.classList.add("loading");
-
-  try {
+  try{
 
     const {
-      data: { session },
-      error: sessionError
+      data:{session},
+      error:sessionError
     } = await supabaseClient.auth.getSession();
 
-    if (sessionError) {
-      console.error("Session error:", sessionError);
+    if(sessionError){
+      console.error("Session error:",sessionError);
       return;
     }
 
-    if (!session) {
-      window.location.href = "index.html";
+    if(!session){
+      window.location.href="index.html";
       return;
     }
 
-    const { data, error } = await supabaseClient
+    const {data,error} = await supabaseClient
       .from("lesson_progress")
       .select("topic_number")
-      .eq("user_id", session.user.id)
-      .eq("chapter", "Complex Numbers");
+      .eq("user_id",session.user.id)
+      .eq("chapter","Complex Numbers");
 
-    if (error) {
-      console.error("Progress loading error:", error);
+    if(error){
+      console.error("Progress loading error:",error);
       return;
     }
 
-    const completedTopics = new Set(
-      (data || []).map(row => Number(row.topic_number))
+    const completed = new Set(
+      (data || [])
+        .map(row=>Number(row.topic_number))
+        .filter(n=>n>=1 && n<=5)
     );
 
-    document.querySelectorAll(".topic[data-topic-number]").forEach(card => {
+    document.querySelectorAll(".world[data-topic-number]").forEach(card=>{
 
-      const topicNumber = Number(card.dataset.topicNumber);
+      const number=Number(card.dataset.topicNumber);
 
-      card.classList.toggle(
-        "completed",
-        completedTopics.has(topicNumber)
-      );
+      card.classList.toggle("completed",completed.has(number));
 
     });
 
-    updateProgress(completedTopics);
+    const count=completed.size;
+    const percentage=Math.round(count/5*100);
 
-  } catch (error) {
+    document.getElementById("progressPercent").textContent=
+      percentage+"%";
 
-    console.error("Unexpected progress error:", error);
+    document.getElementById("progressCount").textContent=
+      `${count} / 5 LESSONS COMPLETED`;
 
-  } finally {
+    document.getElementById("progressArc").style.strokeDashoffset=
+      408-(408*percentage/100);
 
-    document.body.classList.remove("loading");
+    const note=document.getElementById("progressNote");
 
+    if(count===0){
+      note.textContent=
+        "Your journey is waiting. Begin with the first lesson and discover a new dimension of mathematics.";
+    }else if(count===5){
+      note.textContent=
+        "All five worlds explored. You have completed the Complex Numbers chapter.";
+    }else{
+      note.textContent=
+        `${5-count} more lesson${5-count===1?"":"s"} remain in your journey through Complex Numbers.`;
+    }
+
+  }catch(error){
+    console.error("Unexpected progress error:",error);
   }
 
 }
 
 
-async function logout() {
+async function logout(){
 
-  const { error } = await supabaseClient.auth.signOut();
+  const {error}=await supabaseClient.auth.signOut();
 
-  if (error) {
-    console.error("Logout error:", error);
+  if(error){
+    console.error("Logout error:",error);
     alert("Unable to log out. Please try again.");
     return;
   }
@@ -1217,9 +1177,109 @@ async function logout() {
   localStorage.removeItem("eduNovaUsername");
   localStorage.removeItem("eduNovaEmail");
 
-  window.location.href = "index.html";
+  window.location.href="index.html";
 
 }
+
+
+/* PARTICLE UNIVERSE */
+
+const canvas=document.getElementById("universe");
+const ctx=canvas.getContext("2d");
+
+let particles=[];
+let width=0;
+let height=0;
+let animationFrame;
+
+const reducedMotion=window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+function resizeCanvas(){
+
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+
+  width=window.innerWidth;
+  height=window.innerHeight;
+
+  canvas.width=width*dpr;
+  canvas.height=height*dpr;
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  particles=Array.from(
+    {length:Math.min(100,Math.floor(width/10))},
+    ()=>({
+      x:Math.random()*width,
+      y:Math.random()*height,
+      size:Math.random()*1.7+.3,
+      speed:Math.random()*.25+.06,
+      alpha:Math.random()*.55+.15,
+      phase:Math.random()*Math.PI*2
+    })
+  );
+
+}
+
+function drawUniverse(){
+
+  ctx.clearRect(0,0,width,height);
+
+  const time=Date.now()*.0003;
+
+  particles.forEach(p=>{
+
+    if(!reducedMotion){
+      p.y-=p.speed;
+      p.x+=Math.sin(time+p.phase)*.13;
+    }
+
+    if(p.y<-5){
+      p.y=height+5;
+      p.x=Math.random()*width;
+    }
+
+    const glow=.5+.5*Math.sin(time*2+p.phase);
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+
+    ctx.fillStyle=`rgba(255,166,115,${p.alpha*(.65+glow*.35)})`;
+    ctx.fill();
+
+  });
+
+  if(!reducedMotion){
+    animationFrame=requestAnimationFrame(drawUniverse);
+  }
+
+}
+
+window.addEventListener("resize",resizeCanvas);
+
+resizeCanvas();
+drawUniverse();
+
+
+/* SCROLL REVEAL */
+
+const observer=new IntersectionObserver(entries=>{
+
+  entries.forEach(entry=>{
+
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+
+  });
+
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(element=>{
+  observer.observe(element);
+});
 
 
 document.addEventListener(
