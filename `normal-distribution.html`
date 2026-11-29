@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b20">
+<meta name="description" content="Explore the Grade 12 Normal Distribution chapter on EduNova. Learn the normal model, calculate probabilities using the normal distribution table, and work with non-standardised variables.">
+<title>EduNova | Normal Distribution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --ocean:#071b20;
+  --ocean-2:#0b292f;
+  --ocean-3:#103b42;
+  --teal:#398f88;
+  --teal-bright:#69c4b5;
+  --teal-soft:#b9e2d9;
+  --paper:#f2f8f6;
+  --white:#ffffff;
+  --ink:#183238;
+  --muted:#627b7d;
+  --line:#d8e8e4;
+  --success:#287d69;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+button,a{-webkit-tap-highlight-color:transparent}
+.top-shell{background:var(--ocean);color:#fff;position:relative;overflow:hidden}
+nav{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5;border-bottom:1px solid rgba(185,226,217,.13)}
+.logo{font-family:"Playfair Display",serif;font-size:28px;font-weight:700;color:#fff;text-decoration:none;letter-spacing:-.8px}
+.logo span,.footer-logo span{color:var(--teal-bright)}
+.nav{display:flex;gap:10px;align-items:center}
+.nav a{text-decoration:none;color:#d5e8e4;font-size:10px;font-weight:800;letter-spacing:1px;padding:11px 14px;transition:color .2s}
+.nav a:hover{color:var(--teal-bright)}
+.logout{border:1px solid rgba(185,226,217,.28);background:rgba(255,255,255,.06);color:#fff;padding:11px 16px;font:800 10px "DM Sans",sans-serif;letter-spacing:.7px;cursor:pointer;transition:background .2s,border-color .2s}
+.logout:hover{background:var(--teal);border-color:var(--teal)}
+.hero{min-height:390px;padding:68px 7% 75px;display:flex;align-items:center;position:relative;isolation:isolate}
+.hero-copy{max-width:690px;position:relative;z-index:2}
+.eyebrow{color:var(--teal-bright);font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:19px}
+.hero h1{font:600 clamp(45px,6.5vw,78px)/1.04 "Playfair Display",serif;letter-spacing:-2.7px;color:#fff;max-width:700px}
+.hero h1 span{color:var(--teal-bright);font-style:italic}
+.hero p{color:#b6ceca;max-width:590px;margin-top:22px;font-size:14px;line-height:1.9}
+.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px}
+.pill{border:1px solid rgba(185,226,217,.22);background:rgba(255,255,255,.045);color:#d5e8e4;padding:8px 12px;font-size:9px;font-weight:700;letter-spacing:.5px}
+.hero-art{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:min(390px,39vw);height:auto;z-index:1;opacity:.95;overflow:visible}
+.hero-glow{position:absolute;width:430px;height:430px;border-radius:50%;right:5%;top:50%;transform:translateY(-50%);background:radial-gradient(circle,rgba(57,143,136,.19),rgba(57,143,136,0) 68%);pointer-events:none;z-index:0}
+.wave{position:absolute;left:-10%;right:-10%;bottom:-1px;height:55px;opacity:.35;pointer-events:none}
+main{max-width:1280px;margin:0 auto;padding:75px 7% 92px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:35px}
+.section-label{font-size:10px;font-weight:800;letter-spacing:2.8px;color:var(--teal);margin-bottom:12px}
+.intro h2{font:600 clamp(34px,4vw,49px)/1.08 "Playfair Display",serif;letter-spacing:-1.4px;color:var(--ink)}
+.intro p{max-width:440px;color:var(--muted);font-size:13px;line-height:1.85}
+.chapter-progress{display:flex;align-items:center;gap:14px;margin:0 0 29px;padding:16px 19px;background:#e5f1ed;border:1px solid #d2e5df}
+.progress-copy{font-size:11px;font-weight:700;color:#315b59;white-space:nowrap}
+.progress-track{height:7px;background:#cbded8;flex:1;overflow:hidden;border-radius:20px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--teal-bright));border-radius:20px;transition:width .45s ease}
+.progress-count{font-size:11px;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.topic{position:relative;overflow:hidden;background:var(--white);border:1px solid var(--line);padding:28px 29px 26px;min-height:250px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+.topic:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(57,143,136,.10);border-radius:50%;right:-85px;bottom:-105px;transition:transform .35s,border-color .35s}
+.topic:hover{transform:translateY(-4px);box-shadow:0 17px 35px rgba(15,57,61,.09);border-color:#a9d5cb}
+.topic:hover:after{transform:scale(1.18);border-color:rgba(57,143,136,.25)}
+.topic-top{display:flex;justify-content:space-between;align-items:start;position:relative;z-index:1}
+.topic-number{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--teal)}
+.topic-symbol{width:55px;height:55px;display:flex;align-items:center;justify-content:center;background:#eaf5f1;border:1px solid #d8eae4;color:var(--teal);font:600 22px "Playfair Display",serif;border-radius:50%}
+.topic h3{font:600 24px/1.2 "Playfair Display",serif;color:var(--ink);margin:23px 0 10px;max-width:520px;position:relative;z-index:1}
+.topic p{color:var(--muted);font-size:12px;line-height:1.8;max-width:540px;margin-bottom:23px;position:relative;z-index:1}
+.topic-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;position:relative;z-index:1}
+.open-topic{display:inline-flex;align-items:center;gap:12px;text-decoration:none;background:var(--ocean);color:#fff;padding:12px 16px;font:800 9px "DM Sans",sans-serif;letter-spacing:.8px;transition:background .2s,transform .2s}
+.open-topic:hover{background:var(--teal);transform:translateX(2px)}
+.open-topic span{font-size:14px;line-height:8px}
+.status{display:none;align-items:center;gap:5px;color:var(--success);font-size:10px;font-weight:800;letter-spacing:.4px}
+.topic.completed{border-color:#9bcfc0;background:linear-gradient(145deg,#fff 65%,#f0faf6)}
+.topic.completed .topic-symbol{background:var(--teal);border-color:var(--teal);color:#fff}
+.topic.completed .topic-number{color:var(--success)}
+.topic.completed .status{display:flex}
+.topic.completed .open-topic{background:var(--teal)}
+.topic.completed .open-topic:hover{background:var(--ocean)}
+.strip{margin-top:43px;background:linear-gradient(105deg,var(--ocean-2),var(--ocean-3));color:#fff;padding:29px 31px;display:flex;justify-content:space-between;align-items:center;gap:25px;position:relative;overflow:hidden}
+.strip:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(105,196,181,.2);border-radius:50%;right:7%;top:-125px;box-shadow:0 0 0 18px rgba(105,196,181,.035),0 0 0 38px rgba(105,196,181,.025)}
+.strip strong{font:600 24px "Playfair Display",serif;position:relative;z-index:1}
+.strip p{font-size:11px;line-height:1.8;max-width:510px;color:#c1d9d4;position:relative;z-index:1}
+footer{background:#050f12;color:#fff;padding:36px 7%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.footer-logo{font:700 24px "Playfair Display",serif}
+footer p{color:#8ea6a2;font-size:10px}
+.policy-links{font-size:11px;display:flex;gap:17px;flex-wrap:wrap}
+.policy-links a{color:#b5cbc6;text-decoration:none;transition:color .2s}
+.policy-links a:hover{color:var(--teal-bright)}
+.loading-note{font-size:11px;color:var(--muted);margin-top:15px;min-height:16px}
+@media(max-width:850px){
+ nav{padding:0 5%}.hero{padding:63px 5% 72px;min-height:365px}.hero-art{right:-35px;width:300px;opacity:.35}.hero-glow{right:-100px}
+ main{padding:64px 5% 78px}.intro{flex-direction:column;align-items:flex-start;gap:13px}.topics{grid-template-columns:1fr}
+ footer{padding:34px 5%}
+}
+@media(max-width:520px){
+ nav{height:auto;min-height:74px;padding:13px 5%;gap:8px}.logo{font-size:24px}.nav{gap:0}.nav a{font-size:8px;padding:9px 6px}.logout{font-size:8px;padding:9px 10px}
+ .hero{min-height:350px;padding:55px 5% 66px}.hero h1{font-size:48px;letter-spacing:-1.8px}.hero p{font-size:13px}.hero-art{width:245px;right:-85px;opacity:.22}.hero-meta{gap:6px}.pill{font-size:8px;padding:7px 9px}
+ main{padding-top:54px}.chapter-progress{gap:9px;padding:13px 12px}.progress-copy{font-size:9px}.progress-count{font-size:9px}.topic{padding:23px;min-height:245px}.topic h3{font-size:22px}.topic p{font-size:12px}.strip{padding:24px;align-items:flex-start;flex-direction:column}.strip strong{font-size:22px}
+ footer{flex-direction:column;text-align:center;padding:32px 5%}.policy-links{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="top-shell">
+  <nav aria-label="Main navigation">
+    <a href="dashboard.html" class="logo">Edu<span>Nova</span></a>
+    <div class="nav">
+      <a href="dashboard.html">DASHBOARD</a>
+      <button class="logout" type="button" onclick="logout()">LOG OUT</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">CHAPTER 08 • GRADE 12 ADVANCED MATHEMATICS</div>
+      <h1>The Normal <span>Distribution.</span></h1>
+      <p>Discover how the bell-shaped curve models continuous data. Explore probability, read areas under the curve, and learn how the normal distribution helps us understand values and their positions.</p>
+      <div class="hero-meta">
+        <span class="pill">3 focused topics</span>
+        <span class="pill">Interactive learning</span>
+        <span class="pill">Grade 12 Mathematics</span>
+      </div>
+    </div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <svg class="hero-art" viewBox="0 0 420 300" role="img" aria-label="An animated normal distribution curve">
+      <defs>
+        <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#69c4b5" stop-opacity=".35"/><stop offset="1" stop-color="#69c4b5" stop-opacity="0"/></linearGradient>
+        <filter id="softGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g stroke="#6d9e98" stroke-width="1" opacity=".35" fill="none">
+        <path d="M25 245H397"/><path d="M65 245V252M125 245V252M185 245V252M245 245V252M305 245V252M365 245V252"/>
+        <path d="M65 245V180M125 245V95M185 245V43M245 245V95M305 245V180" stroke-dasharray="3 6"/>
+      </g>
+      <path d="M25 245 C75 244 105 226 132 164 C157 106 174 43 211 35 C248 43 265 106 290 164 C317 226 347 244 397 245 L397 245 L25 245Z" fill="url(#curveFill)"/>
+      <path d="M25 245 C75 244 105 226 132 164 C157 106 174 43 211 35 C248 43 265 106 290 164 C317 226 347 244 397 245" fill="none" stroke="#69c4b5" stroke-width="3" stroke-linecap="round" filter="url(#softGlow)">
+        <animate attributeName="stroke-dasharray" values="0 700;700 0" dur="3s" fill="freeze"/>
+      </path>
+      <path d="M211 35V245" stroke="#b9e2d9" stroke-width="1.4" stroke-dasharray="5 6" opacity=".7"/>
+      <circle cx="211" cy="35" r="5" fill="#d8fff4"><animate attributeName="r" values="4;7;4" dur="2.4s" repeatCount="indefinite"/></circle>
+      <g fill="#c3e4dc" font-family="DM Sans" font-size="12"><text x="201" y="270">μ</text><text x="378" y="265">x</text></g>
+    </svg>
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C180 95 360 5 540 45 S900 95 1080 42 S1260 5 1440 48 V90 H0Z" fill="#398f88" opacity=".28"/><path d="M0 58 C180 18 360 92 540 53 S900 15 1080 57 S1260 90 1440 54" fill="none" stroke="#69c4b5" stroke-width="1.5" opacity=".45"/></svg>
+  </header>
+</div>
+
+<main>
+  <section class="intro">
+    <div>
+      <div class="section-label">YOUR LEARNING PATH</div>
+      <h2>Explore the topics.</h2>
+    </div>
+    <p>Move through the three topics in sequence. Each lesson builds on the ideas introduced in the one before it, taking you from the shape of the normal curve to probability calculations.</p>
+  </section>
+
+  <div class="chapter-progress" aria-label="Chapter completion progress">
+    <div class="progress-copy">CHAPTER PROGRESS</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-count" id="progressCount">0 / 3 completed</div>
+  </div>
+
+  <section class="topics" aria-label="Normal Distribution topics">
+    <article class="topic" data-topic-number="1">
+      <div class="topic-top"><div class="topic-number">TOPIC 01 / 03</div><div class="topic-symbol">μ σ</div></div>
+      <h3>Introduction to Normal Distribution</h3>
+      <p>Understand the bell-shaped curve, its symmetry, the mean and standard deviation, and the important areas within one, two and three standard deviations.</p>
+      <div class="topic-bottom">
+        <a href="normal-distribution-introduction.html" class="open-topic">OPEN LESSON <span>→</span></a>
+        <div class="status" aria-label="Completed"><span>✓</span> COMPLETED</div>
+      </div>
+    </article>
+
+    <article class="topic" data-topic-number="2">
+      <div class="topic-top"><div class="topic-number">TOPIC 02 / 03</div><div class="topic-symbol">Φ(z)</div></div>
+      <h3>Using N.D. Table to Calculate Probabilities</h3>
+      <p>Learn how to read the normal distribution table and use its values to calculate probabilities represented by areas under the curve.</p>
+      <div class="topic-bottom">
+        <a href="normal-distribution-table-probabilities.html" class="open-topic">OPEN LESSON <span>→</span></a>
+        <div class="status" aria-label="Completed"><span>✓</span> COMPLETED</div>
+      </div>
+    </article>
+
+    <article class="topic" data-topic-number="3">
+      <div class="topic-top"><div class="topic-number">TOPIC 03 / 03</div><div class="topic-symbol">X</div></div>
+      <h3>Non-standardised Variable</h3>
+      <p>Work with a normally distributed variable in its original units and connect its values to the mean, standard deviation and standard normal model.</p>
+      <div class="topic-bottom">
+        <a href="non-standardised-variable.html" class="open-topic">OPEN LESSON <span>→</span></a>
+        <div class="status" aria-label="Completed"><span>✓</span> COMPLETED</div>
+      </div>
+    </article>
+  </section>
+
+  <div class="loading-note" id="progressMessage" role="status" aria-live="polite"></div>
+
+  <section class="strip">
+    <strong>Read the curve. Understand the probability.</strong>
+    <p>Three connected topics, one clear journey through the normal distribution. Build the foundations first, then use them to solve probability problems.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">Edu<span>Nova</span></div>
+  <p>© 2026 EduNova. Mathematics made clear.</p>
+  <div class="policy-links">
+    <a href="terms.html">Terms of Use</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </div>
+</footer>
+
+<script>
+const SUPABASE_URL = "https://majvqtbortonsrgdknms.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_J3xbJWRcBIei3PLPg9GG3Q_JAjemfD_";
+const { createClient } = supabase;
+const supabaseClient = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+async function loadNormalDistributionProgress(){
+  const message = document.getElementById("progressMessage");
+  try{
+    const {data:{session},error:sessionError} = await supabaseClient.auth.getSession();
+    if(sessionError) throw sessionError;
+    if(!session){
+      window.location.href = "index.html";
+      return;
+    }
+
+    const {data,error} = await supabaseClient
+      .from("lesson_progress")
+      .select("topic_number")
+      .eq("user_id",session.user.id)
+      .eq("chapter","Normal Distribution");
+    if(error) throw error;
+
+    const completed = new Set((data || []).map(row => Number(row.topic_number)));
+    document.querySelectorAll(".topic[data-topic-number]").forEach(card => {
+      const number = Number(card.dataset.topicNumber);
+      card.classList.toggle("completed",completed.has(number));
+    });
+
+    const count = [1,2,3].filter(number => completed.has(number)).length;
+    document.getElementById("progressFill").style.width = (count/3*100) + "%";
+    document.getElementById("progressCount").textContent = count + " / 3 completed";
+    if(count === 3){
+      message.textContent = "All three topics completed. Excellent work!";
+    }else{
+      message.textContent = "Your completed lessons will appear here automatically.";
+    }
+  }catch(error){
+    console.error("Normal Distribution progress error:",error);
+    message.textContent = "Your lesson list is available, but progress could not be loaded right now.";
+  }
+}
+
+async function logout(){
+  const {error} = await supabaseClient.auth.signOut();
+  if(error){console.error("Logout error:",error);return;}
+  localStorage.removeItem("eduNovaUsername");
+  localStorage.removeItem("eduNovaEmail");
+  window.location.href = "index.html";
+}
+
+document.addEventListener("DOMContentLoaded",loadNormalDistributionProgress);
+</script>
+</body>
+</html>
