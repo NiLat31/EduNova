@@ -1,16 +1,17 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b1c">
-<meta name="description" content="Explore the EduNova Vectors chapter through carefully structured lessons in vector definitions, geometry, magnitude and position vectors.">
+<meta name="theme-color" content="#0c0818">
+<meta name="description" content="Explore the EduNova Vectors chapter through four carefully structured lessons in vector definitions, geometry, magnitude and position vectors.">
 
 <title>EduNova | Vectors</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -18,13 +19,13 @@
 :root{
     --purple:#7c3aed;
     --purple-light:#a78bfa;
-    --purple-pale:#ede4ff;
-    --ink:#100b1c;
-    --paper:#f7f5fa;
-    --muted:#77717f;
-    --line:#e7e2ec;
+    --purple-bright:#c4a8ff;
+    --background:#0c0818;
+    --surface:#171025;
+    --surface-light:#201632;
     --white:#fff;
-    --green:#25865b;
+    --muted:#aaa0b9;
+    --green:#55c58c;
 }
 
 *{
@@ -35,62 +36,102 @@
 
 html{
     scroll-behavior:smooth;
+    scroll-padding-top:90px;
 }
 
 body{
     font-family:"DM Sans",sans-serif;
-    background:var(--paper);
-    color:var(--ink);
+    background:var(--background);
+    color:white;
     overflow-x:hidden;
-}
-
-button,a{
-    font:inherit;
 }
 
 a{
     color:inherit;
+    text-decoration:none;
 }
 
-/* NAVIGATION */
+button{
+    font:inherit;
+}
+
+/* =================================
+   ONE CONTINUOUS VECTOR UNIVERSE
+================================= */
+
+#universe{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+    pointer-events:none;
+}
+
+.ambient{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background:
+        radial-gradient(ellipse at 78% 18%,rgba(124,58,237,.17),transparent 38%),
+        radial-gradient(ellipse at 12% 62%,rgba(91,42,170,.12),transparent 42%),
+        radial-gradient(ellipse at 80% 88%,rgba(124,58,237,.1),transparent 38%);
+}
+
+.noise{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+}
+
+nav,header,main,footer{
+    position:relative;
+    z-index:2;
+}
+
+/* =================================
+   NAVIGATION
+================================= */
 
 nav{
-    height:78px;
+    min-height:76px;
     padding:0 7%;
     display:flex;
-    align-items:center;
     justify-content:space-between;
-    background:rgba(16,11,28,.97);
-    color:white;
-    border-bottom:1px solid rgba(255,255,255,.09);
-    position:relative;
-    z-index:10;
+    align-items:center;
+    background:rgba(12,8,24,.78);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    position:sticky;
+    top:0;
+    z-index:30;
+    backdrop-filter:blur(20px);
 }
 
-.logo{
-    font-family:"Playfair Display",serif;
-    font-size:27px;
-    font-weight:700;
+.logo,.footer-logo{
+    font:700 27px "Playfair Display",serif;
     letter-spacing:-1px;
 }
 
-.logo span{
+.logo span,.footer-logo span{
     color:var(--purple-light);
 }
 
 .nav-right{
     display:flex;
     align-items:center;
-    gap:24px;
+    gap:22px;
 }
 
 .nav-link{
-    color:#d4cbdc;
-    text-decoration:none;
-    font-size:10px;
+    color:#bdb2ca;
+    font-size:9px;
     font-weight:800;
     letter-spacing:1.2px;
-    transition:.2s;
+    transition:.25s;
 }
 
 .nav-link:hover{
@@ -98,11 +139,11 @@ nav{
 }
 
 .logout{
+    padding:11px 17px;
     border:1px solid rgba(255,255,255,.2);
     background:transparent;
     color:white;
-    padding:11px 17px;
-    font-size:10px;
+    font-size:9px;
     font-weight:800;
     letter-spacing:1px;
     cursor:pointer;
@@ -114,56 +155,69 @@ nav{
     border-color:var(--purple);
 }
 
-/* HERO */
+/* =================================
+   HERO
+================================= */
 
 .hero{
-    min-height:600px;
+    min-height:720px;
+    padding:85px 7% 105px;
     position:relative;
     overflow:hidden;
+    isolation:isolate;
     background:
-        radial-gradient(ellipse at 78% 45%,rgba(124,58,237,.27),transparent 36%),
-        radial-gradient(ellipse at 10% 100%,rgba(85,42,150,.18),transparent 45%),
-        #100b1c;
-    color:white;
-    padding:92px 7% 80px;
+        radial-gradient(ellipse at 78% 48%,rgba(124,58,237,.13),transparent 40%),
+        linear-gradient(115deg,rgba(12,8,24,.94),rgba(17,10,31,.72));
 }
 
 .hero::before{
     content:"";
     position:absolute;
     inset:0;
-    opacity:.17;
+    z-index:-1;
+    opacity:.13;
     background-image:
-        linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
-    background-size:58px 58px;
-    mask-image:linear-gradient(to right,transparent,black);
+        linear-gradient(rgba(196,168,255,.2) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(196,168,255,.2) 1px,transparent 1px);
+    background-size:65px 65px;
+    mask-image:linear-gradient(90deg,transparent,black 45%,transparent);
 }
 
 .hero::after{
     content:"";
     position:absolute;
-    width:470px;
-    height:470px;
-    border:1px solid rgba(167,139,250,.15);
-    border-radius:50%;
-    right:8%;
+    width:600px;
+    height:600px;
+    right:-180px;
     top:50%;
     transform:translateY(-50%);
+    border:1px solid rgba(167,139,250,.12);
+    border-radius:50%;
     box-shadow:
-        0 0 0 45px rgba(167,139,250,.025),
-        0 0 0 90px rgba(167,139,250,.02);
+        0 0 0 55px rgba(167,139,250,.025),
+        0 0 0 110px rgba(167,139,250,.018),
+        0 0 0 165px rgba(167,139,250,.012);
+    z-index:-1;
 }
 
 .hero-inner{
-    position:relative;
-    z-index:2;
-    display:grid;
-    grid-template-columns:1.05fr .95fr;
-    align-items:center;
-    gap:45px;
     max-width:1400px;
     margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+}
+
+.hero-copy{
+    animation:enter .9s ease both;
+}
+
+@keyframes enter{
+    from{opacity:0;transform:translateY(25px)}
+    to{opacity:1;transform:translateY(0)}
 }
 
 .eyebrow{
@@ -171,259 +225,383 @@ nav{
     align-items:center;
     gap:12px;
     color:var(--purple-light);
-    font-size:10px;
+    font-size:9px;
     font-weight:800;
     letter-spacing:3px;
-    margin-bottom:28px;
+    margin-bottom:30px;
 }
 
 .eyebrow::before{
     content:"";
-    width:28px;
+    width:32px;
     height:2px;
     background:var(--purple-light);
+    box-shadow:0 0 15px var(--purple);
 }
 
 .hero h1{
-    font-family:"Playfair Display",serif;
-    font-size:clamp(68px,9vw,116px);
-    font-weight:500;
-    line-height:.92;
+    font:600 clamp(65px,8vw,110px)/.94 "Playfair Display",serif;
     letter-spacing:-5px;
 }
 
-.hero h1 span{
-    display:block;
+.hero h1 em{
     color:var(--purple-light);
-    font-style:italic;
+    font-weight:500;
+    text-shadow:0 0 55px rgba(167,139,250,.24);
 }
 
 .hero-description{
-    max-width:510px;
-    margin-top:28px;
-    color:#b9afc6;
-    font-size:14px;
-    line-height:1.95;
+    max-width:500px;
+    margin-top:30px;
+    color:#b5a9c4;
+    font-size:13px;
+    line-height:2;
 }
 
-.hero-meta{
+.hero-actions{
     display:flex;
+    align-items:center;
+    gap:20px;
     flex-wrap:wrap;
-    gap:10px;
-    margin-top:34px;
+    margin-top:37px;
 }
 
-.meta-pill{
-    border:1px solid rgba(255,255,255,.15);
-    background:rgba(255,255,255,.045);
-    color:#e5dced;
-    padding:10px 14px;
+.explore-button{
+    display:inline-flex;
+    align-items:center;
+    gap:20px;
+    padding:16px 20px;
+    background:var(--purple);
+    color:white;
     font-size:9px;
+    font-weight:800;
+    letter-spacing:1.2px;
+    transition:.3s;
+    box-shadow:0 10px 35px rgba(124,58,237,.25);
+}
+
+.explore-button span{
+    font-size:17px;
+    transition:.3s;
+}
+
+.explore-button:hover{
+    background:white;
+    color:#160d27;
+    transform:translateY(-3px);
+}
+
+.explore-button:hover span{
+    transform:translateY(4px);
+}
+
+.hero-note{
+    color:#81758f;
+    font-size:9px;
+    letter-spacing:1px;
+}
+
+/* =================================
+   THREE-DIMENSIONAL VECTOR SPACE
+================================= */
+
+.vector-stage{
+    position:relative;
+    min-height:480px;
+    display:grid;
+    place-items:center;
+    perspective:1000px;
+    animation:enter 1.2s ease both;
+}
+
+.space-grid{
+    position:absolute;
+    width:440px;
+    height:300px;
+    border:1px solid rgba(167,139,250,.15);
+    transform:rotateX(62deg) rotateZ(-25deg);
+    background:
+        linear-gradient(rgba(167,139,250,.1) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(167,139,250,.1) 1px,transparent 1px);
+    background-size:35px 35px;
+    box-shadow:0 0 70px rgba(124,58,237,.08);
+    animation:gridFloat 8s ease-in-out infinite;
+}
+
+.space-grid::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(ellipse,rgba(124,58,237,.18),transparent 65%);
+}
+
+@keyframes gridFloat{
+    0%,100%{transform:rotateX(62deg) rotateZ(-25deg) translateY(0)}
+    50%{transform:rotateX(62deg) rotateZ(-25deg) translateY(-13px)}
+}
+
+.coordinate-orbit{
+    position:absolute;
+    width:380px;
+    height:380px;
+    border:1px solid rgba(167,139,250,.18);
+    border-radius:50%;
+    transform:rotateX(65deg) rotateZ(20deg);
+    animation:orbit 45s linear infinite;
+}
+
+.coordinate-orbit.two{
+    width:300px;
+    height:300px;
+    border-style:dashed;
+    border-color:rgba(196,168,255,.23);
+    animation-direction:reverse;
+    animation-duration:55s;
+}
+
+@keyframes orbit{
+    to{transform:rotateX(65deg) rotateZ(380deg)}
+}
+
+.vector-art{
+    width:min(100%,490px);
+    position:relative;
+    z-index:3;
+    overflow:visible;
+    filter:drop-shadow(0 0 22px rgba(124,58,237,.15));
+}
+
+.axis{
+    stroke:rgba(196,168,255,.38);
+    stroke-width:1.5;
+}
+
+.axis-label{
+    fill:#b9a6dd;
+    font:italic 16px "Playfair Display";
+}
+
+.vector-line{
+    stroke:#c4a8ff;
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-dasharray:7 6;
+    animation:vectorDash 12s linear infinite;
+}
+
+.vector-tip{
+    fill:#c4a8ff;
+}
+
+.vector-point{
+    fill:#fff;
+    stroke:#a78bfa;
+    stroke-width:3;
+    filter:drop-shadow(0 0 8px #a78bfa);
+}
+
+.vector-plane{
+    fill:rgba(124,58,237,.15);
+    stroke:rgba(196,168,255,.45);
+    stroke-width:1.5;
+}
+
+.vector-glow{
+    fill:none;
+    stroke:rgba(167,139,250,.3);
+    stroke-width:12;
+    filter:blur(9px);
+}
+
+@keyframes vectorDash{
+    to{stroke-dashoffset:-130}
+}
+
+.art-equation{
+    position:absolute;
+    top:12%;
+    right:4%;
+    font:italic 30px "Playfair Display",serif;
+    color:rgba(196,168,255,.65);
+    animation:float 6s ease-in-out infinite;
+}
+
+.art-coordinate{
+    position:absolute;
+    bottom:12%;
+    left:1%;
+    font:italic 15px "Playfair Display",serif;
+    color:#a78bfa;
+    animation:float 7s ease-in-out infinite reverse;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-13px)}
+}
+
+.art-caption{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    display:flex;
+    justify-content:space-between;
+    color:#887b99;
+    font-size:8px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+/* =================================
+   HERO BOTTOM
+================================= */
+
+.hero-bottom{
+    position:absolute;
+    left:7%;
+    right:7%;
+    bottom:0;
+    border-top:1px solid rgba(255,255,255,.1);
+    display:flex;
+    justify-content:space-between;
+    padding:22px 0;
+    color:#887b99;
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:1.3px;
+}
+
+.hero-bottom strong{
+    color:white;
+    font-weight:600;
+}
+
+/* =================================
+   MAIN
+================================= */
+
+main{
+    max-width:1450px;
+    padding:95px 7% 110px;
+    margin:auto;
+    background:transparent;
+}
+
+/* PROGRESS */
+
+.progress-panel{
+    padding:32px 35px;
+    display:grid;
+    grid-template-columns:1fr 1.25fr auto;
+    align-items:center;
+    gap:30px;
+    background:
+        radial-gradient(ellipse at 85% 50%,rgba(124,58,237,.2),transparent 45%),
+        linear-gradient(115deg,#171025,#211631);
+    border:1px solid rgba(167,139,250,.2);
+    position:relative;
+    overflow:hidden;
+}
+
+.progress-panel::after{
+    content:"→";
+    position:absolute;
+    right:16%;
+    top:-80px;
+    font:220px "Playfair Display",serif;
+    color:rgba(167,139,250,.07);
+    pointer-events:none;
+}
+
+.progress-copy,.progress-bar-wrap,.progress-number{
+    position:relative;
+    z-index:1;
+}
+
+.progress-kicker{
+    color:var(--purple-light);
+    font-size:8px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.progress-title{
+    font:500 26px "Playfair Display",serif;
+    margin-top:9px;
+}
+
+.progress-subtitle{
+    color:#a99eb7;
+    font-size:10px;
+    line-height:1.8;
+    margin-top:7px;
+}
+
+.progress-meta{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:12px;
+    color:#a99eb7;
+    font-size:8px;
     font-weight:800;
     letter-spacing:1px;
 }
 
-/* VECTOR ARTWORK */
-
-.vector-stage{
-    position:relative;
-    height:360px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    perspective:900px;
-}
-
-.vector-orbit{
-    position:absolute;
-    width:290px;
-    height:290px;
-    border:1px solid rgba(167,139,250,.3);
-    border-radius:50%;
-    transform:rotateX(62deg) rotateZ(-20deg);
-}
-
-.vector-orbit.two{
-    width:360px;
-    height:360px;
-    border-color:rgba(167,139,250,.12);
-    transform:rotateX(62deg) rotateZ(40deg);
-}
-
-.vector-core{
-    width:185px;
-    height:185px;
-    background:linear-gradient(145deg,#a78bfa,#6d28d9);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:relative;
-    transform:rotate(-8deg);
-    box-shadow:0 25px 90px rgba(124,58,237,.38);
-    animation:coreFloat 6s ease-in-out infinite;
-}
-
-.vector-core span{
-    color:#160d27;
-    font-family:"Playfair Display",serif;
-    font-size:130px;
-    font-weight:600;
-    line-height:1;
-}
-
-.vector-core::after{
-    content:"";
-    position:absolute;
-    inset:12px;
-    border:1px solid rgba(20,10,40,.3);
-}
-
-.vector-svg{
-    position:absolute;
-    width:100%;
-    height:100%;
-    overflow:visible;
-}
-
-.vector-svg line{
-    stroke:#d7c5ff;
-    stroke-width:2;
-    stroke-dasharray:5 7;
-    animation:dash 12s linear infinite;
-}
-
-.vector-svg circle{
-    fill:#d7c5ff;
-}
-
-.vector-caption{
-    position:absolute;
-    right:0;
-    bottom:10px;
-    color:#a99ab9;
-    font-size:9px;
-    letter-spacing:2px;
-    font-weight:700;
-}
-
-@keyframes coreFloat{
-    0%,100%{transform:translateY(0) rotate(-8deg)}
-    50%{transform:translateY(-13px) rotate(-4deg)}
-}
-
-@keyframes dash{
-    to{stroke-dashoffset:-100}
-}
-
-/* MAIN */
-
-main{
-    max-width:1500px;
-    margin:auto;
-    padding:90px 7% 110px;
-}
-
-/* PROGRESS OVERVIEW */
-
-.progress-panel{
-    background:white;
-    border:1px solid var(--line);
-    padding:30px 34px;
-    display:grid;
-    grid-template-columns:1fr auto;
-    gap:30px;
-    align-items:center;
-    margin-top:-137px;
-    position:relative;
-    z-index:4;
-    box-shadow:0 20px 65px rgba(20,10,35,.08);
-}
-
-.progress-kicker{
-    color:var(--purple);
-    font-size:9px;
-    font-weight:800;
-    letter-spacing:2px;
-    margin-bottom:9px;
-}
-
-.progress-title{
-    font-family:"Playfair Display",serif;
-    font-size:27px;
-    font-weight:600;
-}
-
-.progress-subtitle{
-    color:var(--muted);
-    font-size:11px;
-    margin-top:6px;
-}
-
-.progress-visual{
-    display:flex;
-    align-items:center;
-    gap:20px;
-}
-
-.progress-number{
-    font-family:"Playfair Display",serif;
-    font-size:42px;
-    color:var(--purple);
-    line-height:1;
-    white-space:nowrap;
-}
-
-.progress-number small{
-    font-family:"DM Sans",sans-serif;
-    font-size:12px;
-    color:#999;
-}
-
 .progress-track{
-    width:190px;
-    height:7px;
-    background:#eee9f3;
+    width:100%;
+    height:5px;
+    background:#393047;
     overflow:hidden;
 }
 
 .progress-fill{
     height:100%;
     width:0%;
-    background:linear-gradient(90deg,#7c3aed,#b69aff);
-    transition:width 1s ease;
+    background:linear-gradient(90deg,#7c3aed,#c4a8ff);
+    box-shadow:0 0 15px rgba(167,139,250,.55);
+    transition:width 1.2s ease;
 }
 
-/* SECTION HEADING */
+.progress-number{
+    font:600 43px "Playfair Display",serif;
+    color:var(--purple-light);
+    white-space:nowrap;
+}
+
+.progress-number small{
+    color:#887d96;
+    font:500 12px "DM Sans",sans-serif;
+}
+
+/* SECTION INTRO */
 
 .section-intro{
-    margin-top:88px;
+    margin:95px 0 45px;
     display:flex;
     justify-content:space-between;
     align-items:flex-end;
     gap:35px;
-    margin-bottom:35px;
 }
 
 .section-kicker{
-    color:var(--purple);
-    font-size:10px;
+    color:var(--purple-light);
+    font-size:9px;
     font-weight:800;
     letter-spacing:2.5px;
-    margin-bottom:13px;
+    margin-bottom:17px;
 }
 
 .section-intro h2{
-    font-family:"Playfair Display",serif;
-    font-size:clamp(38px,5vw,58px);
-    line-height:1;
-    letter-spacing:-2px;
+    font:600 clamp(43px,5vw,68px)/1 "Playfair Display",serif;
+    letter-spacing:-3px;
 }
 
 .section-intro p{
-    max-width:390px;
-    color:var(--muted);
-    font-size:12px;
-    line-height:1.9;
+    max-width:400px;
+    color:#aaa0b9;
+    font-size:11px;
+    line-height:2;
 }
 
 /* LEARNING PATH */
@@ -431,70 +609,86 @@ main{
 .learning-path{
     display:flex;
     align-items:center;
-    gap:12px;
-    margin-bottom:27px;
-    color:#827a8c;
-    font-size:9px;
+    gap:13px;
+    color:#9488a2;
+    font-size:8px;
     font-weight:800;
-    letter-spacing:1.5px;
+    letter-spacing:2px;
+    margin-bottom:25px;
 }
 
 .path-line{
     height:1px;
     flex:1;
-    background:var(--line);
+    background:rgba(255,255,255,.13);
 }
 
-/* TOPIC GRID */
+/* =================================
+   TOPIC WORLDS
+================================= */
 
 .topics{
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:18px;
+    gap:17px;
 }
 
 .topic{
-    background:white;
-    border:1px solid var(--line);
-    min-height:310px;
-    padding:30px;
-    position:relative;
-    overflow:hidden;
+    min-height:290px;
+    padding:28px;
     display:flex;
     flex-direction:column;
-    transition:transform .35s,box-shadow .35s,border-color .35s;
+    justify-content:space-between;
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+    background:
+        radial-gradient(circle at 88% 12%,rgba(124,58,237,.19),transparent 43%),
+        linear-gradient(145deg,#201631,#130e20);
+    border:1px solid rgba(167,139,250,.18);
+    transition:transform .4s,border-color .4s,box-shadow .4s;
 }
 
 .topic::before{
     content:"";
     position:absolute;
-    top:0;
+    width:210px;
+    height:210px;
+    right:-85px;
+    top:-100px;
+    border:1px solid rgba(196,168,255,.2);
+    border-radius:50%;
+    box-shadow:
+        0 0 0 22px rgba(167,139,250,.025),
+        0 0 0 48px rgba(167,139,250,.02);
+    transition:transform .8s;
+    z-index:-1;
+}
+
+.topic::after{
+    content:"";
+    position:absolute;
     left:0;
+    bottom:0;
     width:100%;
-    height:3px;
-    background:linear-gradient(90deg,var(--purple),#c4b5fd);
-    transform:scaleX(0);
-    transform-origin:left;
-    transition:transform .4s;
+    height:1px;
+    background:linear-gradient(90deg,transparent,#a78bfa,transparent);
+    opacity:0;
+    transition:opacity .4s;
 }
 
 .topic:hover{
     transform:translateY(-7px);
-    border-color:#cbb7f4;
-    box-shadow:0 22px 50px rgba(50,25,80,.09);
+    border-color:rgba(196,168,255,.55);
+    box-shadow:0 20px 55px rgba(0,0,0,.25);
 }
 
 .topic:hover::before{
-    transform:scaleX(1);
+    transform:scale(1.25) rotate(25deg);
 }
 
-.topic.completed{
-    border-color:#c6dfd1;
-}
-
-.topic.completed::before{
-    background:var(--green);
-    transform:scaleX(1);
+.topic:hover::after{
+    opacity:1;
 }
 
 .topic-top{
@@ -504,67 +698,79 @@ main{
 }
 
 .topic-index{
-    color:#a29aa9;
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:2px;
+    color:var(--purple-light);
+    font:italic 24px "Playfair Display",serif;
 }
 
 .topic-symbol{
-    width:67px;
-    height:67px;
-    background:#f2edfb;
-    color:var(--purple);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-family:"Playfair Display",serif;
-    font-size:32px;
+    width:65px;
+    height:65px;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(196,168,255,.3);
+    background:rgba(124,58,237,.13);
+    color:#d2bfff;
+    font:italic 32px "Playfair Display",serif;
     position:relative;
+    box-shadow:0 0 28px rgba(124,58,237,.08);
+    transition:transform .5s,background .5s;
 }
 
 .topic-symbol::after{
     content:"";
     position:absolute;
     inset:6px;
-    border:1px solid rgba(124,58,237,.17);
+    border:1px solid rgba(196,168,255,.18);
 }
 
-.topic h3{
-    font-family:"Playfair Display",serif;
-    font-size:29px;
-    font-weight:600;
-    line-height:1.12;
-    letter-spacing:-.6px;
-    margin-top:28px;
+.topic:hover .topic-symbol{
+    transform:rotate(10deg) scale(1.07);
+    background:rgba(124,58,237,.28);
+}
+
+.topic-info{
+    margin-top:24px;
+}
+
+.topic-info small{
+    color:#bba3ed;
+    font-size:8px;
+    font-weight:800;
+    letter-spacing:1.7px;
+}
+
+.topic-info h3{
+    font:600 clamp(21px,2vw,28px)/1.2 "Playfair Display",serif;
+    margin-top:9px;
+    max-width:450px;
 }
 
 .topic-description{
-    color:#77717f;
-    font-size:12px;
-    line-height:1.85;
-    margin-top:12px;
-    max-width:470px;
+    color:#aaa0b9;
+    font-size:10px;
+    line-height:1.9;
+    margin-top:10px;
+    max-width:430px;
 }
 
 .topic-bottom{
     display:flex;
-    align-items:center;
     justify-content:space-between;
+    align-items:center;
     gap:12px;
-    margin-top:auto;
-    padding-top:28px;
+    margin-top:22px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,.1);
 }
 
 .open-topic{
     display:inline-flex;
     align-items:center;
-    gap:13px;
-    background:var(--ink);
+    gap:16px;
+    padding:12px 16px;
+    background:#7c3aed;
     color:white;
-    text-decoration:none;
-    padding:13px 17px;
-    font-size:9px;
+    font-size:8px;
     font-weight:800;
     letter-spacing:1px;
     transition:.25s;
@@ -572,100 +778,160 @@ main{
 
 .open-topic span{
     font-size:15px;
-    transition:transform .25s;
+    transition:.25s;
 }
 
 .open-topic:hover{
-    background:var(--purple);
+    background:white;
+    color:#160d27;
 }
 
 .open-topic:hover span{
-    transform:translateX(4px);
+    transform:translate(3px,-3px);
 }
 
 .topic-status{
-    color:#aaa2b1;
-    font-size:9px;
+    color:#91869e;
+    font-size:8px;
     font-weight:800;
     letter-spacing:1px;
 }
 
-.topic.completed .topic-status{
-    color:var(--green);
+/* COMPLETED TOPICS */
+
+.topic.completed{
+    background:
+        radial-gradient(circle at 88% 12%,rgba(22,134,90,.17),transparent 43%),
+        linear-gradient(145deg,#142019,#111813);
+    border-color:rgba(85,197,140,.35);
 }
 
-/* CHAPTER FINISH PANEL */
+.topic.completed::before{
+    border-color:rgba(85,197,140,.2);
+}
+
+.topic.completed .topic-index,
+.topic.completed .topic-symbol,
+.topic.completed .topic-info small,
+.topic.completed .topic-status{
+    color:#70d5a5;
+}
+
+.topic.completed .topic-symbol{
+    border-color:rgba(85,197,140,.35);
+    background:rgba(22,134,90,.12);
+}
+
+.topic.completed .open-topic{
+    background:#236f4d;
+}
+
+/* COMPLETION MESSAGE */
+
+.completion-message{
+    display:none;
+    margin-top:22px;
+    padding:24px 27px;
+    background:rgba(22,134,90,.12);
+    border:1px solid rgba(85,197,140,.35);
+    color:#8be0b2;
+    font-size:11px;
+    line-height:1.9;
+}
+
+.completion-message.visible{
+    display:block;
+    animation:enter .6s ease both;
+}
+
+/* =================================
+   CLOSING FEATURE
+================================= */
 
 .finish-panel{
-    margin-top:70px;
-    background:
-        radial-gradient(circle at 90% 20%,rgba(167,139,250,.22),transparent 28%),
-        #171020;
-    color:white;
-    padding:48px;
+    margin-top:100px;
+    min-height:310px;
+    padding:60px;
     position:relative;
     overflow:hidden;
+    isolation:isolate;
+    background:
+        radial-gradient(ellipse at 85% 50%,rgba(196,168,255,.2),transparent 38%),
+        linear-gradient(115deg,#24153d,#3c2164);
+    border:1px solid rgba(196,168,255,.2);
+}
+
+.finish-panel::before{
+    content:"";
+    position:absolute;
+    width:430px;
+    height:430px;
+    right:0;
+    top:50%;
+    transform:translateY(-50%) rotateX(65deg) rotateZ(25deg);
+    border:1px solid rgba(196,168,255,.2);
+    background:
+        linear-gradient(rgba(196,168,255,.07) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(196,168,255,.07) 1px,transparent 1px);
+    background-size:35px 35px;
+    border-radius:50%;
+    z-index:-1;
 }
 
 .finish-panel::after{
-    content:"∴";
+    content:"→";
     position:absolute;
-    right:45px;
-    top:-45px;
-    color:rgba(255,255,255,.055);
-    font-family:"Playfair Display",serif;
-    font-size:220px;
+    right:12%;
+    top:-105px;
+    color:rgba(255,255,255,.06);
+    font:340px "Playfair Display",serif;
+    transform:rotate(-25deg);
+    z-index:-1;
 }
 
 .finish-content{
     position:relative;
-    z-index:2;
+    z-index:1;
     max-width:650px;
 }
 
 .finish-kicker{
-    color:var(--purple-light);
-    font-size:9px;
+    color:#c4a8ff;
+    font-size:8px;
     font-weight:800;
     letter-spacing:2.5px;
-    margin-bottom:16px;
 }
 
 .finish-panel h3{
-    font-family:"Playfair Display",serif;
-    font-size:clamp(30px,4vw,43px);
-    line-height:1.12;
-    font-weight:500;
+    font:600 clamp(36px,4vw,55px)/1.12 "Playfair Display",serif;
+    margin-top:18px;
 }
 
 .finish-panel p{
-    color:#bdb2c9;
-    font-size:12px;
-    line-height:1.9;
-    margin-top:16px;
-    max-width:560px;
+    max-width:510px;
+    margin-top:17px;
+    color:#c2b5d2;
+    font-size:11px;
+    line-height:2;
 }
 
-/* FOOTER */
+/* =================================
+   FOOTER
+================================= */
 
 footer{
-    background:#100b1c;
-    color:white;
-    padding:38px 7%;
+    padding:40px 7%;
+    background:rgba(8,6,16,.75);
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer-inner{
+    max-width:1400px;
+    margin:auto;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    gap:20px;
-}
-
-.footer-logo{
-    font-family:"Playfair Display",serif;
-    font-size:25px;
-    font-weight:600;
-}
-
-.footer-logo span{
-    color:var(--purple-light);
+    gap:25px;
 }
 
 .footer-right{
@@ -675,60 +941,75 @@ footer{
     gap:12px;
 }
 
-footer p{
-    color:#8e8499;
+.footer-right p{
+    color:#82778f;
     font-size:10px;
 }
 
 .policy-links{
     display:flex;
-    gap:16px;
-    font-size:10px;
+    gap:20px;
 }
 
 .policy-links a{
-    color:#aaa0b5;
-    text-decoration:none;
+    color:#a99db7;
+    font-size:10px;
     transition:.2s;
 }
 
 .policy-links a:hover{
-    color:white;
+    color:var(--purple-light);
 }
 
-/* LOADING */
+/* =================================
+   SCROLL REVEAL
+================================= */
 
-body.loading .topics{
-    opacity:.45;
-    pointer-events:none;
+.reveal{
+    opacity:0;
+    transform:translateY(23px);
+    transition:opacity .75s ease,transform .75s ease;
 }
 
-/* RESPONSIVE */
+.reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+}
 
-@media(max-width:900px){
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media(max-width:950px){
+
     .hero-inner{
-        grid-template-columns:1fr .75fr;
+        grid-template-columns:1fr .9fr;
+        gap:5px;
     }
 
     .vector-stage{
         transform:scale(.85);
     }
 
-    main{
-        padding-left:5%;
-        padding-right:5%;
+    .progress-panel{
+        grid-template-columns:1fr auto;
     }
 
-    .hero{
+    .progress-bar-wrap{
+        grid-column:1/-1;
+    }
+
+    main{
         padding-left:5%;
         padding-right:5%;
     }
 }
 
 @media(max-width:700px){
+
     nav{
         padding:0 5%;
-        height:70px;
+        min-height:70px;
     }
 
     .logo{
@@ -736,89 +1017,111 @@ body.loading .topics{
     }
 
     .nav-right{
-        gap:13px;
+        gap:11px;
     }
 
     .nav-link{
-        font-size:9px;
+        font-size:8px;
+        letter-spacing:.5px;
     }
 
     .logout{
-        padding:10px 12px;
-        font-size:9px;
+        padding:10px;
+        font-size:8px;
     }
 
     .hero{
-        padding:72px 6% 85px;
-        min-height:650px;
+        padding:65px 6% 95px;
+        min-height:auto;
     }
 
     .hero-inner{
         grid-template-columns:1fr;
-        gap:10px;
+        gap:0;
     }
 
     .hero h1{
-        font-size:76px;
+        font-size:clamp(62px,12vw,82px);
         letter-spacing:-4px;
     }
 
     .hero-description{
-        font-size:13px;
+        font-size:12px;
     }
 
     .vector-stage{
-        height:265px;
-        transform:scale(.75);
-        margin-top:-5px;
+        min-height:340px;
+        transform:scale(.85);
+        margin-top:0;
     }
 
-    .progress-panel{
-        margin-top:-65px;
-        padding:24px;
-        grid-template-columns:1fr;
-        gap:22px;
-    }
-
-    .progress-visual{
-        justify-content:space-between;
-    }
-
-    .progress-track{
-        flex:1;
+    .hero-bottom{
+        left:6%;
+        right:6%;
+        font-size:7px;
+        letter-spacing:.7px;
     }
 
     main{
-        padding:60px 5% 80px;
+        padding:65px 5% 80px;
+    }
+
+    .progress-panel{
+        grid-template-columns:1fr auto;
+        padding:24px;
+        gap:20px;
+    }
+
+    .progress-copy{
+        grid-column:1/-1;
+    }
+
+    .progress-bar-wrap{
+        grid-column:1;
+    }
+
+    .progress-number{
+        grid-column:2;
+        grid-row:2;
+        font-size:35px;
     }
 
     .section-intro{
         flex-direction:column;
         align-items:flex-start;
-        margin-top:70px;
+        margin:75px 0 35px;
+    }
+
+    .section-intro h2{
+        font-size:48px;
     }
 
     .topics{
         grid-template-columns:1fr;
+        gap:13px;
     }
 
     .topic{
-        min-height:290px;
-        padding:25px;
+        min-height:260px;
+        padding:24px;
     }
 
-    .topic h3{
-        font-size:27px;
+    .topic-info h3{
+        font-size:24px;
     }
 
     .finish-panel{
-        padding:32px 25px;
+        margin-top:70px;
+        padding:38px 27px;
     }
 
-    footer{
+    .finish-panel h3{
+        font-size:39px;
+    }
+
+    .footer-inner{
         flex-direction:column;
         text-align:center;
-        padding:35px 5%;
     }
 
     .footer-right{
@@ -826,12 +1129,40 @@ body.loading .topics{
     }
 }
 
+@media(max-width:380px){
+
+    .hero h1{
+        font-size:58px;
+    }
+
+    .vector-stage{
+        transform:scale(.73);
+        margin-left:-25px;
+        margin-right:-25px;
+    }
+
+    .topic{
+        padding:21px;
+    }
+
+    .open-topic{
+        padding:11px;
+        gap:9px;
+    }
+}
+
 @media(prefers-reduced-motion:reduce){
+
     *,*::before,*::after{
         animation-duration:.01ms!important;
         animation-iteration-count:1!important;
-        scroll-behavior:auto!important;
         transition-duration:.01ms!important;
+        scroll-behavior:auto!important;
+    }
+
+    .reveal{
+        opacity:1;
+        transform:none;
     }
 }
 </style>
@@ -839,8 +1170,14 @@ body.loading .topics{
 
 <body class="loading">
 
+<canvas id="universe" aria-hidden="true"></canvas>
+<div class="ambient"></div>
+<div class="noise"></div>
+
+<!-- NAVIGATION -->
+
 <nav>
-    <div class="logo">Edu<span>Nova</span></div>
+    <a href="index.html" class="logo">Edu<span>Nova</span></a>
 
     <div class="nav-right">
         <a href="dashboard.html" class="nav-link">← DASHBOARD</a>
@@ -848,88 +1185,201 @@ body.loading .topics{
     </div>
 </nav>
 
+<!-- HERO -->
+
 <header class="hero">
+
     <div class="hero-inner">
 
-        <div>
-            <div class="eyebrow">CHAPTER 06 · VECTORS</div>
+        <div class="hero-copy">
+
+            <div class="eyebrow">
+                CHAPTER 06 / ADVANCED MATHEMATICS
+            </div>
 
             <h1>
-                The art of
-                <span>direction.</span>
+                The art of<br>
+                <em>direction.</em>
             </h1>
 
             <p class="hero-description">
                 Discover how mathematics gives direction a language.
                 Explore the geometry of vectors, understand magnitude,
                 and learn how position can be represented with precision.
+                Enter a mathematical space where every direction has meaning.
             </p>
 
-            <div class="hero-meta">
-                <div class="meta-pill">04 LEARNING TOPICS</div>
-                <div class="meta-pill">MATHEMATICAL GEOMETRY</div>
-                <div class="meta-pill">YOUR LEARNING JOURNEY</div>
+            <div class="hero-actions">
+                <a href="#topics" class="explore-button">
+                    ENTER VECTOR SPACE <span>↓</span>
+                </a>
+
+                <span class="hero-note">
+                    04 TOPICS · ONE MATHEMATICAL WORLD
+                </span>
             </div>
+
         </div>
 
-        <div class="vector-stage" aria-hidden="true">
-            <div class="vector-orbit"></div>
-            <div class="vector-orbit two"></div>
+        <!-- 3D VECTOR ARTWORK -->
 
-            <svg class="vector-svg" viewBox="0 0 400 360">
-                <line x1="55" y1="270" x2="320" y2="80"/>
-                <line x1="75" y1="75" x2="320" y2="275"/>
-                <line x1="200" y1="35" x2="200" y2="320"/>
-                <circle cx="55" cy="270" r="5"/>
-                <circle cx="320" cy="80" r="5"/>
-                <circle cx="75" cy="75" r="5"/>
-                <circle cx="320" cy="275" r="5"/>
-                <circle cx="200" cy="35" r="5"/>
-                <circle cx="200" cy="320" r="5"/>
+        <div class="vector-stage">
+
+            <div class="space-grid"></div>
+            <div class="coordinate-orbit"></div>
+            <div class="coordinate-orbit two"></div>
+
+            <div class="art-equation">a⃗ + b⃗</div>
+            <div class="art-coordinate">P(x, y, z)</div>
+
+            <svg class="vector-art" viewBox="0 0 500 430"
+                 role="img" aria-label="Three-dimensional coordinate axes and a vector in space">
+
+                <defs>
+                    <marker id="arrowPurple"
+                            markerWidth="9"
+                            markerHeight="9"
+                            refX="7"
+                            refY="4"
+                            orient="auto">
+                        <path d="M0 0 L8 4 L0 8 Z" fill="#c4a8ff"/>
+                    </marker>
+
+                    <linearGradient id="planeGradient" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#a78bfa" stop-opacity=".27"/>
+                        <stop offset="100%" stop-color="#7c3aed" stop-opacity=".025"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Coordinate axes -->
+
+                <line class="axis" x1="245" y1="340" x2="450" y2="340"/>
+                <line class="axis" x1="245" y1="340" x2="85" y2="225"/>
+                <line class="axis" x1="245" y1="340" x2="245" y2="35"/>
+
+                <text class="axis-label" x="460" y="345">x</text>
+                <text class="axis-label" x="65" y="220">y</text>
+                <text class="axis-label" x="252" y="29">z</text>
+
+                <!-- Geometric plane -->
+
+                <polygon class="vector-plane"
+                    points="245,340 410,340 305,265 140,265"
+                    fill="url(#planeGradient)"/>
+
+                <!-- Vector projections -->
+
+                <line x1="245" y1="340" x2="365" y2="155"
+                    stroke="rgba(196,168,255,.4)"
+                    stroke-dasharray="5 7" stroke-width="1.5"/>
+
+                <line x1="365" y1="155" x2="365" y2="340"
+                    stroke="rgba(196,168,255,.3)"
+                    stroke-dasharray="5 7" stroke-width="1.5"/>
+
+                <line x1="365" y1="340" x2="245" y2="340"
+                    stroke="rgba(196,168,255,.3)"
+                    stroke-dasharray="5 7" stroke-width="1.5"/>
+
+                <line x1="365" y1="155" x2="245" y2="340"
+                    class="vector-glow"/>
+
+                <!-- Main vector -->
+
+                <line class="vector-line"
+                    x1="245" y1="340"
+                    x2="365" y2="155"
+                    marker-end="url(#arrowPurple)"/>
+
+                <!-- Additional direction -->
+
+                <line x1="245" y1="340" x2="140" y2="265"
+                    stroke="#9b7ae8"
+                    stroke-width="2"
+                    stroke-dasharray="5 7"/>
+
+                <!-- Points -->
+
+                <circle class="vector-point" cx="245" cy="340" r="6"/>
+                <circle class="vector-point" cx="365" cy="155" r="6"/>
+                <circle cx="365" cy="340" r="4" fill="#a78bfa"/>
+
+                <!-- Labels -->
+
+                <text x="378" y="146" class="axis-label">A</text>
+                <text x="224" y="365" class="axis-label">O</text>
+                <text x="379" y="361" class="axis-label">x</text>
+
             </svg>
 
-            <div class="vector-core">
-                <span>V</span>
+            <div class="art-caption">
+                <span>GEOMETRY IN THREE DIMENSIONS</span>
+                <span>FIG. 06.01</span>
             </div>
 
-            <div class="vector-caption">MAGNITUDE · DIRECTION · POSITION</div>
         </div>
 
     </div>
+
+    <div class="hero-bottom">
+        <span>EDUNOVA <strong>MATHEMATICS MADE CLEAR.</strong></span>
+        <span>CHAPTER 06 <strong>VECTORS</strong></span>
+    </div>
+
 </header>
+
+<!-- MAIN -->
 
 <main>
 
-    <section class="progress-panel">
-        <div>
+    <!-- PROGRESS -->
+
+    <section class="progress-panel reveal">
+
+        <div class="progress-copy">
             <div class="progress-kicker">YOUR CHAPTER PROGRESS</div>
-            <div class="progress-title" id="progressTitle">Your journey starts here.</div>
+
+            <div class="progress-title" id="progressTitle">
+                Your journey starts here.
+            </div>
+
             <p class="progress-subtitle" id="progressSubtitle">
                 Every completed topic moves you forward.
             </p>
         </div>
 
-        <div class="progress-visual">
-            <div class="progress-number">
-                <span id="progressCount">0</span><small> / 4</small>
+        <div class="progress-bar-wrap">
+            <div class="progress-meta">
+                <span>CHAPTER COMPLETION</span>
+                <span id="progressPercent">0%</span>
             </div>
+
             <div class="progress-track">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
         </div>
+
+        <div class="progress-number">
+            <span id="progressCount">0</span><small> / 4</small>
+        </div>
+
     </section>
 
-    <section class="section-intro">
+    <!-- INTRODUCTION -->
+
+    <section class="section-intro reveal">
+
         <div>
             <div class="section-kicker">THE LEARNING EXPERIENCE</div>
-            <h2>Explore the chapter.</h2>
+            <h2>Explore vector space.</h2>
         </div>
 
         <p>
             Begin with the foundations, then move through the geometric
             ideas and calculations that make vector mathematics work.
-            Each topic builds on the knowledge developed before it.
+            Each topic develops another part of your understanding.
         </p>
+
     </section>
 
     <div class="learning-path">
@@ -938,128 +1388,183 @@ body.loading .topics{
         <span>01 — 04</span>
     </div>
 
-    <section class="topics">
+    <!-- TOPICS -->
 
-        <article class="topic" data-topic-number="1">
+    <section id="topics" class="topics">
+
+        <!-- TOPIC 01 -->
+
+        <article class="topic reveal" data-topic-number="1">
+
             <div class="topic-top">
-                <div class="topic-index">TOPIC 01 / 04</div>
-                <div class="topic-symbol">a⃗</div>
+                <span class="topic-index">01</span>
+                <span class="topic-symbol">a⃗</span>
             </div>
 
-            <h3>Definition of Vectors</h3>
+            <div class="topic-info">
+                <small>THE FOUNDATIONS</small>
+                <h3>Definition of Vectors</h3>
 
-            <p class="topic-description">
-                Understand what a vector represents, distinguish
-                magnitude from direction, and become familiar with
-                vector notation.
-            </p>
+                <p class="topic-description">
+                    Understand what a vector represents, distinguish
+                    magnitude from direction, and become familiar
+                    with vector notation.
+                </p>
+            </div>
 
             <div class="topic-bottom">
                 <a href="definition-of-vectors.html" class="open-topic">
                     EXPLORE TOPIC <span>↗</span>
                 </a>
-                <div class="topic-status">NOT STARTED</div>
+                <span class="topic-status">NOT STARTED</span>
             </div>
+
         </article>
 
-        <article class="topic" data-topic-number="2">
+        <!-- TOPIC 02 -->
+
+        <article class="topic reveal" data-topic-number="2">
+
             <div class="topic-top">
-                <div class="topic-index">TOPIC 02 / 04</div>
-                <div class="topic-symbol">↗</div>
+                <span class="topic-index">02</span>
+                <span class="topic-symbol">↗</span>
             </div>
 
-            <h3>Vector Geometry</h3>
+            <div class="topic-info">
+                <small>GEOMETRIC RELATIONSHIPS</small>
+                <h3>Vector Geometry</h3>
 
-            <p class="topic-description">
-                Explore vectors through geometric representations,
-                displacement and the relationships between
-                different points and directions.
-            </p>
+                <p class="topic-description">
+                    Explore vectors through geometric representations,
+                    displacement and the relationships between
+                    different points and directions.
+                </p>
+            </div>
 
             <div class="topic-bottom">
                 <a href="vectors-geometry.html" class="open-topic">
                     EXPLORE TOPIC <span>↗</span>
                 </a>
-                <div class="topic-status">NOT STARTED</div>
+                <span class="topic-status">NOT STARTED</span>
             </div>
+
         </article>
 
-        <article class="topic" data-topic-number="3">
+        <!-- TOPIC 03 -->
+
+        <article class="topic reveal" data-topic-number="3">
+
             <div class="topic-top">
-                <div class="topic-index">TOPIC 03 / 04</div>
-                <div class="topic-symbol">|v|</div>
+                <span class="topic-index">03</span>
+                <span class="topic-symbol">|v|</span>
             </div>
 
-            <h3>Magnitude of a Vector</h3>
+            <div class="topic-info">
+                <small>MEASURING DIRECTION</small>
+                <h3>Magnitude of a Vector</h3>
 
-            <p class="topic-description">
-                Calculate vector lengths and understand how
-                magnitude connects algebraic calculations
-                with geometric distance.
-            </p>
+                <p class="topic-description">
+                    Calculate vector lengths and understand how
+                    magnitude connects algebraic calculations
+                    with geometric distance.
+                </p>
+            </div>
 
             <div class="topic-bottom">
                 <a href="magnitude-of-a-vector.html" class="open-topic">
                     EXPLORE TOPIC <span>↗</span>
                 </a>
-                <div class="topic-status">NOT STARTED</div>
+                <span class="topic-status">NOT STARTED</span>
             </div>
+
         </article>
 
-        <article class="topic" data-topic-number="4">
+        <!-- TOPIC 04 -->
+
+        <article class="topic reveal" data-topic-number="4">
+
             <div class="topic-top">
-                <div class="topic-index">TOPIC 04 / 04</div>
-                <div class="topic-symbol">OP</div>
+                <span class="topic-index">04</span>
+                <span class="topic-symbol">OP</span>
             </div>
 
-            <h3>Position Vectors</h3>
+            <div class="topic-info">
+                <small>POSITION IN SPACE</small>
+                <h3>Position Vectors</h3>
 
-            <p class="topic-description">
-                Represent points using position vectors and connect
-                coordinate systems with vector notation and
-                geometric reasoning.
-            </p>
+                <p class="topic-description">
+                    Represent points using position vectors and connect
+                    coordinate systems with vector notation and
+                    geometric reasoning.
+                </p>
+            </div>
 
             <div class="topic-bottom">
                 <a href="position-vectors.html" class="open-topic">
                     EXPLORE TOPIC <span>↗</span>
                 </a>
-                <div class="topic-status">NOT STARTED</div>
+                <span class="topic-status">NOT STARTED</span>
             </div>
+
         </article>
 
     </section>
 
-    <section class="finish-panel">
+    <div class="completion-message" id="completionMessage">
+        <strong>Chapter completed.</strong><br>
+        All four Vectors topics are marked as complete.
+        You have reached the end of this mathematical journey.
+    </div>
+
+    <!-- CLOSING FEATURE -->
+
+    <section class="finish-panel reveal">
+
         <div class="finish-content">
-            <div class="finish-kicker">THE BIGGER PICTURE</div>
-            <h3>Mathematics is more than remembering formulas.</h3>
+
+            <div class="finish-kicker">BEYOND THE COORDINATES</div>
+
+            <h3>Every direction describes a relationship.</h3>
+
             <p>
-                The aim is to understand why mathematical ideas work,
-                recognize their structure and apply them with confidence.
-                Take each topic at your own pace and build your understanding
-                one step at a time.
+                Vectors connect algebra with geometry.
+                They allow us to describe movement, position and
+                magnitude through one mathematical language.
+                Understand the ideas, and the formulas begin to make sense.
             </p>
+
         </div>
+
     </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-    <div class="footer-logo">Edu<span>Nova</span></div>
 
-    <div class="footer-right">
-        <p>© 2026 EduNova. Mathematics, reimagined.</p>
+    <div class="footer-inner">
 
-        <div class="policy-links">
-            <a href="terms.html">Terms of Use</a>
-            <a href="privacy.html">Privacy Policy</a>
+        <div class="footer-logo">Edu<span>Nova</span></div>
+
+        <div class="footer-right">
+            <p>© 2026 EduNova. Mathematics, reimagined.</p>
+
+            <div class="policy-links">
+                <a href="terms.html">Terms of Use</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
         </div>
+
     </div>
+
 </footer>
 
 <script>
-/* SUPABASE */
+
+/* =================================
+   SUPABASE
+================================= */
 
 const SUPABASE_URL =
     "https://majvqtbortonsrgdknms.supabase.co";
@@ -1074,15 +1579,18 @@ const supabaseClient = createClient(
     SUPABASE_PUBLISHABLE_KEY
 );
 
-/* LOAD PROGRESS */
+
+/* =================================
+   LOAD VECTORS PROGRESS
+================================= */
 
 async function loadVectorsProgress(){
 
     try{
 
         const {
-            data: { session },
-            error: sessionError
+            data:{session},
+            error:sessionError
         } = await supabaseClient.auth.getSession();
 
         if(sessionError){
@@ -1094,25 +1602,29 @@ async function loadVectorsProgress(){
             return;
         }
 
-        const { data, error } = await supabaseClient
+        const {data,error} = await supabaseClient
             .from("lesson_progress")
             .select("topic_number")
-            .eq("user_id", session.user.id)
-            .eq("chapter", "Vectors");
+            .eq("user_id",session.user.id)
+            .eq("chapter","Vectors");
 
         if(error){
             throw error;
         }
 
         const completedTopics = new Set(
-            (data || []).map(row => Number(row.topic_number))
+            (data || [])
+                .map(row => Number(row.topic_number))
+                .filter(number =>
+                    Number.isInteger(number) &&
+                    number >= 1 &&
+                    number <= 4
+                )
         );
 
-        const cards = document.querySelectorAll(
+        document.querySelectorAll(
             ".topic[data-topic-number]"
-        );
-
-        cards.forEach(card => {
+        ).forEach(card => {
 
             const number = Number(card.dataset.topicNumber);
             const status = card.querySelector(".topic-status");
@@ -1120,12 +1632,10 @@ async function loadVectorsProgress(){
             if(completedTopics.has(number)){
 
                 card.classList.add("completed");
-                status.textContent = "✓ COMPLETED";
 
-            }else{
-
-                card.classList.remove("completed");
-                status.textContent = "NOT STARTED";
+                if(status){
+                    status.textContent = "✓ COMPLETED";
+                }
 
             }
 
@@ -1135,7 +1645,7 @@ async function loadVectorsProgress(){
 
     }catch(error){
 
-        console.error("Could not load Vectors progress:",error);
+        console.error("Vectors progress error:",error);
 
     }finally{
 
@@ -1145,14 +1655,21 @@ async function loadVectorsProgress(){
 
 }
 
-/* UPDATE PROGRESS DISPLAY */
+
+/* =================================
+   UPDATE PROGRESS
+================================= */
 
 function updateProgress(completed){
 
     const total = 4;
-    const percentage = (completed / total) * 100;
+    const percentage = Math.round(completed/total*100);
 
-    document.getElementById("progressCount").textContent = completed;
+    document.getElementById("progressCount").textContent =
+        completed;
+
+    document.getElementById("progressPercent").textContent =
+        percentage + "%";
 
     document.getElementById("progressFill").style.width =
         percentage + "%";
@@ -1163,18 +1680,31 @@ function updateProgress(completed){
     if(completed === 0){
 
         title.textContent = "Your journey starts here.";
+
         subtitle.textContent =
             "Every completed topic moves you forward.";
 
     }else if(completed === total){
 
         title.textContent = "Chapter completed!";
+
         subtitle.textContent =
             "You have completed all four Vectors topics.";
+
+        document.getElementById("completionMessage")
+            .classList.add("visible");
+
+    }else if(completed >= 3){
+
+        title.textContent = "Almost there.";
+
+        subtitle.textContent =
+            `${completed} of ${total} topics completed. One more step.`;
 
     }else{
 
         title.textContent = "You're making progress.";
+
         subtitle.textContent =
             `${completed} of ${total} topics completed. Keep building your understanding.`;
 
@@ -1182,11 +1712,14 @@ function updateProgress(completed){
 
 }
 
-/* LOG OUT */
+
+/* =================================
+   LOG OUT
+================================= */
 
 async function logout(){
 
-    const { error } = await supabaseClient.auth.signOut();
+    const {error} = await supabaseClient.auth.signOut();
 
     if(error){
         console.error("Logout error:",error);
@@ -1200,12 +1733,176 @@ async function logout(){
 
 }
 
-/* START */
+
+/* =================================
+   PARTICLE UNIVERSE
+================================= */
+
+(function(){
+
+    const canvas = document.getElementById("universe");
+    const ctx = canvas.getContext("2d");
+
+    if(!ctx) return;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+
+    function resize(){
+
+        const ratio = Math.min(window.devicePixelRatio || 1,2);
+
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = width * ratio;
+        canvas.height = height * ratio;
+
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+
+        ctx.setTransform(ratio,0,0,ratio,0,0);
+
+        createParticles();
+
+        if(reducedMotion){
+            draw();
+        }
+
+    }
+
+    function createParticles(){
+
+        const count = Math.min(
+            110,
+            Math.floor(width*height/10000)
+        );
+
+        particles = [];
+
+        for(let i=0;i<count;i++){
+
+            particles.push({
+
+                x:Math.random()*width,
+                y:Math.random()*height,
+                radius:Math.random()*1.5+.4,
+                speed:Math.random()*.2+.04,
+                drift:(Math.random()-.5)*.15,
+                alpha:Math.random()*.5+.15,
+                phase:Math.random()*Math.PI*2
+
+            });
+
+        }
+
+    }
+
+    function draw(){
+
+        ctx.clearRect(0,0,width,height);
+
+        const time = Date.now()*.0005;
+
+        particles.forEach(p=>{
+
+            if(!reducedMotion){
+
+                p.y -= p.speed;
+                p.x += p.drift;
+
+            }
+
+            if(p.y < -5){
+                p.y = height+5;
+                p.x = Math.random()*width;
+            }
+
+            if(p.x < -5) p.x = width+5;
+            if(p.x > width+5) p.x = -5;
+
+            const pulse = reducedMotion
+                ? 1
+                : .65 + Math.sin(time+p.phase)*.3;
+
+            ctx.beginPath();
+
+            ctx.arc(
+                p.x,
+                p.y,
+                p.radius,
+                0,
+                Math.PI*2
+            );
+
+            ctx.fillStyle =
+                `rgba(196,168,255,${p.alpha*pulse})`;
+
+            ctx.fill();
+
+        });
+
+        if(!reducedMotion){
+            requestAnimationFrame(draw);
+        }
+
+    }
+
+    resize();
+
+    if(!reducedMotion){
+        draw();
+    }
+
+    window.addEventListener("resize",resize);
+
+})();
+
+
+/* =================================
+   SCROLL REVEAL
+================================= */
+
+const revealObserver = new IntersectionObserver(
+    entries => {
+
+        entries.forEach(entry => {
+
+            if(entry.isIntersecting){
+
+                entry.target.classList.add("visible");
+
+                revealObserver.unobserve(entry.target);
+
+            }
+
+        });
+
+    },
+    {
+        threshold:.12
+    }
+);
+
+document.querySelectorAll(".reveal").forEach(element => {
+    revealObserver.observe(element);
+});
+
+
+/* =================================
+   START
+================================= */
 
 document.addEventListener(
     "DOMContentLoaded",
     loadVectorsProgress
 );
+
 </script>
 
 </body>
