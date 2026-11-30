@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="en"> 
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111111">
 <meta name="description" content="Your personal EduNova Grade 12 Advanced Mathematics learning dashboard.">
+
 <title>EduNova | My Mathematics Dashboard</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="zuno.css">
 
 <style>
 :root {
@@ -216,7 +219,7 @@ nav {
     font-size: 14px;
     line-height: 1.9;
 }
-    
+
 .hero-bottom {
     margin-top: 32px;
     display: flex;
@@ -289,6 +292,7 @@ nav {
     font-size: 10px;
     letter-spacing: 2px;
 }
+
 /* FEATURES BUTTON */
 
 .features-trigger {
@@ -430,7 +434,7 @@ nav {
     align-items: center;
     gap: 13px;
     border: 1px solid transparent;
-    color: #111111 !important;
+    color: #ffffff;
     text-decoration: none;
     font-size: 12px;
     font-weight: 500;
@@ -440,7 +444,7 @@ nav {
 .sidebar-link:hover {
     background: rgba(229,43,32,.10);
     border-color: rgba(229,43,32,.25);
-   color: #111111 !important;
+    color: #ffffff;
 }
 
 .sidebar-icon {
@@ -486,6 +490,7 @@ nav {
     color: var(--red);
     font-weight: 700;
 }
+
 /* PAGE CONTENT */
 
 main {
@@ -558,10 +563,7 @@ main {
     border: 1px solid var(--line);
     border-radius: 3px;
     isolation: isolate;
-    transition:
-        transform .3s ease,
-        box-shadow .3s ease,
-        border-color .3s ease;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
     animation: enterUp .65s both;
 }
 
@@ -672,6 +674,8 @@ main {
 .start:active {
     transform: translateY(0);
 }
+
+/* EXACT ORIGINAL CHAPTER COLOURS */
 
 .card:nth-child(2) { --card-accent: #b84c80; }
 .card:nth-child(3) { --card-accent: #377bc4; }
@@ -835,111 +839,7 @@ main {
 .premium-card.active .premium-mark span {
     color: var(--green);
 }
-/* COMMUNITY SECTION */
 
-.community-section {
-    margin-top: 25px;
-}
-
-.community-card {
-    position: relative;
-    min-height: 245px;
-    padding: 40px 43px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-    overflow: hidden;
-    background: #ffffff;
-    border: 1px solid var(--line);
-    border-left: 5px solid var(--red);
-    isolation: isolate;
-}
-
-.community-content {
-    max-width: 700px;
-    position: relative;
-    z-index: 2;
-}
-
-.community-label {
-    color: var(--red);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2.3px;
-    margin-bottom: 15px;
-}
-
-.community-card h2 {
-    margin-bottom: 13px;
-    font: 600 clamp(27px, 3.2vw, 37px)/1.2
-        "Playfair Display", serif;
-}
-
-.community-card p {
-    max-width: 600px;
-    margin-bottom: 21px;
-    color: #777;
-    font-size: 12px;
-    line-height: 1.9;
-}
-
-.community-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 15px;
-    padding: 14px 19px;
-    border: 0;
-    background: var(--red);
-    color: white;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: background .25s, transform .25s;
-}
-
-.community-button:hover:not(:disabled) {
-    background: var(--ink);
-    transform: translateY(-2px);
-}
-
-.community-button:disabled {
-    opacity: .65;
-    cursor: not-allowed;
-}
-
-.community-status {
-    margin-top: 13px;
-    color: #777;
-    font-size: 11px;
-    line-height: 1.7;
-}
-
-.community-network {
-    position: absolute;
-    right: 7%;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 220px;
-    z-index: 1;
-}
-
-.community-network svg {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-@media (max-width: 700px) {
-    .community-network {
-        right: -35px;
-        top: 15px;
-        transform: none;
-        opacity: .15;
-    }
-}
-    
 /* FEEDBACK */
 
 .feedback-banner {
@@ -1054,7 +954,25 @@ footer > p {
     line-height: 1.8;
 }
 
+.policy-links {
+    font-size: 12px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.policy-links a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.policy-links a:hover {
+    color: var(--red);
+}
+
 /* LOADING AND MOTION */
+/* Original loading design and animation preserved. */
 
 body.loading .page-content {
     opacity: .55;
@@ -1335,10 +1253,11 @@ body.loading .page-content {
     }
 }
 </style>
-    <link rel="stylesheet" href="zuno.css">
 </head>
 
 <body class="loading">
+
+<!-- LOADING SCREEN -->
 
 <div class="loading-message" id="loadingMessage" role="status" aria-live="polite">
     <div class="loading-inner">
@@ -1350,40 +1269,62 @@ body.loading .page-content {
 
 <div class="page-content">
 
+<!-- MAIN NAVIGATION -->
+
 <nav>
-    <a class="logo" href="index.html" aria-label="EduNova home">Edu<span>Nova</span></a>
+    <a class="logo" href="index.html" aria-label="EduNova home">
+        Edu<span>Nova</span>
+    </a>
 
     <div class="nav">
         <a class="nav-link" href="index.html">← HOME</a>
         <a class="nav-link" href="feedback.html">FEEDBACK</a>
-        <button class="logout" id="logoutButton" type="button" onclick="logout()">LOG OUT ↗</button>
+        <button class="logout" id="logoutButton" type="button" onclick="logout()">
+            LOG OUT ↗
+        </button>
     </div>
 </nav>
 
+<!-- HERO -->
+
 <header class="hero">
     <div class="hero-content">
+
         <div class="eyebrow">YOUR EDUNOVA DASHBOARD</div>
 
-        <h1>Welcome back,<br><span id="username">Student</span>.</h1>
+        <h1>
+            Welcome back,<br>
+            <span id="username">Student</span>.
+        </h1>
 
         <p class="hero-description">
             Mathematics is more than memorizing formulas.
             It is learning to see the connections, understand the reasoning,
             and solve problems with confidence. Your next step starts here.
         </p>
-        <button class="features-trigger" id="featuresTrigger" type="button"
-    aria-expanded="false" aria-controls="featuresSidebar">
-    <span class="features-trigger-icon">☷</span>
-    <span>EXPLORE FEATURES</span>
-    <span class="features-trigger-arrow">→</span>
-</button>
-        
+
+        <button
+            class="features-trigger"
+            id="featuresTrigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="featuresSidebar"
+        >
+            <span class="features-trigger-icon">☷</span>
+            <span>EXPLORE FEATURES</span>
+            <span class="features-trigger-arrow">→</span>
+        </button>
+
         <div class="hero-bottom">
             <a class="hero-action" href="#chapters">
                 EXPLORE YOUR CHAPTERS <span aria-hidden="true">↓</span>
             </a>
-            <span class="hero-note">Eight chapters. One mathematical journey.</span>
+
+            <span class="hero-note">
+                Eight chapters. One mathematical journey.
+            </span>
         </div>
+
     </div>
 
     <div class="math-decoration" aria-hidden="true">
@@ -1394,28 +1335,35 @@ body.loading .page-content {
     </div>
 </header>
 
-<!-- EDUNOVA FEATURES SIDEBAR -->
+<!-- FEATURES SIDEBAR -->
 
 <div class="features-overlay" id="featuresOverlay"></div>
 
-<aside class="features-sidebar" id="featuresSidebar"
-    aria-label="EduNova features" aria-hidden="true">
-
+<aside
+    class="features-sidebar"
+    id="featuresSidebar"
+    aria-label="EduNova features"
+    aria-hidden="true"
+>
     <div class="sidebar-header">
         <div>
             <div class="sidebar-brand">Edu<span>Nova</span></div>
             <div class="sidebar-caption">YOUR LEARNING SPACE</div>
         </div>
 
-        <button class="sidebar-close" id="sidebarClose"
-            type="button" aria-label="Close features menu">
+        <button
+            class="sidebar-close"
+            id="sidebarClose"
+            type="button"
+            aria-label="Close features menu"
+        >
             ×
         </button>
     </div>
 
     <div class="sidebar-section-label">LEARNING TOOLS</div>
 
-    <nav class="sidebar-links">
+    <div class="sidebar-links">
 
         <a href="syllabus.html" class="sidebar-link">
             <span class="sidebar-icon">▤</span>
@@ -1468,21 +1416,29 @@ body.loading .page-content {
             <span class="sidebar-arrow">→</span>
         </a>
 
-    </nav>
+    </div>
 
     <div class="sidebar-footer">
         <span>EDUNOVA</span>
         <span>Mathematics made clear.</span>
     </div>
-
 </aside>
 
+<!-- MAIN CONTENT -->
+
 <main>
+
+    <!-- CHAPTERS -->
+
     <section id="chapters" aria-labelledby="chaptersTitle">
+
         <div class="section-heading">
             <div>
                 <div class="section-label">YOUR CURRICULUM</div>
-                <h2 class="section-title" id="chaptersTitle">Go deeper.</h2>
+
+                <h2 class="section-title" id="chaptersTitle">
+                    Go deeper.
+                </h2>
 
                 <div class="chapter-count">
                     <span class="count-dot"></span>
@@ -1499,115 +1455,219 @@ body.loading .page-content {
 
         <div class="grid">
 
+            <!-- 01 -->
+
             <article class="card">
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">eˣ</div>
                     <div class="number">01 / 08</div>
                 </div>
+
                 <h2>Logarithm &amp; Exponential</h2>
-                <p>Explore exponential functions, logarithms, inverse relationships, and their applications.</p>
-                <button class="start" type="button" onclick="coming('Logarithm &amp; Exponential')">
+
+                <p>
+                    Explore exponential functions, logarithms, inverse
+                    relationships, and their applications.
+                </p>
+
+                <button
+                    class="start"
+                    type="button"
+                    onclick="coming('Logarithm &amp; Exponential')"
+                >
                     START CHAPTER <span aria-hidden="true">→</span>
                 </button>
             </article>
+
+            <!-- 02 -->
 
             <article class="card">
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">θ</div>
                     <div class="number">02 / 08</div>
                 </div>
+
                 <h2>Trigonometry</h2>
-                <p>Discover identities, equations, graphs, and the relationships between angles and ratios.</p>
-                <button class="start" type="button" onclick="coming('Trigonometry')">
+
+                <p>
+                    Discover identities, equations, graphs, and the
+                    relationships between angles and ratios.
+                </p>
+
+                <button
+                    class="start"
+                    type="button"
+                    onclick="coming('Trigonometry')"
+                >
                     START CHAPTER <span aria-hidden="true">→</span>
                 </button>
             </article>
+
+            <!-- 03 -->
 
             <article class="card">
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">d/dx</div>
                     <div class="number">03 / 08</div>
                 </div>
+
                 <h2>Differentiation</h2>
-                <p>Understand derivatives, rates of change, stationary points, and the behavior of functions.</p>
-                <button class="start" type="button" onclick="coming('Differentiation')">
+
+                <p>
+                    Understand derivatives, rates of change, stationary
+                    points, and the behavior of functions.
+                </p>
+
+                <button
+                    class="start"
+                    type="button"
+                    onclick="coming('Differentiation')"
+                >
                     START CHAPTER <span aria-hidden="true">→</span>
                 </button>
             </article>
+
+            <!-- 04 -->
 
             <article class="card">
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">P(X)</div>
                     <div class="number">04 / 08</div>
                 </div>
+
                 <h2>Discrete-Random Variable</h2>
-                <p>Study probability distributions, expected value, variance, and discrete random variables.</p>
-                <button class="start" type="button" onclick="coming('Discrete-Random Variable')">
+
+                <p>
+                    Study probability distributions, expected value,
+                    variance, and discrete random variables.
+                </p>
+
+                <button
+                    class="start"
+                    type="button"
+                    onclick="coming('Discrete-Random Variable')"
+                >
                     START CHAPTER <span aria-hidden="true">→</span>
                 </button>
             </article>
+
+            <!-- 05 -->
 
             <article class="card">
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">∫</div>
                     <div class="number">05 / 08</div>
                 </div>
+
                 <h2>Integration</h2>
-                <p>Explore antiderivatives, definite integrals, area, and the connection to differentiation.</p>
-                <button class="start" type="button" onclick="location.href='integration.html'">
+
+                <p>
+                    Explore antiderivatives, definite integrals, area,
+                    and the connection to differentiation.
+                </p>
+
+                <button
+                    class="start"
+                    type="button"
+                    onclick="location.href='integration.html'"
+                >
                     START CHAPTER <span aria-hidden="true">→</span>
                 </button>
             </article>
+
+            <!-- 06 -->
 
             <article class="card">
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">→v</div>
                     <div class="number">06 / 08</div>
                 </div>
+
                 <h2>Vectors</h2>
-                <p>Explore magnitude, direction, vector equations, and the geometry of mathematical space.</p>
-                <button class="start" type="button" onclick="location.href='vectors.html'">
+
+                <p>
+                    Explore magnitude, direction, vector equations,
+                    and the geometry of mathematical space.
+                </p>
+
+                <button
+                    class="start"
+                    type="button"
+                    onclick="location.href='vectors.html'"
+                >
                     START CHAPTER <span aria-hidden="true">→</span>
                 </button>
             </article>
+
+            <!-- 07 -->
 
             <article class="card">
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">i</div>
                     <div class="number">07 / 08</div>
                 </div>
+
                 <h2>Complex Numbers</h2>
-                <p>Investigate the complex plane, modulus, argument, and algebraic relationships.</p>
-                <button class="start" type="button" onclick="location.href='complex-numbers.html'">
-    START CHAPTER <span aria-hidden="true">→</span>
-</button>
+
+                <p>
+                    Investigate the complex plane, modulus, argument,
+                    and algebraic relationships.
+                </p>
+
+                <button
+                    class="start"
+                    type="button"
+                    onclick="location.href='complex-numbers.html'"
+                >
+                    START CHAPTER <span aria-hidden="true">→</span>
+                </button>
             </article>
+
+            <!-- 08 -->
 
             <article class="card">
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">μ σ</div>
                     <div class="number">08 / 08</div>
                 </div>
+
                 <h2>Normal Distribution</h2>
-                <p>Understand the normal model, standardization, probabilities, mean, and standard deviation.</p>
-                <button class="start" type="button"
-    onclick="location.href='normal-distribution.html'">
-    START CHAPTER <span aria-hidden="true">→</span>
-</button>
+
+                <p>
+                    Understand the normal model, standardization,
+                    probabilities, mean, and standard deviation.
+                </p>
+
+                <button
+                    class="start"
+                    type="button"
+                    onclick="location.href='normal-distribution.html'"
+                >
+                    START CHAPTER <span aria-hidden="true">→</span>
+                </button>
             </article>
 
         </div>
     </section>
 
-    <!-- PREMIUM SECTION: original Supabase access logic is preserved -->
+    <!-- PREMIUM SECTION -->
 
-    <section class="premium-section" id="premiumSection" aria-labelledby="premiumTitle">
+    <section
+        class="premium-section"
+        id="premiumSection"
+        aria-labelledby="premiumTitle"
+    >
         <div class="premium-card" id="premiumCard">
 
             <div class="premium-content">
-                <div class="premium-label" id="premiumLabel">EDUNOVA PREMIUM</div>
 
-                <h2 id="premiumTitle">Unlock Your Full Semester 2 Experience</h2>
+                <div class="premium-label" id="premiumLabel">
+                    EDUNOVA PREMIUM
+                </div>
+
+                <h2 id="premiumTitle">
+                    Unlock Your Full Semester 2 Experience
+                </h2>
 
                 <p id="premiumText">
                     Get access to the complete Grade 12 Advanced Mathematics
@@ -1615,9 +1675,14 @@ body.loading .page-content {
                     worked solutions, and more.
                 </p>
 
-                <button class="premium-button" id="premiumButton" type="button">
+                <button
+                    class="premium-button"
+                    id="premiumButton"
+                    type="button"
+                >
                     GET PREMIUM <span aria-hidden="true">→</span>
                 </button>
+
             </div>
 
             <div class="premium-mark" aria-hidden="true">
@@ -1626,78 +1691,18 @@ body.loading .page-content {
 
         </div>
     </section>
-<!-- COMMUNITY SECTION -->
-<section class="community-section" id="communitySection">
-    <div class="community-card">
-        <div class="community-content">
-            <div class="community-label">THE EDUNOVA COMMUNITY</div>
 
-            <h2>Learn together. Grow together.</h2>
-
-            <p id="communityText">
-                Join other EduNova students to share ideas, discuss
-                mathematics, explore practice resources, and learn together.
-            </p>
-
-            <button
-                class="community-button"
-                id="communityButton"
-                type="button"
-                onclick="handleCommunityAction()"
-                disabled
-            >
-                CHECKING MEMBERSHIP...
-            </button>
-
-            <div
-                class="community-status"
-                id="communityStatus"
-                role="status"
-                aria-live="polite"
-            >
-                Checking your community membership...
-            </div>
-        </div>
-
-       <div class="community-network" aria-hidden="true">
-    <svg viewBox="0 0 220 170" fill="none"
-         xmlns="http://www.w3.org/2000/svg">
-
-        <path d="M110 78 L43 35 M110 78 L177 35
-                 M110 78 L43 132 M110 78 L177 132"
-              stroke="#E52B20"
-              stroke-width="1.8"
-              stroke-dasharray="4 6"/>
-
-        <circle cx="43" cy="35" r="15" fill="#FCE8E6"/>
-        <circle cx="177" cy="35" r="15" fill="#FCE8E6"/>
-        <circle cx="43" cy="132" r="15" fill="#FCE8E6"/>
-        <circle cx="177" cy="132" r="15" fill="#FCE8E6"/>
-
-        <circle cx="43" cy="35" r="5" fill="#E52B20"/>
-        <circle cx="177" cy="35" r="5" fill="#E52B20"/>
-        <circle cx="43" cy="132" r="5" fill="#E52B20"/>
-        <circle cx="177" cy="132" r="5" fill="#E52B20"/>
-
-        <rect x="76" y="48" width="68" height="57"
-              rx="15" fill="#E52B20"/>
-
-        <path d="M91 105 L86 117 L104 105"
-              fill="#E52B20"/>
-
-        <circle cx="96" cy="76" r="3" fill="white"/>
-        <circle cx="110" cy="76" r="3" fill="white"/>
-        <circle cx="124" cy="76" r="3" fill="white"/>
-    </svg>
-</div>
-    </div>
-</section>
-    <!-- FEEDBACK LINKS: both original routes are preserved -->
+    <!-- FEEDBACK -->
 
     <section class="feedback-banner" aria-labelledby="feedbackTitle">
+
         <div class="feedback-content">
             <div class="feedback-label">YOUR VOICE MATTERS</div>
-            <strong id="feedbackTitle">Help us improve EduNova.</strong>
+
+            <strong id="feedbackTitle">
+                Help us improve EduNova.
+            </strong>
+
             <p>
                 Every suggestion helps us make the lessons clearer,
                 the practice more useful, and your learning experience better.
@@ -1708,28 +1713,45 @@ body.loading .page-content {
         <a href="feedback.html" class="feedback-button">
             GIVE FEEDBACK <span aria-hidden="true">→</span>
         </a>
+
     </section>
 
+    <!-- CLOSING STRIP -->
+
     <section class="strip" aria-label="EduNova learning philosophy">
+
         <strong>Eight chapters. One journey.</strong>
+
         <p>
             Mathematics made clear. Learn the ideas, understand the steps,
             and build your confidence through practice.
         </p>
+
     </section>
+
 </main>
 
+<!-- FOOTER -->
+
 <footer>
+
     <div>
         <div class="footer-logo">Edu<span>Nova</span></div>
         <div class="footer-tagline">Mathematics made clear.</div>
+
+        <div class="policy-links">
+            <a href="terms.html">Terms of Use</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </div>
     </div>
+
     <p>© 2026 EduNova. Mathematics, reimagined.</p>
 
-<div class="policy-links" style="font-size:12px;display:flex;gap:14px;flex-wrap:wrap;margin-top:12px"><a href="terms.html" style="color:inherit;text-decoration:none">Terms of Use</a><a href="privacy.html" style="color:inherit;text-decoration:none">Privacy Policy</a></div>
 </footer>
 
 </div>
+
+<!-- SUPABASE -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -1738,10 +1760,11 @@ body.loading .page-content {
 
 /* =========================================
    SUPABASE CONFIGURATION
-   Keep the same project and publishable key.
+   Original project and publishable key.
 ========================================= */
 
-const SUPABASE_URL = "https://majvqtbortonsrgdknms.supabase.co";
+const SUPABASE_URL =
+    "https://majvqtbortonsrgdknms.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_J3xbJWRcBIei3PLPg9GG3Q_JAjemfD_";
@@ -1755,10 +1778,12 @@ const supabaseClient = createClient(
 
 /* =========================================
    LOADING SCREEN
+   Original design and timing preserved.
 ========================================= */
 
 function hideLoading() {
-    const loadingMessage = document.getElementById("loadingMessage");
+    const loadingMessage =
+        document.getElementById("loadingMessage");
 
     if (loadingMessage) {
         loadingMessage.classList.add("hidden");
@@ -1770,138 +1795,16 @@ function hideLoading() {
 /* =========================================
    SESSION AND STUDENT PROFILE
 ========================================= */
-/* =========================================
-   COMMUNITY MEMBERSHIP
-========================================= */
 
-let currentCommunityUserId = null;
-let communityJoined = false;
-let communityCheckFailed = false;
-    
-async function loadCommunityMembership() {
-    const button = document.getElementById("communityButton");
-    const text = document.getElementById("communityText");
-    const status = document.getElementById("communityStatus");
-
-    if (!button || !status || !currentCommunityUserId) {
-        return;
-    }
-
-    button.disabled = true;
-    button.textContent = "CHECKING MEMBERSHIP...";
-    status.textContent = "Checking your community membership...";
-
-    try {
-        const { data, error } = await supabaseClient
-            .from("community_members")
-            .select("user_id")
-            .eq("user_id", currentCommunityUserId)
-            .maybeSingle();
-
-      if (error) {
-    throw error;
-}
-
-communityCheckFailed = false;
-communityJoined = !!data;
-        
-        if (communityJoined) {
-            button.disabled = false;
-            button.textContent = "ENTER COMMUNITY →";
-            status.textContent =
-                "You're already a member of the EduNova Community.";
-
-            text.textContent =
-                "Welcome to the community! Connect with other students, " +
-                "share ideas, and explore mathematics together.";
-
-        } else {
-            button.disabled = false;
-            button.textContent = "JOIN COMMUNITY →";
-            status.textContent =
-                "Membership is free during the current academic year.";
-
-            text.textContent =
-                "Join other EduNova students to share ideas, discuss " +
-                "mathematics, explore practice resources, and learn together.";
-        }
-
-   } catch (error) {
-    communityCheckFailed = true;
-
-    console.error("Community membership check failed:", error);
-        button.disabled = false;
-        button.textContent = "RETRY MEMBERSHIP CHECK";
-        status.textContent =
-            "We couldn't check your membership. Please try again.";
-    }
-}
-
-async function handleCommunityAction() {
-    const button = document.getElementById("communityButton");
-    const status = document.getElementById("communityStatus");
-
-    if (!button || !currentCommunityUserId) {
-        return;
-    }
-if (communityCheckFailed) {
-    await loadCommunityMembership();
-    return;
-}
-    if (communityJoined) {
-        window.location.href = "community.html";
-        return;
-    }
-
-    button.disabled = true;
-    button.textContent = "JOINING...";
-    status.textContent = "Adding you to the EduNova Community...";
-
-    try {
-        const { error } = await supabaseClient
-            .from("community_members")
-            .insert({
-                user_id: currentCommunityUserId
-            });
-
-        if (error) {
-            // Handle a duplicate membership safely.
-            if (error.code === "23505") {
-                await loadCommunityMembership();
-                return;
-            }
-
-            throw error;
-        }
-
-        communityJoined = true;
-
-        button.disabled = false;
-        button.textContent = "ENTER COMMUNITY →";
-
-        document.getElementById("communityText").textContent =
-            "Welcome to the community! Connect with other students, " +
-            "share ideas, and explore mathematics together.";
-
-        status.textContent =
-            "You're now a member of the EduNova Community!";
-
-    } catch (error) {
-        console.error("Community joining failed:", error);
-
-        button.disabled = false;
-        button.textContent = "TRY JOINING AGAIN";
-
-        status.textContent =
-            "We couldn't complete your membership. Please try again.";
-    }
-}
 const loadingStartedAt = Date.now();
-    async function detectCountry(){
-    try{
-        const response = await fetch("https://ipapi.co/country_name/");
 
-        if(!response.ok){
+async function detectCountry() {
+    try {
+        const response = await fetch(
+            "https://ipapi.co/country_name/"
+        );
+
+        if (!response.ok) {
             throw new Error("Country detection failed");
         }
 
@@ -1909,184 +1812,235 @@ const loadingStartedAt = Date.now();
 
         return country || null;
 
-    }catch(error){
+    } catch (error) {
         console.warn("Could not detect country:", error);
         return null;
     }
 }
-    async function checkSession() {
-            let student = null;
-    let session = null;
-    try {
-       const {
-    data: sessionData,
-    error: sessionError
-} = await supabaseClient.auth.getSession();
 
-session = sessionData.session;
+async function checkSession() {
+    let student = null;
+    let session = null;
+
+    try {
+        const {
+            data: sessionData,
+            error: sessionError
+        } = await supabaseClient.auth.getSession();
+
+        session = sessionData.session;
 
         if (sessionError || !session) {
             location.replace("index.html");
             return;
         }
 
-     const { data: fetchedStudent, error } = await supabaseClient
-    .from("students")
-   .select("username, email, country, detected_country, premium_access, zuno_intro_seen")
-    .eq("id", session.user.id)
-    .maybeSingle();
+        const {
+            data: fetchedStudent,
+            error
+        } = await supabaseClient
+            .from("students")
+            .select(
+                "username, email, country, detected_country, premium_access, zuno_intro_seen"
+            )
+            .eq("id", session.user.id)
+            .maybeSingle();
+
         student = fetchedStudent;
 
-if (error) {
-    console.error("Student profile database error:", error);
-    showDashboardError();
-    return;
-}
+        if (error) {
+            console.error(
+                "Student profile database error:",
+                error
+            );
 
-if (!student) {
-    console.log("Creating a new EduNova student profile...");
-
-    const metadata = session.user.user_metadata || {};
-
-    // Get the student's name from Google.
-    const username =
-        metadata.username ||
-        metadata.full_name ||
-        metadata.name ||
-        metadata.given_name ||
-        session.user.email?.split("@")[0] ||
-        "Student";
-
-    // Detect the student's country if available.
-    const detectedCountry =
-        metadata.detected_country || await detectCountry();
-
-    const country =
-        metadata.country ||
-        detectedCountry ||
-        "Unknown";
-
-    const { data: newStudent, error: insertError } =
-        await supabaseClient
-            .from("students")
-            .insert({
-                id: session.user.id,
-                username: username,
-                email: session.user.email,
-                country: country,
-                detected_country: detectedCountry,
-                premium_access: false
-            })
-           .select("username, email, country, detected_country, premium_access, zuno_intro_seen")
-            .single();
-
-    if (insertError) {
-        console.error("Student profile creation failed:", insertError);
-
-        showDashboardError();
-        return;
-    }
-
-    student = newStudent;
-
-    console.log("EduNova student profile created successfully!");
-}
-currentCommunityUserId = session.user.id;
-
-await loadCommunityMembership();
-        const usernameElement = document.getElementById("username");
-
-        if (usernameElement) {
-            usernameElement.textContent = student.username || "Student";
+            showDashboardError();
+            return;
         }
 
-        /* Set the premium display from the database value. */
-        updatePremiumDisplay(student.premium_access === true);
-        // Synchronize the detected country for Google and other sign-ins
-const detectedCountry =
-    student.detected_country || await detectCountry();
+        if (!student) {
+            console.log(
+                "Creating a new EduNova student profile..."
+            );
 
-if(detectedCountry){
+            const metadata =
+                session.user.user_metadata || {};
 
-    const { error: countrySyncError } =
-        await supabaseClient
-            .from("students")
-            .update({
-    detected_country: detectedCountry
-})
-            .eq("id", session.user.id);
+            // Preserve the original Google-name retrieval system.
+            const username =
+                metadata.username ||
+                metadata.full_name ||
+                metadata.name ||
+                metadata.given_name ||
+                session.user.email?.split("@")[0] ||
+                "Student";
 
-    if(countrySyncError){
-        console.warn(
-            "Country synchronization failed:",
-            countrySyncError
-        );
-    }
+            const detectedCountry =
+                metadata.detected_country ||
+                await detectCountry();
 
-}
+            const country =
+                metadata.country ||
+                detectedCountry ||
+                "Unknown";
 
-    } catch (error) {
-        console.error("EduNova dashboard could not load:", error);
+            const {
+                data: newStudent,
+                error: insertError
+            } = await supabaseClient
+                .from("students")
+                .insert({
+                    id: session.user.id,
+                    username: username,
+                    email: session.user.email,
+                    country: country,
+                    detected_country: detectedCountry,
+                    premium_access: false
+                })
+                .select(
+                    "username, email, country, detected_country, premium_access, zuno_intro_seen"
+                )
+                .single();
 
-        /*
-         * Do not sign out just because of a temporary network error.
-         * Show an error message and allow the student to retry.
-         */
-        showDashboardError();
-   } finally {
-    const elapsed = Date.now() - loadingStartedAt;
-    const remaining = Math.max(0, 1500 - elapsed);
-
-   setTimeout(() => {
-    hideLoading();
-
-    // Show Zuno's introduction only once per student
-    if (
-        typeof window.welcomeZuno === "function" &&
-        student &&
-        student.zuno_intro_seen !== true
-    ) {
-        (async () => {
-            try {
-                await window.welcomeZuno();
-
-                const { error: introError } =
-                    await supabaseClient
-                        .from("students")
-                        .update({ zuno_intro_seen: true })
-                        .eq("id", session.user.id);
-
-                if (introError) {
-                    console.error(
-                        "Could not save Zuno's introduction status:",
-                        introError
-                    );
-                }
-
-            } catch (introError) {
+            if (insertError) {
                 console.error(
-                    "Zuno's introduction failed:",
-                    introError
+                    "Student profile creation failed:",
+                    insertError
+                );
+
+                showDashboardError();
+                return;
+            }
+
+            student = newStudent;
+
+            console.log(
+                "EduNova student profile created successfully!"
+            );
+        }
+
+        /* Display the student's actual stored name. */
+
+        const usernameElement =
+            document.getElementById("username");
+
+        if (usernameElement) {
+            usernameElement.textContent =
+                student.username || "Student";
+        }
+
+        /* Premium status remains database-controlled. */
+
+        updatePremiumDisplay(
+            student.premium_access === true
+        );
+
+        /* Synchronize the detected country. */
+
+        const detectedCountry =
+            student.detected_country ||
+            await detectCountry();
+
+        if (detectedCountry) {
+            const {
+                error: countrySyncError
+            } = await supabaseClient
+                .from("students")
+                .update({
+                    detected_country: detectedCountry
+                })
+                .eq("id", session.user.id);
+
+            if (countrySyncError) {
+                console.warn(
+                    "Country synchronization failed:",
+                    countrySyncError
                 );
             }
-        })();
-    }
+        }
 
-}, remaining);
-}
+    } catch (error) {
+        console.error(
+            "EduNova dashboard could not load:",
+            error
+        );
+
+        /*
+         * Do not sign out because of a temporary
+         * network or database error.
+         */
+        showDashboardError();
+
+    } finally {
+
+        /* Original minimum loading duration preserved. */
+
+        const elapsed = Date.now() - loadingStartedAt;
+        const remaining = Math.max(0, 1500 - elapsed);
+
+        setTimeout(() => {
+            hideLoading();
+
+            /* Zuno's introduction remains one-time. */
+
+            if (
+                typeof window.welcomeZuno === "function" &&
+                student &&
+                student.zuno_intro_seen !== true
+            ) {
+                (async () => {
+                    try {
+                        await window.welcomeZuno();
+
+                        const {
+                            error: introError
+                        } = await supabaseClient
+                            .from("students")
+                            .update({
+                                zuno_intro_seen: true
+                            })
+                            .eq("id", session.user.id);
+
+                        if (introError) {
+                            console.error(
+                                "Could not save Zuno's introduction status:",
+                                introError
+                            );
+                        }
+
+                    } catch (introError) {
+                        console.error(
+                            "Zuno's introduction failed:",
+                            introError
+                        );
+                    }
+                })();
+            }
+
+        }, remaining);
+    }
 }
 
 /* =========================================
    PREMIUM DISPLAY
-   The database remains the source of truth.
+   Database remains the source of truth.
 ========================================= */
 
 function updatePremiumDisplay(hasPremium) {
-    const premiumCard = document.getElementById("premiumCard");
-    const premiumLabel = document.getElementById("premiumLabel");
-    const premiumTitle = document.getElementById("premiumTitle");
-    const premiumText = document.getElementById("premiumText");
-    const premiumButton = document.getElementById("premiumButton");
+    const premiumCard =
+        document.getElementById("premiumCard");
+
+    const premiumLabel =
+        document.getElementById("premiumLabel");
+
+    const premiumTitle =
+        document.getElementById("premiumTitle");
+
+    const premiumText =
+        document.getElementById("premiumText");
+
+    const premiumButton =
+        document.getElementById("premiumButton");
 
     if (
         !premiumCard ||
@@ -2141,17 +2095,22 @@ function updatePremiumDisplay(hasPremium) {
 ========================================= */
 
 function showDashboardError() {
-    const usernameElement = document.getElementById("username");
+    const usernameElement =
+        document.getElementById("username");
 
     if (usernameElement) {
         usernameElement.textContent = "Student";
     }
 
-    const premiumTitle = document.getElementById("premiumTitle");
-    const premiumText = document.getElementById("premiumText");
+    const premiumTitle =
+        document.getElementById("premiumTitle");
+
+    const premiumText =
+        document.getElementById("premiumText");
 
     if (premiumTitle) {
-        premiumTitle.textContent = "Unable to load your account details";
+        premiumTitle.textContent =
+            "Unable to load your account details";
     }
 
     if (premiumText) {
@@ -2165,7 +2124,8 @@ function showDashboardError() {
 ========================================= */
 
 async function logout() {
-    const logoutButton = document.getElementById("logoutButton");
+    const logoutButton =
+        document.getElementById("logoutButton");
 
     if (logoutButton) {
         logoutButton.disabled = true;
@@ -2173,7 +2133,9 @@ async function logout() {
     }
 
     try {
-        const { error } = await supabaseClient.auth.signOut();
+        const {
+            error
+        } = await supabaseClient.auth.signOut();
 
         if (error) {
             throw error;
@@ -2185,20 +2147,25 @@ async function logout() {
         location.href = "index.html";
 
     } catch (error) {
-        console.error("EduNova logout failed:", error);
+        console.error(
+            "EduNova logout failed:",
+            error
+        );
 
         if (logoutButton) {
             logoutButton.disabled = false;
             logoutButton.textContent = "LOG OUT ↗";
         }
 
-        alert("We could not log you out. Please check your connection and try again.");
+        alert(
+            "We could not log you out. Please check your connection and try again."
+        );
     }
 }
 
 /* =========================================
-   CHAPTERS THAT ARE NOT CONNECTED YET
-   Existing behavior is preserved.
+   CHAPTERS NOT CONNECTED YET
+   Original behavior preserved.
 ========================================= */
 
 function coming(name) {
@@ -2207,14 +2174,22 @@ function coming(name) {
         " is being prepared for EduNova. The chapter content is coming soon! 📚"
     );
 }
+
 /* =========================================
    FEATURES SIDEBAR
 ========================================= */
 
-const featuresTrigger = document.getElementById("featuresTrigger");
-const featuresSidebar = document.getElementById("featuresSidebar");
-const featuresOverlay = document.getElementById("featuresOverlay");
-const sidebarClose = document.getElementById("sidebarClose");
+const featuresTrigger =
+    document.getElementById("featuresTrigger");
+
+const featuresSidebar =
+    document.getElementById("featuresSidebar");
+
+const featuresOverlay =
+    document.getElementById("featuresOverlay");
+
+const sidebarClose =
+    document.getElementById("sidebarClose");
 
 let sidebarOpen = false;
 
@@ -2226,8 +2201,15 @@ function openFeaturesSidebar() {
     featuresSidebar.classList.add("open");
     featuresOverlay.classList.add("open");
 
-    featuresSidebar.setAttribute("aria-hidden", "false");
-    featuresTrigger.setAttribute("aria-expanded", "true");
+    featuresSidebar.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    featuresTrigger.setAttribute(
+        "aria-expanded",
+        "true"
+    );
 
     document.body.style.overflow = "hidden";
 }
@@ -2240,17 +2222,33 @@ function closeFeaturesSidebar() {
     featuresSidebar.classList.remove("open");
     featuresOverlay.classList.remove("open");
 
-    featuresSidebar.setAttribute("aria-hidden", "true");
-    featuresTrigger.setAttribute("aria-expanded", "false");
+    featuresSidebar.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    featuresTrigger.setAttribute(
+        "aria-expanded",
+        "false"
+    );
 
     document.body.style.overflow = "";
 }
 
-featuresTrigger.addEventListener("click", openFeaturesSidebar);
+featuresTrigger.addEventListener(
+    "click",
+    openFeaturesSidebar
+);
 
-sidebarClose.addEventListener("click", closeFeaturesSidebar);
+sidebarClose.addEventListener(
+    "click",
+    closeFeaturesSidebar
+);
 
-featuresOverlay.addEventListener("click", closeFeaturesSidebar);
+featuresOverlay.addEventListener(
+    "click",
+    closeFeaturesSidebar
+);
 
 document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") {
@@ -2258,36 +2256,62 @@ document.addEventListener("keydown", function(event) {
     }
 });
 
-/* Hover support on desktop */
+/* Desktop hover support */
 
-if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-
+if (
+    window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches
+) {
     let hoverTimer;
 
-    featuresTrigger.addEventListener("mouseenter", function() {
-        clearTimeout(hoverTimer);
-        openFeaturesSidebar();
-    });
+    featuresTrigger.addEventListener(
+        "mouseenter",
+        function() {
+            clearTimeout(hoverTimer);
+            openFeaturesSidebar();
+        }
+    );
 
-    featuresSidebar.addEventListener("mouseleave", function() {
-        hoverTimer = setTimeout(closeFeaturesSidebar, 350);
-    });
+    featuresSidebar.addEventListener(
+        "mouseleave",
+        function() {
+            hoverTimer = setTimeout(
+                closeFeaturesSidebar,
+                350
+            );
+        }
+    );
 
-    featuresOverlay.addEventListener("mouseenter", function() {
-        hoverTimer = setTimeout(closeFeaturesSidebar, 350);
-    });
+    featuresOverlay.addEventListener(
+        "mouseenter",
+        function() {
+            hoverTimer = setTimeout(
+                closeFeaturesSidebar,
+                350
+            );
+        }
+    );
 
-    featuresSidebar.addEventListener("mouseenter", function() {
-        clearTimeout(hoverTimer);
-    });
-
+    featuresSidebar.addEventListener(
+        "mouseenter",
+        function() {
+            clearTimeout(hoverTimer);
+        }
+    );
 }
+
 /* =========================================
    INITIALIZE
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", checkSession);
+document.addEventListener(
+    "DOMContentLoaded",
+    checkSession
+);
 </script>
+
 <script type="module" src="zuno.js"></script>
+
 </body>
 </html>
