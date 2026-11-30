@@ -10,22 +10,29 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="zuno.css">
 
 <style>
+/* =====================================================
+   EDUNOVA DASHBOARD
+   Refined visual edition
+===================================================== */
+
 :root {
     --red: #e52b20;
     --red-dark: #c91f17;
     --ink: #111111;
+    --ink-soft: #1a1a1a;
     --paper: #f7f6f2;
     --white: #ffffff;
-    --muted: #737373;
-    --line: #e2e0da;
+    --muted: #77756f;
+    --line: #e5e2db;
     --green: #72d6a0;
-    --purple: #9e83ff;
-    --shadow: 0 20px 55px rgba(17,17,17,.07);
+    --shadow: 0 18px 50px rgba(17,17,17,.07);
+    --shadow-hover: 0 25px 65px rgba(17,17,17,.11);
+    --ease: cubic-bezier(.22,.8,.25,1);
 }
 
 * {
@@ -36,7 +43,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 95px;
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -47,7 +54,8 @@ body {
     overflow-x: hidden;
 }
 
-button, a {
+button,
+a {
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -70,32 +78,42 @@ a:focus-visible {
     color: white;
 }
 
-/* NAVIGATION */
+.page-content {
+    min-height: 100vh;
+}
 
-nav {
-    min-height: 80px;
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.main-nav {
+    min-height: 82px;
     padding: 0 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    border-bottom: 1px solid var(--line);
-    background: rgba(247,246,242,.94);
+    gap: 25px;
     position: sticky;
     top: 0;
-    z-index: 20;
-    backdrop-filter: blur(16px);
+    z-index: 40;
+    background: rgba(247,246,242,.93);
+    border-bottom: 1px solid rgba(226,224,218,.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 }
 
 .logo {
+    display: inline-flex;
+    align-items: center;
     font: 700 29px/1 "Playfair Display", serif;
-    letter-spacing: -1.3px;
+    letter-spacing: -1.4px;
     text-decoration: none;
     white-space: nowrap;
 }
 
 .logo span,
-.footer-logo span {
+.footer-logo span,
+.sidebar-brand span {
     color: var(--red);
 }
 
@@ -103,31 +121,54 @@ nav {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 23px;
+    gap: 29px;
 }
 
 .nav-link {
+    position: relative;
+    padding: 10px 0;
+    color: #4e4d49;
     text-decoration: none;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: .7px;
-    transition: color .2s ease;
+    letter-spacing: 1px;
+    transition: color .25s;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 4px;
+    width: 0;
+    height: 2px;
+    background: var(--red);
+    transition: width .25s var(--ease);
 }
 
 .nav-link:hover {
     color: var(--red);
 }
 
+.nav-link:hover::after {
+    width: 100%;
+}
+
 .logout {
+    min-height: 43px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     border: 1px solid var(--ink);
     background: var(--ink);
     color: white;
-    padding: 12px 17px;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
     cursor: pointer;
-    transition: background .25s, color .25s, transform .25s;
+    transition: background .25s, border-color .25s, transform .25s;
 }
 
 .logout:hover {
@@ -136,15 +177,23 @@ nav {
     transform: translateY(-2px);
 }
 
-/* HERO */
+.logout:disabled {
+    opacity: .65;
+    cursor: wait;
+    transform: none;
+}
+
+/* =====================================================
+   HERO
+===================================================== */
 
 .hero {
-    min-height: 405px;
-    padding: 85px 7% 78px;
+    min-height: 510px;
+    padding: 95px 7% 90px;
     position: relative;
-    overflow: hidden;
     display: flex;
     align-items: center;
+    overflow: hidden;
     background: var(--ink);
     color: white;
     isolation: isolate;
@@ -154,57 +203,62 @@ nav {
     content: "";
     position: absolute;
     z-index: -1;
-    width: 480px;
-    height: 480px;
-    right: 4%;
-    top: -145px;
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 50%;
-    animation: orbit 36s linear infinite;
+    inset: 0;
+    background:
+        radial-gradient(
+            circle at 83% 45%,
+            rgba(229,43,32,.12),
+            transparent 28%
+        ),
+        linear-gradient(
+            115deg,
+            transparent 40%,
+            rgba(255,255,255,.018) 100%
+        );
 }
 
 .hero::after {
     content: "";
     position: absolute;
     z-index: -1;
-    width: 340px;
-    height: 340px;
-    right: 8.5%;
-    top: -75px;
-    border: 1px solid rgba(229,43,32,.35);
+    width: 650px;
+    height: 650px;
+    right: -180px;
+    top: -260px;
+    border: 1px solid rgba(255,255,255,.055);
     border-radius: 50%;
-    animation: orbit 26s linear infinite reverse;
 }
 
 .hero-content {
     width: 100%;
     max-width: 850px;
     position: relative;
-    z-index: 2;
-    animation: enterUp .8s both;
+    z-index: 3;
+    animation: heroEnter .85s both;
 }
 
 .eyebrow {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 12px;
+    margin-bottom: 25px;
     color: var(--red);
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 3px;
-    margin-bottom: 23px;
 }
 
 .eyebrow::before {
     content: "";
-    width: 26px;
+    width: 30px;
     height: 2px;
     background: var(--red);
 }
 
 .hero h1 {
-    font: 600 clamp(44px, 6.3vw, 78px)/1.05 "Playfair Display", serif;
-    letter-spacing: -2.5px;
+    max-width: 900px;
+    font: 600 clamp(48px, 6.7vw, 83px)/1.04 "Playfair Display", serif;
+    letter-spacing: -3px;
     overflow-wrap: anywhere;
 }
 
@@ -213,33 +267,35 @@ nav {
 }
 
 .hero-description {
-    max-width: 590px;
-    margin-top: 22px;
-    color: #b7b7b7;
-    font-size: 14px;
-    line-height: 1.9;
+    max-width: 570px;
+    margin-top: 24px;
+    color: #aaa9a6;
+    font-size: 13px;
+    line-height: 2;
 }
 
-.hero-bottom {
-    margin-top: 32px;
+.hero-actions {
+    margin-top: 34px;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 13px;
+    gap: 14px;
 }
 
 .hero-action {
+    min-height: 48px;
+    padding: 0 20px;
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    gap: 15px;
     background: var(--red);
     color: white;
-    padding: 14px 19px;
     text-decoration: none;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .8px;
-    transition: background .25s, transform .25s;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: background .25s, color .25s, transform .25s;
 }
 
 .hero-action:hover {
@@ -250,72 +306,114 @@ nav {
 
 .hero-note {
     color: #858585;
-    font-size: 11px;
+    font-size: 10px;
+    letter-spacing: .3px;
 }
 
+/* Mathematical decoration */
+
 .math-decoration {
+    width: 265px;
+    height: 265px;
     position: absolute;
-    right: 12%;
     top: 50%;
+    right: 12%;
     transform: translateY(-50%);
-    width: 205px;
-    height: 205px;
     display: flex;
     align-items: center;
     justify-content: center;
     pointer-events: none;
-    animation: floatMath 5s ease-in-out infinite;
+    animation: floatMath 6s ease-in-out infinite;
 }
 
 .math-ring {
     position: absolute;
     inset: 0;
-    border: 1px solid rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.12);
     border-radius: 50%;
 }
 
-.math-ring.inner {
-    inset: 25px;
-    border-color: rgba(229,43,32,.55);
+.math-ring.second {
+    inset: 24px;
+    border-color: rgba(229,43,32,.45);
+}
+
+.math-ring.third {
+    inset: 52px;
+    border-color: rgba(255,255,255,.07);
 }
 
 .math-symbol {
     color: var(--red);
-    font: 500 83px/1 "Playfair Display", serif;
+    font: 400 105px/1 "Playfair Display", serif;
 }
 
 .math-caption {
     position: absolute;
-    bottom: 16px;
-    right: -25px;
+    bottom: 14px;
+    right: -35px;
     color: #777;
-    font-size: 10px;
-    letter-spacing: 2px;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    white-space: nowrap;
 }
 
-/* FEATURES BUTTON */
+/* Hero decorative dots */
+
+.hero-dot {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--red);
+    opacity: .75;
+}
+
+.hero-dot.one {
+    top: 19%;
+    right: 25%;
+}
+
+.hero-dot.two {
+    bottom: 17%;
+    right: 12%;
+    width: 7px;
+    height: 7px;
+}
+
+.hero-dot.three {
+    top: 72%;
+    right: 35%;
+    width: 4px;
+    height: 4px;
+}
+
+/* =====================================================
+   FEATURES BUTTON
+===================================================== */
 
 .features-trigger {
-    margin-top: 25px;
+    min-height: 46px;
+    margin-top: 27px;
+    padding: 0 16px;
     display: inline-flex;
     align-items: center;
     gap: 13px;
-    padding: 13px 18px;
-    border: 1px solid rgba(255,255,255,.25);
-    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.23);
+    background: rgba(255,255,255,.045);
     color: white;
-    font-family: inherit;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
     cursor: pointer;
-    transition: background .25s, border-color .25s;
+    transition: background .25s, border-color .25s, transform .25s;
 }
 
 .features-trigger:hover,
 .features-trigger[aria-expanded="true"] {
     background: var(--red);
     border-color: var(--red);
+    transform: translateY(-2px);
 }
 
 .features-trigger-icon {
@@ -330,16 +428,19 @@ nav {
     transform: translateX(5px);
 }
 
-/* SIDEBAR OVERLAY */
+/* =====================================================
+   SIDEBAR OVERLAY
+===================================================== */
 
 .features-overlay {
     position: fixed;
     inset: 0;
     z-index: 49;
-    background: rgba(0,0,0,.55);
+    background: rgba(0,0,0,.58);
     opacity: 0;
     visibility: hidden;
     transition: opacity .3s, visibility .3s;
+    backdrop-filter: blur(3px);
 }
 
 .features-overlay.open {
@@ -347,25 +448,27 @@ nav {
     visibility: visible;
 }
 
-/* SIDEBAR */
+/* =====================================================
+   FEATURES SIDEBAR
+===================================================== */
 
 .features-sidebar {
+    width: min(390px, 90vw);
+    height: 100vh;
+    height: 100dvh;
+    padding: 34px 29px;
     position: fixed;
     z-index: 50;
     top: 0;
     left: 0;
-    width: min(370px, 88vw);
-    height: 100vh;
-    height: 100dvh;
-    padding: 35px 28px;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
     background: #111111;
     color: white;
     transform: translateX(-105%);
-    transition: transform .38s cubic-bezier(.22,.8,.25,1);
-    box-shadow: 15px 0 50px rgba(0,0,0,.2);
-    overflow-y: auto;
+    transition: transform .4s var(--ease);
+    box-shadow: 18px 0 55px rgba(0,0,0,.25);
 }
 
 .features-sidebar.open {
@@ -376,47 +479,47 @@ nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 29px;
+    padding-bottom: 28px;
     border-bottom: 1px solid rgba(255,255,255,.12);
 }
 
 .sidebar-brand {
-    font: 700 31px/1 "Playfair Display",serif;
-    letter-spacing: -1px;
-}
-
-.sidebar-brand span {
-    color: var(--red);
+    font: 700 31px/1 "Playfair Display", serif;
+    letter-spacing: -1.2px;
 }
 
 .sidebar-caption {
     margin-top: 9px;
-    color: #858585;
+    color: #888;
     font-size: 9px;
     letter-spacing: 2px;
 }
 
 .sidebar-close {
-    width: 39px;
-    height: 39px;
-    border: 1px solid rgba(255,255,255,.18);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.2);
     background: transparent;
     color: white;
     font-size: 25px;
     cursor: pointer;
-    transition: background .2s, border-color .2s;
+    transition: background .2s, border-color .2s, transform .2s;
 }
 
 .sidebar-close:hover {
     background: var(--red);
     border-color: var(--red);
+    transform: rotate(90deg);
 }
 
 .sidebar-section-label {
-    margin: 34px 0 16px;
+    margin: 32px 0 15px;
     color: var(--red);
     font-size: 9px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 2.5px;
 }
 
@@ -427,9 +530,9 @@ nav {
 }
 
 .sidebar-link {
+    min-height: 54px;
+    padding: 0 13px;
     position: relative;
-    min-height: 53px;
-    padding: 0 12px;
     display: flex;
     align-items: center;
     gap: 13px;
@@ -438,12 +541,12 @@ nav {
     text-decoration: none;
     font-size: 12px;
     font-weight: 500;
-    transition: background .2s, color .2s, border-color .2s;
+    transition: background .2s, border-color .2s, color .2s;
 }
 
 .sidebar-link:hover {
-    background: rgba(229,43,32,.10);
-    border-color: rgba(229,43,32,.25);
+    background: rgba(229,43,32,.11);
+    border-color: rgba(229,43,32,.28);
     color: #ffffff;
 }
 
@@ -457,7 +560,7 @@ nav {
 .sidebar-arrow {
     margin-left: auto;
     color: #777;
-    transition: transform .2s, color .2s;
+    transition: color .2s, transform .2s;
 }
 
 .sidebar-link:hover .sidebar-arrow {
@@ -467,7 +570,7 @@ nav {
 
 .coming-label {
     position: absolute;
-    right: 37px;
+    right: 39px;
     bottom: 3px;
     color: var(--red);
     font-size: 7px;
@@ -476,63 +579,69 @@ nav {
 
 .sidebar-footer {
     margin-top: auto;
-    padding-top: 25px;
+    padding-top: 24px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 8px;
     border-top: 1px solid rgba(255,255,255,.12);
-    color: #777;
+    color: #858585;
     font-size: 9px;
     letter-spacing: 1px;
 }
 
 .sidebar-footer span:first-child {
     color: var(--red);
-    font-weight: 700;
+    font-weight: 800;
 }
 
-/* PAGE CONTENT */
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
 
 main {
-    padding: 85px 7% 95px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 100px 7% 105px;
 }
 
 .section-heading {
+    margin-bottom: 42px;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 35px;
-    margin-bottom: 38px;
+    gap: 40px;
 }
 
 .section-label {
+    margin-bottom: 15px;
     color: var(--red);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2.7px;
-    margin-bottom: 14px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 3px;
 }
 
 .section-title {
-    font: 600 clamp(38px, 4.5vw, 58px)/1.06 "Playfair Display", serif;
-    letter-spacing: -1.7px;
+    font: 600 clamp(42px, 5vw, 62px)/1.04 "Playfair Display", serif;
+    letter-spacing: -2px;
 }
 
 .section-description {
-    max-width: 395px;
+    max-width: 405px;
+    padding-bottom: 4px;
     color: var(--muted);
-    font-size: 13px;
-    line-height: 1.9;
-    padding-bottom: 3px;
+    font-size: 12px;
+    line-height: 2;
 }
 
 .chapter-count {
+    margin-top: 22px;
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    margin-top: 19px;
-    color: #666;
-    font-size: 11px;
+    gap: 11px;
+    color: #66635e;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
 }
 
 .count-dot {
@@ -540,31 +649,37 @@ main {
     height: 7px;
     border-radius: 50%;
     background: var(--red);
-    box-shadow: 0 0 0 4px rgba(229,43,32,.10);
+    box-shadow: 0 0 0 5px rgba(229,43,32,.10);
 }
 
-/* CHAPTER CARDS */
+/* =====================================================
+   CHAPTER CARDS
+===================================================== */
 
 .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 19px;
 }
 
 .card {
     --card-accent: var(--red);
-    min-height: 260px;
+
+    min-height: 290px;
+    padding: 31px 32px 29px;
     position: relative;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
-    padding: 29px 30px 27px;
-    background: var(--white);
+    overflow: hidden;
+    isolation: isolate;
+    background: white;
     border: 1px solid var(--line);
     border-radius: 3px;
-    isolation: isolate;
-    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
-    animation: enterUp .65s both;
+    transition:
+        transform .35s var(--ease),
+        box-shadow .35s var(--ease),
+        border-color .35s;
+    animation: cardEnter .65s both;
 }
 
 .card:nth-child(2) { animation-delay: .05s; }
@@ -575,41 +690,57 @@ main {
 .card:nth-child(7) { animation-delay: .30s; }
 .card:nth-child(8) { animation-delay: .35s; }
 
+.card::before {
+    content: "";
+    width: 3px;
+    height: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--card-accent);
+    transition: height .35s var(--ease);
+}
+
 .card::after {
     content: "";
+    width: 190px;
+    height: 190px;
     position: absolute;
     z-index: -1;
-    width: 130px;
-    height: 130px;
-    right: -65px;
-    bottom: -75px;
+    right: -100px;
+    bottom: -115px;
+    border: 1px solid var(--card-accent);
     border-radius: 50%;
-    background: var(--card-accent);
     opacity: 0;
-    transition: opacity .3s, transform .4s;
+    transform: scale(.7);
+    transition: opacity .35s, transform .45s var(--ease);
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    border-color: #c9c5bd;
-    box-shadow: var(--shadow);
+    transform: translateY(-6px);
+    border-color: #d3cfc6;
+    box-shadow: var(--shadow-hover);
+}
+
+.card:hover::before {
+    height: 100%;
 }
 
 .card:hover::after {
-    opacity: .07;
-    transform: scale(1.8);
+    opacity: .17;
+    transform: scale(1.5);
 }
 
 .card-top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: 15px;
 }
 
 .symbol {
-    width: 59px;
-    height: 59px;
+    width: 62px;
+    height: 62px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -617,57 +748,65 @@ main {
     border: 1px solid var(--line);
     color: var(--card-accent);
     font: 600 24px/1 "Playfair Display", serif;
-    transition: background .25s, color .25s, transform .25s;
+    transition:
+        background .3s,
+        color .3s,
+        transform .3s;
 }
 
 .card:hover .symbol {
     background: var(--card-accent);
     color: white;
-    transform: rotate(-4deg);
+    transform: rotate(-5deg);
 }
 
 .number {
-    color: #8c8c8c;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.4px;
+    padding-top: 5px;
+    color: #99958e;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
 }
 
 .card h2 {
     margin: 26px 0 10px;
-    font: 600 clamp(23px, 2.5vw, 29px)/1.17 "Playfair Display", serif;
-    letter-spacing: -.5px;
+    font: 600 clamp(23px, 2.5vw, 30px)/1.18 "Playfair Display", serif;
+    letter-spacing: -.7px;
 }
 
 .card p {
-    max-width: 470px;
-    color: #777;
-    font-size: 12px;
-    line-height: 1.85;
-    margin-bottom: 25px;
+    max-width: 460px;
+    margin-bottom: 26px;
+    color: #77746e;
+    font-size: 11px;
+    line-height: 1.95;
 }
 
 .start {
+    min-height: 42px;
     align-self: flex-start;
+    margin-top: auto;
+    padding: 0 16px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 11px;
-    margin-top: auto;
-    padding: 12px 15px;
+    gap: 13px;
     border: 0;
     background: var(--ink);
     color: white;
     font-size: 9px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 1px;
     cursor: pointer;
-    transition: background .25s, gap .25s, transform .25s;
+    transition:
+        background .25s,
+        gap .25s,
+        transform .25s;
 }
 
 .start:hover {
-    background: var(--red);
-    gap: 17px;
+    background: var(--card-accent);
+    gap: 19px;
     transform: translateY(-2px);
 }
 
@@ -685,20 +824,20 @@ main {
 .card:nth-child(7) { --card-accent: #d28a34; }
 .card:nth-child(8) { --card-accent: #3e86a6; }
 
-/* PREMIUM PANEL */
+/* =====================================================
+   PREMIUM SECTION
+===================================================== */
 
 .premium-section {
-    margin-top: 68px;
+    margin-top: 80px;
 }
 
 .premium-card {
+    min-height: 330px;
+    padding: 48px 51px;
     position: relative;
-    min-height: 285px;
-    padding: 43px 48px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 35px;
     overflow: hidden;
     background: var(--ink);
     color: white;
@@ -708,43 +847,43 @@ main {
 
 .premium-card::before {
     content: "";
+    width: 490px;
+    height: 490px;
     position: absolute;
     z-index: -1;
-    width: 340px;
-    height: 340px;
-    right: -70px;
-    top: -105px;
-    border: 1px solid rgba(255,255,255,.09);
+    top: -220px;
+    right: -100px;
+    border: 1px solid rgba(255,255,255,.075);
     border-radius: 50%;
 }
 
 .premium-card::after {
     content: "";
+    width: 360px;
+    height: 360px;
     position: absolute;
     z-index: -1;
-    width: 245px;
-    height: 245px;
-    right: -22px;
-    top: -58px;
+    top: -155px;
+    right: -35px;
     border: 1px solid rgba(229,43,32,.35);
     border-radius: 50%;
 }
 
 .premium-content {
-    max-width: 730px;
+    max-width: 740px;
     position: relative;
     z-index: 2;
 }
 
 .premium-label {
+    margin-bottom: 18px;
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
     color: var(--red);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2.3px;
-    margin-bottom: 16px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
 }
 
 .premium-label::before {
@@ -761,71 +900,85 @@ main {
 }
 
 .premium-card h2 {
-    margin-bottom: 13px;
-    max-width: 650px;
-    font: 600 clamp(27px, 3.2vw, 37px)/1.2 "Playfair Display", serif;
-    letter-spacing: -.6px;
+    max-width: 660px;
+    margin-bottom: 15px;
+    font: 600 clamp(29px, 3.5vw, 42px)/1.17 "Playfair Display", serif;
+    letter-spacing: -.8px;
 }
 
 .premium-card p {
-    max-width: 630px;
-    margin-bottom: 24px;
-    color: #aaa;
-    font-size: 12px;
-    line-height: 1.9;
+    max-width: 620px;
+    margin-bottom: 27px;
+    color: #aaa9a6;
+    font-size: 11px;
+    line-height: 2;
 }
 
 .premium-button {
+    min-height: 47px;
+    padding: 0 20px;
     display: inline-flex;
     align-items: center;
     gap: 17px;
-    padding: 14px 19px;
     background: var(--red);
     color: white;
     border: 0;
     font-size: 9px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 1px;
     cursor: pointer;
-    transition: background .25s, color .25s, gap .25s, transform .25s;
+    transition:
+        background .25s,
+        color .25s,
+        gap .25s,
+        transform .25s;
 }
 
 .premium-button:hover {
     background: white;
     color: var(--ink);
     gap: 23px;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
 }
 
 .premium-mark {
+    width: 190px;
+    height: 190px;
     position: absolute;
     z-index: 0;
-    right: 7%;
     top: 50%;
-    transform: translateY(-50%);
-    width: 160px;
-    height: 160px;
-    border: 1px solid rgba(255,255,255,.13);
-    border-radius: 50%;
+    right: 8%;
     display: flex;
     align-items: center;
     justify-content: center;
-    animation: orbit 40s linear infinite;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    animation: orbit 45s linear infinite;
 }
 
 .premium-mark::before {
     content: "";
+    width: 135px;
+    height: 135px;
     position: absolute;
-    width: 112px;
-    height: 112px;
-    border: 1px solid rgba(229,43,32,.5);
+    border: 1px solid rgba(229,43,32,.48);
+    border-radius: 50%;
+}
+
+.premium-mark::after {
+    content: "";
+    width: 75px;
+    height: 75px;
+    position: absolute;
+    border: 1px dashed rgba(255,255,255,.15);
     border-radius: 50%;
 }
 
 .premium-mark span {
     color: var(--red);
-    font: 400 44px "Playfair Display", serif;
-    animation: counterOrbit 40s linear infinite;
+    font: 400 49px "Playfair Display", serif;
+    animation: counterOrbit 45s linear infinite;
 }
 
 .premium-card.active {
@@ -840,139 +993,168 @@ main {
     color: var(--green);
 }
 
-/* FEEDBACK */
+/* =====================================================
+   FEEDBACK
+===================================================== */
 
 .feedback-banner {
+    min-height: 205px;
     margin-top: 25px;
-    padding: 35px 38px;
+    padding: 38px 42px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 30px;
+    gap: 35px;
     background: #eeece6;
-    border: 1px solid #e4e1d9;
+    border: 1px solid #e3e0d8;
 }
 
 .feedback-content {
-    max-width: 620px;
+    max-width: 630px;
 }
 
 .feedback-label {
+    margin-bottom: 13px;
     color: var(--red);
     font-size: 9px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 2.5px;
-    margin-bottom: 12px;
 }
 
 .feedback-banner strong {
     display: block;
-    margin-bottom: 9px;
-    font: 600 clamp(24px, 3vw, 31px)/1.2 "Playfair Display", serif;
+    margin-bottom: 10px;
+    font: 600 clamp(25px, 3vw, 34px)/1.2 "Playfair Display", serif;
+    letter-spacing: -.5px;
 }
 
 .feedback-banner p {
-    max-width: 520px;
-    color: #707070;
-    font-size: 12px;
-    line-height: 1.8;
+    max-width: 530px;
+    color: #73716b;
+    font-size: 11px;
+    line-height: 1.95;
 }
 
 .feedback-button {
+    min-height: 47px;
+    padding: 0 20px;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    gap: 14px;
-    padding: 15px 20px;
+    gap: 15px;
     background: var(--ink);
     color: white;
     text-decoration: none;
     font-size: 9px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 1px;
     transition: background .25s, gap .25s, transform .25s;
 }
 
 .feedback-button:hover {
     background: var(--red);
-    gap: 20px;
-    transform: translateY(-2px);
+    gap: 21px;
+    transform: translateY(-3px);
 }
 
-/* CLOSING STRIP */
+/* =====================================================
+   CLOSING STRIP
+===================================================== */
 
 .strip {
+    min-height: 140px;
+    margin-top: 65px;
+    padding: 34px 40px;
     position: relative;
-    overflow: hidden;
-    margin-top: 60px;
-    padding: 31px 35px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    gap: 30px;
+    overflow: hidden;
     background: var(--red);
     color: white;
 }
 
+.strip::after {
+    content: "∫";
+    position: absolute;
+    right: 8%;
+    top: -55px;
+    color: rgba(255,255,255,.09);
+    font: 200px "Playfair Display", serif;
+    pointer-events: none;
+}
+
 .strip strong {
-    font: 600 clamp(22px, 3vw, 29px)/1.2 "Playfair Display", serif;
+    position: relative;
+    z-index: 1;
+    font: 600 clamp(23px, 3vw, 32px)/1.2 "Playfair Display", serif;
 }
 
 .strip p {
     max-width: 450px;
-    color: rgba(255,255,255,.85);
+    position: relative;
+    z-index: 1;
+    color: rgba(255,255,255,.86);
     font-size: 11px;
-    line-height: 1.8;
+    line-height: 1.9;
 }
 
-/* FOOTER */
+/* =====================================================
+   FOOTER
+===================================================== */
 
 footer {
-    padding: 37px 7%;
+    min-height: 150px;
+    padding: 38px 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 30px;
     background: var(--ink);
     color: white;
 }
 
 .footer-logo {
-    font: 600 25px/1 "Playfair Display", serif;
+    font: 600 27px/1 "Playfair Display", serif;
+    letter-spacing: -.7px;
 }
 
 .footer-tagline {
-    margin-top: 8px;
+    margin-top: 9px;
     color: #888;
     font-size: 10px;
-}
-
-footer > p {
-    color: #888;
-    font-size: 10px;
-    text-align: right;
-    line-height: 1.8;
 }
 
 .policy-links {
-    font-size: 12px;
+    margin-top: 14px;
     display: flex;
-    gap: 14px;
     flex-wrap: wrap;
-    margin-top: 12px;
+    gap: 18px;
+    font-size: 10px;
 }
 
 .policy-links a {
-    color: inherit;
+    color: #aaa;
     text-decoration: none;
+    transition: color .2s;
 }
 
 .policy-links a:hover {
     color: var(--red);
 }
 
-/* LOADING AND MOTION */
-/* Original loading design and animation preserved. */
+footer > p {
+    color: #888;
+    font-size: 10px;
+    line-height: 1.8;
+    text-align: right;
+}
+
+/* =====================================================
+   LOADING AND MOTION
+   Original loading design and animation preserved.
+===================================================== */
 
 body.loading .page-content {
     opacity: .55;
@@ -1044,13 +1226,24 @@ body.loading .page-content {
 
 @keyframes floatMath {
     0%, 100% { translate: 0 0; }
-    50% { translate: 0 -10px; }
+    50% { translate: 0 -12px; }
 }
 
-@keyframes enterUp {
+@keyframes heroEnter {
     from {
         opacity: 0;
-        transform: translateY(17px);
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(19px);
     }
     to {
         opacity: 1;
@@ -1063,118 +1256,114 @@ body.loading .page-content {
     100% { transform: translateX(330%); }
 }
 
-/* RESPONSIVE */
+/* =====================================================
+   RESPONSIVE
+===================================================== */
 
-@media (max-width: 900px) {
-    nav {
+@media (max-width: 1050px) {
+    .main-nav {
         padding: 0 5%;
     }
 
     .hero {
-        padding: 75px 5%;
+        padding: 85px 5%;
     }
 
     main {
-        padding: 70px 5% 80px;
+        padding: 85px 5% 90px;
     }
 
     .math-decoration {
-        right: 5%;
-        opacity: .6;
-        scale: .8;
+        right: 4%;
+        scale: .82;
+        opacity: .65;
     }
 
     .premium-card {
-        padding: 36px 32px;
+        padding: 42px 35px;
     }
 
     .premium-mark {
-        right: 4%;
+        right: 3%;
         scale: .8;
+    }
+
+    footer {
+        padding: 35px 5%;
     }
 }
 
-@media (max-width: 700px) {
-    nav {
-        min-height: 72px;
-        padding: 15px 5%;
-        gap: 15px;
-    }
-
-    .logo {
-        font-size: 25px;
+@media (max-width: 760px) {
+    .main-nav {
+        min-height: 75px;
     }
 
     .nav {
-        gap: 13px;
+        gap: 17px;
     }
 
     .nav-link {
         font-size: 9px;
     }
 
-    .logout {
-        padding: 11px 12px;
-        font-size: 9px;
-    }
-
     .hero {
-        min-height: 360px;
-        padding: 65px 5%;
+        min-height: 430px;
+        padding: 75px 5%;
     }
 
     .hero h1 {
-        letter-spacing: -1.5px;
+        letter-spacing: -2px;
     }
 
     .hero-description {
-        font-size: 13px;
+        max-width: 510px;
+        font-size: 12px;
     }
 
     .math-decoration {
-        right: -45px;
-        top: 20px;
+        right: -50px;
+        top: 8%;
         transform: none;
-        scale: .58;
-        opacity: .25;
+        scale: .65;
+        opacity: .18;
     }
 
     .section-heading {
         align-items: flex-start;
         flex-direction: column;
-        gap: 17px;
-        margin-bottom: 28px;
+        gap: 20px;
+        margin-bottom: 32px;
     }
 
     .section-description {
-        max-width: 520px;
+        max-width: 550px;
     }
 
     .grid {
         grid-template-columns: 1fr;
-        gap: 14px;
+        gap: 15px;
     }
 
     .card {
-        min-height: 245px;
-        padding: 25px;
+        min-height: 265px;
+        padding: 27px;
     }
 
     .card h2 {
-        margin-top: 22px;
+        margin-top: 23px;
     }
 
     .premium-card {
-        min-height: 0;
-        padding: 32px 25px;
+        min-height: 310px;
+        padding: 35px 28px;
     }
 
     .premium-mark {
-        right: -35px;
-        top: 20px;
+        right: -40px;
+        top: 5%;
         transform: none;
         scale: .65;
-        opacity: .25;
+        opacity: .22;
     }
 
     .premium-content {
@@ -1182,59 +1371,153 @@ body.loading .page-content {
     }
 
     .feedback-banner {
-        padding: 28px 25px;
+        padding: 30px 27px;
         align-items: flex-start;
         flex-direction: column;
-        gap: 23px;
+        gap: 24px;
     }
 
     .strip {
         align-items: flex-start;
         flex-direction: column;
-        padding: 28px 25px;
-        gap: 12px;
+        padding: 31px 28px;
+        gap: 14px;
     }
 
-    footer {
-        padding: 30px 5%;
+    .strip::after {
+        right: 2%;
     }
 }
 
-@media (max-width: 430px) {
-    nav {
+@media (max-width: 480px) {
+    .main-nav {
+        padding: 14px 5%;
         align-items: flex-start;
         flex-direction: column;
-        gap: 14px;
+        gap: 13px;
+    }
+
+    .logo {
+        font-size: 26px;
     }
 
     .nav {
         width: 100%;
         justify-content: space-between;
+        gap: 10px;
+    }
+
+    .nav-link {
+        font-size: 8px;
+        letter-spacing: .5px;
+    }
+
+    .logout {
+        min-height: 38px;
+        padding: 0 12px;
+        font-size: 8px;
     }
 
     .hero {
-        padding-top: 54px;
+        min-height: 420px;
+        padding: 60px 5%;
     }
 
     .hero h1 {
-        font-size: clamp(40px, 12vw, 53px);
+        font-size: clamp(41px, 11.5vw, 55px);
+        letter-spacing: -1.7px;
+    }
+
+    .hero-description {
+        font-size: 11px;
+        line-height: 1.9;
+    }
+
+    .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .hero-action {
+        min-height: 44px;
+    }
+
+    .hero-note {
+        font-size: 9px;
     }
 
     main {
-        padding-top: 55px;
+        padding: 62px 5% 70px;
+    }
+
+    .section-title {
+        font-size: 45px;
+    }
+
+    .chapter-count {
+        font-size: 8px;
+        letter-spacing: .8px;
     }
 
     .card {
-        padding: 23px 21px;
+        min-height: 255px;
+        padding: 24px 21px;
+    }
+
+    .symbol {
+        width: 55px;
+        height: 55px;
+    }
+
+    .card h2 {
+        font-size: 25px;
+    }
+
+    .card p {
+        font-size: 10px;
+    }
+
+    .premium-section {
+        margin-top: 55px;
+    }
+
+    .premium-card {
+        min-height: 330px;
+        padding: 30px 23px;
     }
 
     .premium-card h2 {
-        font-size: 27px;
+        font-size: 29px;
+    }
+
+    .premium-card p {
+        font-size: 10px;
+    }
+
+    .premium-mark {
+        right: -65px;
+        scale: .58;
+    }
+
+    .feedback-banner {
+        padding: 27px 22px;
+    }
+
+    .feedback-banner strong {
+        font-size: 26px;
+    }
+
+    .strip {
+        margin-top: 45px;
+        padding: 28px 22px;
     }
 
     footer {
+        padding: 32px 5%;
         align-items: flex-start;
         flex-direction: column;
+        gap: 25px;
     }
 
     footer > p {
@@ -1257,7 +1540,9 @@ body.loading .page-content {
 
 <body class="loading">
 
-<!-- LOADING SCREEN -->
+<!-- ===================================================
+     LOADING SCREEN
+=================================================== -->
 
 <div class="loading-message" id="loadingMessage" role="status" aria-live="polite">
     <div class="loading-inner">
@@ -1269,9 +1554,12 @@ body.loading .page-content {
 
 <div class="page-content">
 
-<!-- MAIN NAVIGATION -->
+<!-- ===================================================
+     MAIN NAVIGATION
+=================================================== -->
 
-<nav>
+<nav class="main-nav" aria-label="Main navigation">
+
     <a class="logo" href="index.html" aria-label="EduNova home">
         Edu<span>Nova</span>
     </a>
@@ -1279,15 +1567,25 @@ body.loading .page-content {
     <div class="nav">
         <a class="nav-link" href="index.html">← HOME</a>
         <a class="nav-link" href="feedback.html">FEEDBACK</a>
-        <button class="logout" id="logoutButton" type="button" onclick="logout()">
-            LOG OUT ↗
+
+        <button
+            class="logout"
+            id="logoutButton"
+            type="button"
+            onclick="logout()"
+        >
+            LOG OUT <span aria-hidden="true">↗</span>
         </button>
     </div>
+
 </nav>
 
-<!-- HERO -->
+<!-- ===================================================
+     HERO
+=================================================== -->
 
 <header class="hero">
+
     <div class="hero-content">
 
         <div class="eyebrow">YOUR EDUNOVA DASHBOARD</div>
@@ -1315,27 +1613,38 @@ body.loading .page-content {
             <span class="features-trigger-arrow">→</span>
         </button>
 
-        <div class="hero-bottom">
+        <div class="hero-actions">
+
             <a class="hero-action" href="#chapters">
-                EXPLORE YOUR CHAPTERS <span aria-hidden="true">↓</span>
+                EXPLORE YOUR CHAPTERS
+                <span aria-hidden="true">↓</span>
             </a>
 
             <span class="hero-note">
                 Eight chapters. One mathematical journey.
             </span>
+
         </div>
 
     </div>
 
     <div class="math-decoration" aria-hidden="true">
         <div class="math-ring"></div>
-        <div class="math-ring inner"></div>
+        <div class="math-ring second"></div>
+        <div class="math-ring third"></div>
         <div class="math-symbol">∫</div>
         <div class="math-caption">THINK · EXPLORE · UNDERSTAND</div>
     </div>
+
+    <span class="hero-dot one" aria-hidden="true"></span>
+    <span class="hero-dot two" aria-hidden="true"></span>
+    <span class="hero-dot three" aria-hidden="true"></span>
+
 </header>
 
-<!-- FEATURES SIDEBAR -->
+<!-- ===================================================
+     FEATURES SIDEBAR
+=================================================== -->
 
 <div class="features-overlay" id="featuresOverlay"></div>
 
@@ -1344,8 +1653,11 @@ body.loading .page-content {
     id="featuresSidebar"
     aria-label="EduNova features"
     aria-hidden="true"
+    inert
 >
+
     <div class="sidebar-header">
+
         <div>
             <div class="sidebar-brand">Edu<span>Nova</span></div>
             <div class="sidebar-caption">YOUR LEARNING SPACE</div>
@@ -1359,6 +1671,7 @@ body.loading .page-content {
         >
             ×
         </button>
+
     </div>
 
     <div class="sidebar-section-label">LEARNING TOOLS</div>
@@ -1422,9 +1735,12 @@ body.loading .page-content {
         <span>EDUNOVA</span>
         <span>Mathematics made clear.</span>
     </div>
+
 </aside>
 
-<!-- MAIN CONTENT -->
+<!-- ===================================================
+     MAIN CONTENT
+=================================================== -->
 
 <main>
 
@@ -1433,7 +1749,9 @@ body.loading .page-content {
     <section id="chapters" aria-labelledby="chaptersTitle">
 
         <div class="section-heading">
+
             <div>
+
                 <div class="section-label">YOUR CURRICULUM</div>
 
                 <h2 class="section-title" id="chaptersTitle">
@@ -1444,6 +1762,7 @@ body.loading .page-content {
                     <span class="count-dot"></span>
                     <span>08 CHAPTERS IN YOUR LEARNING SPACE</span>
                 </div>
+
             </div>
 
             <p class="section-description">
@@ -1451,6 +1770,7 @@ body.loading .page-content {
                 Explore concepts, work through examples, and build your
                 understanding one step at a time.
             </p>
+
         </div>
 
         <div class="grid">
@@ -1458,6 +1778,7 @@ body.loading .page-content {
             <!-- 01 -->
 
             <article class="card">
+
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">eˣ</div>
                     <div class="number">01 / 08</div>
@@ -1477,11 +1798,13 @@ body.loading .page-content {
                 >
                     START CHAPTER <span aria-hidden="true">→</span>
                 </button>
+
             </article>
 
             <!-- 02 -->
 
             <article class="card">
+
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">θ</div>
                     <div class="number">02 / 08</div>
@@ -1501,11 +1824,13 @@ body.loading .page-content {
                 >
                     START CHAPTER <span aria-hidden="true">→</span>
                 </button>
+
             </article>
 
             <!-- 03 -->
 
             <article class="card">
+
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">d/dx</div>
                     <div class="number">03 / 08</div>
@@ -1525,11 +1850,13 @@ body.loading .page-content {
                 >
                     START CHAPTER <span aria-hidden="true">→</span>
                 </button>
+
             </article>
 
             <!-- 04 -->
 
             <article class="card">
+
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">P(X)</div>
                     <div class="number">04 / 08</div>
@@ -1549,11 +1876,13 @@ body.loading .page-content {
                 >
                     START CHAPTER <span aria-hidden="true">→</span>
                 </button>
+
             </article>
 
             <!-- 05 -->
 
             <article class="card">
+
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">∫</div>
                     <div class="number">05 / 08</div>
@@ -1573,11 +1902,13 @@ body.loading .page-content {
                 >
                     START CHAPTER <span aria-hidden="true">→</span>
                 </button>
+
             </article>
 
             <!-- 06 -->
 
             <article class="card">
+
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">→v</div>
                     <div class="number">06 / 08</div>
@@ -1597,11 +1928,13 @@ body.loading .page-content {
                 >
                     START CHAPTER <span aria-hidden="true">→</span>
                 </button>
+
             </article>
 
             <!-- 07 -->
 
             <article class="card">
+
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">i</div>
                     <div class="number">07 / 08</div>
@@ -1621,11 +1954,13 @@ body.loading .page-content {
                 >
                     START CHAPTER <span aria-hidden="true">→</span>
                 </button>
+
             </article>
 
             <!-- 08 -->
 
             <article class="card">
+
                 <div class="card-top">
                     <div class="symbol" aria-hidden="true">μ σ</div>
                     <div class="number">08 / 08</div>
@@ -1645,9 +1980,11 @@ body.loading .page-content {
                 >
                     START CHAPTER <span aria-hidden="true">→</span>
                 </button>
+
             </article>
 
         </div>
+
     </section>
 
     <!-- PREMIUM SECTION -->
@@ -1657,6 +1994,7 @@ body.loading .page-content {
         id="premiumSection"
         aria-labelledby="premiumTitle"
     >
+
         <div class="premium-card" id="premiumCard">
 
             <div class="premium-content">
@@ -1690,13 +2028,18 @@ body.loading .page-content {
             </div>
 
         </div>
+
     </section>
 
     <!-- FEEDBACK -->
 
-    <section class="feedback-banner" aria-labelledby="feedbackTitle">
+    <section
+        class="feedback-banner"
+        aria-labelledby="feedbackTitle"
+    >
 
         <div class="feedback-content">
+
             <div class="feedback-label">YOUR VOICE MATTERS</div>
 
             <strong id="feedbackTitle">
@@ -1708,6 +2051,7 @@ body.loading .page-content {
                 the practice more useful, and your learning experience better.
                 Tell us what you think.
             </p>
+
         </div>
 
         <a href="feedback.html" class="feedback-button">
@@ -1718,7 +2062,10 @@ body.loading .page-content {
 
     <!-- CLOSING STRIP -->
 
-    <section class="strip" aria-label="EduNova learning philosophy">
+    <section
+        class="strip"
+        aria-label="EduNova learning philosophy"
+    >
 
         <strong>Eight chapters. One journey.</strong>
 
@@ -1731,18 +2078,25 @@ body.loading .page-content {
 
 </main>
 
-<!-- FOOTER -->
+<!-- ===================================================
+     FOOTER
+=================================================== -->
 
 <footer>
 
     <div>
+
         <div class="footer-logo">Edu<span>Nova</span></div>
-        <div class="footer-tagline">Mathematics made clear.</div>
+
+        <div class="footer-tagline">
+            Mathematics made clear.
+        </div>
 
         <div class="policy-links">
             <a href="terms.html">Terms of Use</a>
             <a href="privacy.html">Privacy Policy</a>
         </div>
+
     </div>
 
     <p>© 2026 EduNova. Mathematics, reimagined.</p>
@@ -1751,17 +2105,19 @@ body.loading .page-content {
 
 </div>
 
-<!-- SUPABASE -->
+<!-- ===================================================
+     SUPABASE
+=================================================== -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 "use strict";
 
-/* =========================================
+/* =====================================================
    SUPABASE CONFIGURATION
-   Original project and publishable key.
-========================================= */
+   Original project and publishable key preserved.
+===================================================== */
 
 const SUPABASE_URL =
     "https://majvqtbortonsrgdknms.supabase.co";
@@ -1776,10 +2132,10 @@ const supabaseClient = createClient(
     SUPABASE_PUBLISHABLE_KEY
 );
 
-/* =========================================
+/* =====================================================
    LOADING SCREEN
    Original design and timing preserved.
-========================================= */
+===================================================== */
 
 function hideLoading() {
     const loadingMessage =
@@ -1792,9 +2148,9 @@ function hideLoading() {
     document.body.classList.remove("loading");
 }
 
-/* =========================================
+/* =====================================================
    SESSION AND STUDENT PROFILE
-========================================= */
+===================================================== */
 
 const loadingStartedAt = Date.now();
 
@@ -1813,7 +2169,11 @@ async function detectCountry() {
         return country || null;
 
     } catch (error) {
-        console.warn("Could not detect country:", error);
+        console.warn(
+            "Could not detect country:",
+            error
+        );
+
         return null;
     }
 }
@@ -1823,6 +2183,7 @@ async function checkSession() {
     let session = null;
 
     try {
+
         const {
             data: sessionData,
             error: sessionError
@@ -1834,6 +2195,8 @@ async function checkSession() {
             location.replace("index.html");
             return;
         }
+
+        /* Retrieve the existing student profile. */
 
         const {
             data: fetchedStudent,
@@ -1858,7 +2221,10 @@ async function checkSession() {
             return;
         }
 
+        /* Create a profile if one does not exist. */
+
         if (!student) {
+
             console.log(
                 "Creating a new EduNova student profile..."
             );
@@ -1866,7 +2232,11 @@ async function checkSession() {
             const metadata =
                 session.user.user_metadata || {};
 
-            // Preserve the original Google-name retrieval system.
+            /*
+             * Preserve Google and other provider name retrieval.
+             * Never use the Auth UID as the student's displayed name.
+             */
+
             const username =
                 metadata.username ||
                 metadata.full_name ||
@@ -1903,6 +2273,7 @@ async function checkSession() {
                 .single();
 
             if (insertError) {
+
                 console.error(
                     "Student profile creation failed:",
                     insertError
@@ -1919,7 +2290,7 @@ async function checkSession() {
             );
         }
 
-        /* Display the student's actual stored name. */
+        /* Display the actual stored student name. */
 
         const usernameElement =
             document.getElementById("username");
@@ -1929,7 +2300,7 @@ async function checkSession() {
                 student.username || "Student";
         }
 
-        /* Premium status remains database-controlled. */
+        /* Database remains the source of premium status. */
 
         updatePremiumDisplay(
             student.premium_access === true
@@ -1942,6 +2313,7 @@ async function checkSession() {
             await detectCountry();
 
         if (detectedCountry) {
+
             const {
                 error: countrySyncError
             } = await supabaseClient
@@ -1960,6 +2332,7 @@ async function checkSession() {
         }
 
     } catch (error) {
+
         console.error(
             "EduNova dashboard could not load:",
             error
@@ -1969,27 +2342,35 @@ async function checkSession() {
          * Do not sign out because of a temporary
          * network or database error.
          */
+
         showDashboardError();
 
     } finally {
 
-        /* Original minimum loading duration preserved. */
+        /*
+         * Original minimum loading duration:
+         * 1500 milliseconds.
+         */
 
         const elapsed = Date.now() - loadingStartedAt;
         const remaining = Math.max(0, 1500 - elapsed);
 
         setTimeout(() => {
+
             hideLoading();
 
-            /* Zuno's introduction remains one-time. */
+            /* Zuno's one-time introduction. */
 
             if (
                 typeof window.welcomeZuno === "function" &&
                 student &&
                 student.zuno_intro_seen !== true
             ) {
+
                 (async () => {
+
                     try {
+
                         await window.welcomeZuno();
 
                         const {
@@ -2009,24 +2390,30 @@ async function checkSession() {
                         }
 
                     } catch (introError) {
+
                         console.error(
                             "Zuno's introduction failed:",
                             introError
                         );
+
                     }
+
                 })();
+
             }
 
         }, remaining);
+
     }
 }
 
-/* =========================================
+/* =====================================================
    PREMIUM DISPLAY
    Database remains the source of truth.
-========================================= */
+===================================================== */
 
 function updatePremiumDisplay(hasPremium) {
+
     const premiumCard =
         document.getElementById("premiumCard");
 
@@ -2052,10 +2439,12 @@ function updatePremiumDisplay(hasPremium) {
         return;
     }
 
-    if (hasPremium) {
+    if (hasPremium === true) {
+
         premiumCard.classList.add("active");
 
-        premiumLabel.textContent = "PREMIUM ACTIVE";
+        premiumLabel.textContent =
+            "PREMIUM ACTIVE";
 
         premiumTitle.textContent =
             "Your Semester 2 Access Is Active";
@@ -2071,9 +2460,11 @@ function updatePremiumDisplay(hasPremium) {
         };
 
     } else {
+
         premiumCard.classList.remove("active");
 
-        premiumLabel.textContent = "EDUNOVA PREMIUM";
+        premiumLabel.textContent =
+            "EDUNOVA PREMIUM";
 
         premiumTitle.textContent =
             "Unlock Your Full Semester 2 Experience";
@@ -2087,14 +2478,16 @@ function updatePremiumDisplay(hasPremium) {
         premiumButton.onclick = function () {
             window.location.href = "premium.html";
         };
+
     }
 }
 
-/* =========================================
+/* =====================================================
    DASHBOARD ERROR MESSAGE
-========================================= */
+===================================================== */
 
 function showDashboardError() {
+
     const usernameElement =
         document.getElementById("username");
 
@@ -2117,13 +2510,15 @@ function showDashboardError() {
         premiumText.textContent =
             "Please check your internet connection and reload this page. Your premium status has not been changed.";
     }
+
 }
 
-/* =========================================
+/* =====================================================
    LOG OUT
-========================================= */
+===================================================== */
 
 async function logout() {
+
     const logoutButton =
         document.getElementById("logoutButton");
 
@@ -2133,6 +2528,7 @@ async function logout() {
     }
 
     try {
+
         const {
             error
         } = await supabaseClient.auth.signOut();
@@ -2147,6 +2543,7 @@ async function logout() {
         location.href = "index.html";
 
     } catch (error) {
+
         console.error(
             "EduNova logout failed:",
             error
@@ -2154,30 +2551,35 @@ async function logout() {
 
         if (logoutButton) {
             logoutButton.disabled = false;
-            logoutButton.textContent = "LOG OUT ↗";
+            logoutButton.innerHTML =
+                'LOG OUT <span aria-hidden="true">↗</span>';
         }
 
         alert(
             "We could not log you out. Please check your connection and try again."
         );
+
     }
+
 }
 
-/* =========================================
+/* =====================================================
    CHAPTERS NOT CONNECTED YET
    Original behavior preserved.
-========================================= */
+===================================================== */
 
 function coming(name) {
+
     alert(
         name +
         " is being prepared for EduNova. The chapter content is coming soon! 📚"
     );
+
 }
 
-/* =========================================
+/* =====================================================
    FEATURES SIDEBAR
-========================================= */
+===================================================== */
 
 const featuresTrigger =
     document.getElementById("featuresTrigger");
@@ -2192,8 +2594,10 @@ const sidebarClose =
     document.getElementById("sidebarClose");
 
 let sidebarOpen = false;
+let hoverTimer = null;
 
 function openFeaturesSidebar() {
+
     if (sidebarOpen) return;
 
     sidebarOpen = true;
@@ -2206,15 +2610,19 @@ function openFeaturesSidebar() {
         "false"
     );
 
+    featuresSidebar.inert = false;
+
     featuresTrigger.setAttribute(
         "aria-expanded",
         "true"
     );
 
     document.body.style.overflow = "hidden";
+
 }
 
 function closeFeaturesSidebar() {
+
     if (!sidebarOpen) return;
 
     sidebarOpen = false;
@@ -2227,12 +2635,15 @@ function closeFeaturesSidebar() {
         "true"
     );
 
+    featuresSidebar.inert = true;
+
     featuresTrigger.setAttribute(
         "aria-expanded",
         "false"
     );
 
     document.body.style.overflow = "";
+
 }
 
 featuresTrigger.addEventListener(
@@ -2250,11 +2661,16 @@ featuresOverlay.addEventListener(
     closeFeaturesSidebar
 );
 
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        closeFeaturesSidebar();
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+            closeFeaturesSidebar();
+        }
+
     }
-});
+);
 
 /* Desktop hover support */
 
@@ -2263,52 +2679,61 @@ if (
         "(hover: hover) and (pointer: fine)"
     ).matches
 ) {
-    let hoverTimer;
 
     featuresTrigger.addEventListener(
         "mouseenter",
         function() {
+
             clearTimeout(hoverTimer);
             openFeaturesSidebar();
+
         }
     );
 
     featuresSidebar.addEventListener(
         "mouseleave",
         function() {
+
             hoverTimer = setTimeout(
                 closeFeaturesSidebar,
                 350
             );
+
         }
     );
 
     featuresOverlay.addEventListener(
         "mouseenter",
         function() {
+
             hoverTimer = setTimeout(
                 closeFeaturesSidebar,
                 350
             );
+
         }
     );
 
     featuresSidebar.addEventListener(
         "mouseenter",
         function() {
+
             clearTimeout(hoverTimer);
+
         }
     );
+
 }
 
-/* =========================================
+/* =====================================================
    INITIALIZE
-========================================= */
+===================================================== */
 
 document.addEventListener(
     "DOMContentLoaded",
     checkSession
 );
+
 </script>
 
 <script type="module" src="zuno.js"></script>
