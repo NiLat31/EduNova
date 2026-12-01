@@ -896,7 +896,6 @@
     }
 }
 
-}
 
 /* ==========================================
    ZUNO | WELCOME AND FAREWELL MESSAGES
@@ -1095,4 +1094,8 @@
 
 .zuno-paper-expanded-footer span:last-child {
     color: #e52b20;
+}
+
+#zuno-system .zuno-welcome-bubble {
+    z-index: 10002;
 }
