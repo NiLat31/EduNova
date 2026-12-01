@@ -146,6 +146,150 @@ footer p{color:#AABBB8;font-size:13px}
 @media(max-width:480px){.logo{font-size:23px}.nav-links{gap:10px}.nav-links a{font-size:10px;letter-spacing:.5px}.hero h1{font-size:44px}.hero-symbol{font-size:145px;right:-12px}.section p{font-size:16px}.diagram-card{padding:16px}.diagram-card h3{font-size:22px}.region-list{grid-template-columns:1fr}.scale-readout{align-items:flex-start}.completion-section{padding:52px 20px}}
 /* Keep the same EduNova premium access gate used by lesson pages. */
 html:not(.premium-access-granted) body{visibility:hidden}
+  /* ==========================================
+   EDUNOVA | NORMAL DISTRIBUTION
+   PRACTICE QUESTIONS SECTION
+========================================== */
+
+.practice-section{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(125deg,#071B20 0%,#103B3B 55%,#071B20 100%);
+  border:1px solid rgba(128,184,174,.25);
+  border-radius:20px;
+  padding:65px 35px;
+  margin:75px 0 35px;
+  isolation:isolate;
+  box-shadow:0 20px 50px rgba(7,27,32,.12);
+}
+
+.practice-section:before{
+  content:"";
+  position:absolute;
+  width:430px;
+  height:430px;
+  border:1px solid rgba(128,184,174,.16);
+  border-radius:50%;
+  right:-120px;
+  top:-210px;
+  z-index:-1;
+}
+
+.practice-section:after{
+  content:"";
+  position:absolute;
+  width:310px;
+  height:310px;
+  border:1px solid rgba(128,184,174,.12);
+  border-radius:50%;
+  right:-60px;
+  top:-150px;
+  z-index:-1;
+}
+
+.practice-content{
+  position:relative;
+  z-index:2;
+  max-width:700px;
+}
+
+.practice-icon{
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(128,184,174,.4);
+  background:rgba(57,140,131,.16);
+  color:#80B8AE;
+  border-radius:12px;
+  font-size:22px;
+  margin-bottom:22px;
+}
+
+.practice-label{
+  color:#80B8AE;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2.5px;
+  margin-bottom:13px;
+}
+
+.practice-section h2{
+  font-family:"Playfair Display",serif;
+  color:#fff;
+  font-size:clamp(32px,5vw,46px);
+  line-height:1.2;
+  margin-bottom:16px;
+}
+
+.practice-section p{
+  color:#C7D8D5;
+  font-size:16px;
+  max-width:610px;
+  margin-bottom:28px;
+}
+
+.practice-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  background:#398C83;
+  color:#fff;
+  padding:15px 20px;
+  border:1px solid #80B8AE;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  transition:.3s ease;
+}
+
+.practice-button:hover{
+  background:#80B8AE;
+  color:#071B20;
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px rgba(57,140,131,.2);
+}
+
+.practice-arrow{
+  font-size:20px;
+  transition:transform .3s ease;
+}
+
+.practice-button:hover .practice-arrow{
+  transform:translateX(5px);
+}
+
+.practice-decoration{
+  position:absolute;
+  right:10%;
+  top:50%;
+  transform:translateY(-50%) rotate(-12deg);
+  font-family:"Playfair Display",serif;
+  font-size:clamp(150px,22vw,260px);
+  color:rgba(128,184,174,.075);
+  pointer-events:none;
+  z-index:0;
+}
+
+@media(max-width:600px){
+  .practice-section{
+    padding:45px 23px;
+  }
+
+  .practice-decoration{
+    right:-15px;
+    top:20%;
+    font-size:150px;
+  }
+
+  .practice-button{
+    width:100%;
+    gap:10px;
+    font-size:10px;
+  }
+}
 </style>
 </head>
 
@@ -358,6 +502,24 @@ html:not(.premium-access-granted) body{visibility:hidden}
   </div>
 </section>
 
+  <!-- PRACTICE QUESTIONS -->
+<section class="practice-section reveal">
+  <div class="practice-content">
+    <div class="practice-icon">✦</div>
+    <div class="practice-label">READY TO TEST YOUR UNDERSTANDING?</div>
+    <h2>Take Your Knowledge Further.</h2>
+    <p>
+      Put your understanding of the normal distribution to the test.
+      Explore carefully designed questions and strengthen your mathematical skills.
+    </p>
+
+    <a href="normal-distribution-practice.html" class="practice-button">
+      <span>EXPLORE PRACTICE QUESTIONS</span>
+      <span class="practice-arrow">→</span>
+    </a>
+  </div>
+  <div class="practice-decoration">σ</div>
+</section>
 <section class="completion-section" id="completionSection">
   <span class="party-strip"></span><span class="party-strip"></span><span class="party-strip"></span><span class="party-strip"></span><span class="party-strip"></span><span class="party-strip"></span><span class="party-strip"></span><span class="party-strip"></span><span class="party-strip"></span>
   <div class="completion-content">
