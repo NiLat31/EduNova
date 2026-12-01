@@ -287,8 +287,8 @@ welcomeBubble2.textContent =
     "I'll keep you informed whenever EduNova has news or an important update!";
 welcomeBubble2.setAttribute("role", "status");
 
-document.body.appendChild(welcomeBubble1);
-document.body.appendChild(welcomeBubble2);
+robot.appendChild(welcomeBubble1);
+robot.appendChild(welcomeBubble2);
    
 // Open the newspaper
 const paperPreview = newspaper.querySelector(".zuno-paper-preview");
