@@ -227,7 +227,9 @@ async function loadNormalDistributionProgress(){
       window.location.href = "index.html";
       return;
     }
-
+const {data,error} = await supabaseClient
+  .from("lesson_progress")
+  .select("topic_number")
     const {data,error} = await supabaseClient
       .from("lesson_progress")
       .select("topic_number")
