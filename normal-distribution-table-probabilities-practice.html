@@ -5,1102 +5,1215 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071B20">
-<meta name="description" content="Interactive EduNova practice on using the Normal Distribution Table, with answers, worked solutions and progressive questions.">
-
-<title>EduNova | Normal Distribution Practice | Lesson 02</title>
+<meta name="description" content="Practise using the normal distribution table with interactive questions and worked solutions.">
+<title>EduNova | Normal Distribution Practice 02</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-
-<script>
-window.MathJax = {
-  tex: {inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},
-  svg: {fontCache:'global'}
-};
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{
---ocean:#0D9488;
---ocean-dark:#08766E;
---black:#071B20;
---ink:#183437;
---muted:#647477;
---line:#DCE8E5;
---mist:#EAF4F1;
---mist2:#F4F8F7;
---white:#fff;
---green:#16A34A;
---red:#DC6262;
---shadow:0 12px 32px rgba(7,27,32,.07);
+:root {
+  --bg:#F4F7F6;
+  --surface:#FFFFFF;
+  --ink:#102B2E;
+  --muted:#718184;
+  --primary:#0D9488;
+  --primary-dark:#08766D;
+  --hero:#071B20;
+  --line:#DCE7E4;
+  --green:#16865C;
+  --green-bg:#E8F7EF;
+  --red:#D94848;
+  --red-bg:#FFF0F0;
+  --orange:#B7791F;
+  --orange-bg:#FFF7E8;
+  --radius:18px;
 }
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-margin:0;
-background:#F7FAF9;
-color:var(--ink);
-font-family:"DM Sans",sans-serif;
-line-height:1.7;
-}
-button,textarea{font:inherit}
-button{cursor:pointer}
+* { box-sizing:border-box; }
 
-nav{
-height:76px;
-padding:0 max(5vw,22px);
-display:flex;
-align-items:center;
-justify-content:space-between;
-background:white;
-border-bottom:1px solid var(--line);
-position:relative;
-z-index:5;
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.65;
 }
 
-.logo{
-font-family:"Playfair Display",serif;
-font-size:27px;
-font-weight:700;
-letter-spacing:-1px;
-color:var(--black);
-}
-.logo span{color:#E52B20}
-
-.nav-links{
-display:flex;
-gap:23px;
-font-size:11px;
-font-weight:800;
-letter-spacing:1px;
-}
-.nav-links a{color:var(--ink);text-decoration:none}
-.nav-links a:hover{color:var(--ocean)}
-
-.hero{
-min-height:365px;
-background:linear-gradient(125deg,#071B20,#0B3336 55%,#0D5C56);
-color:white;
-padding:70px max(7vw,24px);
-position:relative;
-overflow:hidden;
-display:flex;
-align-items:center;
+header {
+  background:var(--hero);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff18;
 }
 
-.hero:before,.hero:after{
-content:"";
-position:absolute;
-border:1px solid rgba(143,220,204,.16);
-border-radius:50%;
-width:440px;height:440px;
-right:5%;top:-190px;
-animation:orbit 22s linear infinite;
-}
-.hero:after{
-width:570px;height:570px;
-right:-2%;top:-250px;
-animation-direction:reverse;
-}
-.hero-glow{
-position:absolute;
-width:280px;height:280px;
-border-radius:50%;
-background:rgba(24,190,160,.2);
-filter:blur(65px);
-right:18%;top:30px;
-animation:pulse 5s ease-in-out infinite;
-}
-.hero-symbol{
-position:absolute;
-right:13%;top:50%;
-transform:translateY(-50%);
-font-family:"Playfair Display",serif;
-font-size:clamp(160px,25vw,280px);
-font-weight:700;
-color:rgba(255,255,255,.055);
-animation:float 6s ease-in-out infinite;
-}
-.hero-content{max-width:760px;position:relative;z-index:1}
-.eyebrow{
-font-size:11px;
-letter-spacing:2px;
-font-weight:800;
-color:#75D6C2;
-}
-.hero h1{
-font-family:"Playfair Display",serif;
-font-size:clamp(39px,5vw,60px);
-line-height:1.12;
-margin:18px 0;
-}
-.hero h1 span{color:#72D6C1}
-.hero p{max-width:650px;color:#D0E2DE;font-size:16px}
-.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}
-.hero-meta span{
-border:1px solid rgba(255,255,255,.2);
-border-radius:30px;
-padding:7px 12px;
-font-size:10px;
-font-weight:800;
-letter-spacing:1px;
-color:#D8EFEB;
+.logo {
+  font-weight:800;
+  font-size:23px;
+  letter-spacing:-1px;
 }
 
-main{max-width:1000px;margin:auto;padding:55px 24px 85px}
-.kicker{
-font-size:11px;
-letter-spacing:2px;
-font-weight:800;
-color:var(--ocean-dark);
-}
-h2{
-font-family:"Playfair Display",serif;
-font-size:clamp(28px,4vw,37px);
-line-height:1.2;
-margin:9px 0 12px;
-}
-.lead{color:var(--muted);max-width:760px}
+.logo span { color:#20B7A8; }
 
-.intro{
-background:white;
-border:1px solid var(--line);
-border-left:5px solid var(--ocean);
-border-radius:15px;
-padding:20px 23px;
-margin:25px 0;
-box-shadow:var(--shadow);
-}
-.intro p{margin:5px 0}
-.formula{
-font-family:"Playfair Display",serif;
-font-size:20px;
-color:#17645B;
-text-align:center;
-padding:12px;
-background:var(--mist2);
-border:1px solid #D7E8E3;
-border-radius:10px;
-margin:14px 0;
-overflow-x:auto;
+.header-label {
+  font-size:12px;
+  color:#B5C9C7;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
 }
 
-.table-panel{
-background:#EAF3F1;
-border:1px solid #D4E7E2;
-border-radius:14px;
-padding:17px 20px;
-margin:22px 0;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:15px;
-flex-wrap:wrap;
-}
-.table-panel p{margin:0;font-size:14px}
-.table-panel a{
-background:white;
-border:1px solid #BFD9D2;
-color:var(--ocean-dark);
-border-radius:8px;
-padding:9px 13px;
-font-size:11px;
-font-weight:800;
-text-decoration:none;
+.hero {
+  background:var(--hero);
+  color:white;
+  padding:65px 6% 75px;
+  position:relative;
+  overflow:hidden;
 }
 
-.progress-panel{
-background:white;
-border:1px solid var(--line);
-padding:18px 20px;
-border-radius:14px;
-margin:28px 0;
-}
-.progress-top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-font-size:13px;
-font-weight:800;
-}
-.progress-track{
-height:9px;
-background:#E5EFEC;
-border-radius:20px;
-overflow:hidden;
-margin-top:12px;
-}
-.progress-fill{
-height:100%;
-width:0%;
-background:linear-gradient(90deg,#0D9488,#38BFA8);
-border-radius:20px;
-transition:width .5s ease;
+.hero:after {
+  content:"";
+  position:absolute;
+  width:340px;
+  height:340px;
+  border:1px solid #20B7A820;
+  border-radius:50%;
+  right:-100px;
+  top:-160px;
+  box-shadow:0 0 0 35px #20B7A808,0 0 0 75px #20B7A805;
 }
 
-.level{margin:55px 0}
-.level-heading{
-display:flex;
-align-items:center;
-gap:14px;
-margin-bottom:22px;
-}
-.level-number{
-width:46px;height:46px;
-flex:0 0 46px;
-display:grid;
-place-items:center;
-border-radius:13px;
-background:var(--mist);
-color:var(--ocean-dark);
-font-weight:800;
-}
-.level-heading h2{font-size:30px;margin:0}
-.level-heading p{
-font-size:10px;
-font-weight:800;
-letter-spacing:1.2px;
-color:var(--ocean-dark);
-margin:4px 0 0;
-text-transform:uppercase;
+.hero-inner {
+  max-width:1050px;
+  margin:auto;
+  position:relative;
+  z-index:1;
 }
 
-.question{
-background:white;
-border:1px solid var(--line);
-border-radius:16px;
-padding:23px;
-margin:17px 0;
-box-shadow:0 8px 25px rgba(7,27,32,.045);
+.eyebrow {
+  color:#50C9BB;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:15px;
 }
-.question-head{
-display:flex;
-align-items:center;
-gap:12px;
-margin-bottom:13px;
-}
-.qnum{
-width:35px;height:35px;
-flex:0 0 35px;
-display:grid;
-place-items:center;
-border-radius:10px;
-background:var(--black);
-color:white;
-font-size:12px;
-font-weight:800;
-}
-.question h3{
-font-family:"Playfair Display",serif;
-font-size:21px;
-color:#174E48;
-margin:0;
-}
-.question p{font-size:15px;color:#3E4C4E;margin:9px 0}
-.question ol{padding-left:26px}
-.question li{padding-left:5px;margin:8px 0;font-size:15px}
-.question .formula{font-size:19px}
-.hint{
-font-size:12px!important;
-color:#71807E!important;
-font-style:italic;
-}
-.work{
-width:100%;
-min-height:75px;
-resize:vertical;
-padding:12px 14px;
-border:1px solid #D5E4E0;
-border-radius:10px;
-background:#FBFDFC;
-outline:none;
-font-size:14px;
-color:var(--ink);
-margin:10px 0 12px;
-}
-.work:focus{border-color:var(--ocean);box-shadow:0 0 0 3px rgba(13,148,136,.1)}
 
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{
-border:0;
-border-radius:9px;
-padding:10px 16px;
-font-size:12px;
-font-weight:800;
-transition:.2s;
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(34px,5vw,55px);
+  line-height:1.15;
+  margin:0 0 17px;
+  max-width:760px;
 }
-.btn-primary{background:var(--ocean);color:white}
-.btn-primary:hover{background:var(--ocean-dark);transform:translateY(-1px)}
-.btn-secondary{background:var(--mist);color:var(--ocean-dark)}
-.btn-secondary:hover{background:#D9EEE8}
-.status{
-display:none;
-font-size:12px;
-font-weight:700;
-padding:8px 0;
-}
-.status.show{display:block;color:var(--green)}
 
-.solution{
-display:none;
-margin-top:17px;
-padding:18px 19px;
-border-radius:12px;
-background:#F0F7F4;
-border:1px solid #CFE5DA;
+.hero p {
+  color:#B8CBC9;
+  max-width:680px;
+  font-size:15px;
+  margin:0;
 }
-.solution.open{display:block;animation:appear .35s ease}
-.solution h4{
-font-family:"Playfair Display",serif;
-font-size:19px;
-margin:0 0 10px;
-color:#17645B;
-}
-.solution p,.solution li{font-size:14px;color:#344D48}
-.solution .answer{
-padding:10px 13px;
-background:white;
-border-radius:8px;
-border-left:4px solid var(--green);
-font-weight:800;
-color:#17645B;
-margin:12px 0;
-}
-.solution .formula{background:white}
 
-.recap{
-background:#0B292D;
-color:white;
-border-radius:17px;
-padding:26px 28px;
-margin:50px 0;
+.hero-meta {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:27px;
 }
-.recap h3{
-font-family:"Playfair Display",serif;
-font-size:26px;
-margin:0 0 12px;
-}
-.recap li{color:#D7E8E4;margin:9px 0}
 
-.completion{
-display:none;
-position:relative;
-overflow:hidden;
-text-align:center;
-background:linear-gradient(135deg,#0B292D,#0D5C56);
-color:white;
-border-radius:20px;
-padding:45px 22px;
-margin:45px 0;
+.hero-meta span {
+  border:1px solid #ffffff25;
+  background:#ffffff0A;
+  border-radius:30px;
+  padding:7px 13px;
+  font-size:12px;
+  color:#D2E4E1;
 }
-.completion.show{display:block;animation:appear .6s ease}
-.completion h2{color:white}
-.completion p{color:#D3E9E2}
-.done-button{
-background:#0D9488;
-color:white;
-border:0;
-border-radius:10px;
-padding:13px 22px;
-font-weight:800;
-margin-top:15px;
-}
-.dot{
-position:absolute;
-width:9px;height:9px;
-border-radius:50%;
-background:#42D6A4;
-animation:rise 3s ease-in infinite;
-}
-.practice-end{
-display:flex;
-justify-content:center;
-margin:35px 0;
-}
-.practice-end a{
-display:none;
-background:#0D9488;
-color:white;
-padding:14px 24px;
-border-radius:10px;
-font-size:12px;
-font-weight:800;
-text-decoration:none;
-}
-.practice-end a.show{display:inline-block}
 
-footer{
-background:#071B20;
-color:white;
-padding:34px max(5vw,22px);
-display:grid;
-grid-template-columns:1fr 1fr 1fr;
-align-items:center;
-gap:20px;
+.container {
+  max-width:1050px;
+  padding:0 20px;
+  margin:35px auto 75px;
 }
-.footer-tagline{font-size:11px;color:#9BB5B0}
-.footer-center{
-display:flex;
-justify-content:center;
-gap:23px;
-font-size:12px;
-color:#D2E1DE;
-}
-.footer-center a{color:inherit;text-decoration:none}
-.footer-center a:hover{color:#72D6C1}
-.footer-right{text-align:right;font-size:11px;color:#9BB5B0}
 
-@keyframes orbit{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{opacity:.55;transform:scale(1.18)}}
-@keyframes float{50%{transform:translateY(-56%) rotate(4deg)}}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes rise{0%{transform:translateY(60px);opacity:0}30%{opacity:1}100%{transform:translateY(-170px);opacity:0}}
-
-@media(max-width:650px){
-nav{height:65px}
-.nav-links{gap:11px;font-size:9px}
-.hero{min-height:340px;padding:55px 23px}
-.hero-symbol{right:0}
-main{padding:40px 15px 60px}
-.question{padding:17px}
-.level-heading h2{font-size:25px}
-footer{grid-template-columns:1fr;text-align:center;gap:13px}
-.footer-center{order:2}
-.footer-right{text-align:center;order:3}
+.progress-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px 23px;
+  margin-bottom:25px;
+  box-shadow:0 5px 20px #102B2E06;
 }
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{animation:none!important;transition:none!important}
-html{scroll-behavior:auto}
+
+.progress-top {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:center;
+  margin-bottom:12px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.progress-track {
+  height:9px;
+  background:#E9F0EE;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  width:0%;
+  height:100%;
+  background:var(--primary);
+  border-radius:20px;
+  transition:width .35s ease;
+}
+
+.intro-card {
+  background:#E8F4F1;
+  border:1px solid #CDE5DF;
+  border-radius:var(--radius);
+  padding:23px;
+  margin-bottom:30px;
+}
+
+.intro-card h2 {
+  margin:0 0 8px;
+  font-size:18px;
+}
+
+.intro-card p {
+  margin:0;
+  color:#46615D;
+  font-size:14px;
+}
+
+.question {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:0 5px 20px #102B2E05;
+}
+
+.question-heading {
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  margin-bottom:16px;
+}
+
+.q-number {
+  min-width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  background:#E5F5F2;
+  color:var(--primary-dark);
+  border-radius:12px;
+  font-weight:800;
+}
+
+.question h2 {
+  font-size:17px;
+  margin:2px 0 0;
+}
+
+.question p {
+  color:#526568;
+  font-size:14px;
+  margin:9px 0 16px;
+}
+
+.subpart {
+  margin:17px 0;
+  padding:15px;
+  background:#F8FAF9;
+  border:1px solid #E7EFEC;
+  border-radius:13px;
+}
+
+.subpart label {
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:9px;
+}
+
+.answer-row {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.answer-input, .answer-select {
+  width:100%;
+  max-width:330px;
+  min-height:43px;
+  border:1px solid #CAD9D5;
+  border-radius:10px;
+  background:white;
+  padding:10px 12px;
+  font-family:inherit;
+  font-size:14px;
+  color:var(--ink);
+  outline:none;
+  transition:border .2s,box-shadow .2s;
+}
+
+.answer-input:focus, .answer-select:focus {
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px #0D94881A;
+}
+
+.answer-input.correct, .answer-select.correct {
+  border-color:var(--green);
+  background:#F4FCF7;
+}
+
+.answer-input.wrong, .answer-select.wrong {
+  border-color:var(--red);
+  background:#FFF8F8;
+}
+
+.field-feedback {
+  font-size:12px;
+  font-weight:700;
+  margin-top:7px;
+  min-height:18px;
+}
+
+.field-feedback.correct { color:var(--green); }
+.field-feedback.wrong { color:var(--red); }
+.field-feedback.empty { color:var(--orange); }
+
+.question-actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:19px;
+}
+
+.btn {
+  border:0;
+  border-radius:10px;
+  padding:11px 17px;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn-primary {
+  background:var(--primary);
+  color:white;
+}
+
+.btn-primary:hover { background:var(--primary-dark); }
+
+.btn-secondary {
+  background:#EAF2F0;
+  color:#31534E;
+}
+
+.btn-secondary:hover { background:#DDEBE7; }
+
+.question-result {
+  display:none;
+  margin-top:15px;
+  padding:12px 14px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.question-result.success {
+  display:block;
+  color:#116B47;
+  background:var(--green-bg);
+}
+
+.question-result.error {
+  display:block;
+  color:#A52F2F;
+  background:var(--red-bg);
+}
+
+.question-result.incomplete {
+  display:block;
+  color:#936316;
+  background:var(--orange-bg);
+}
+
+.solution {
+  display:none;
+  margin-top:17px;
+  padding:18px;
+  background:#F0F8F6;
+  border-left:4px solid var(--primary);
+  border-radius:9px;
+  font-size:13px;
+  color:#36534F;
+}
+
+.solution.show { display:block; }
+
+.solution h3 {
+  margin:0 0 9px;
+  color:#08766D;
+  font-size:14px;
+}
+
+.solution p { margin:7px 0; }
+
+.solution strong { color:#183D39; }
+
+.table-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px;
+  margin:28px 0;
+}
+
+.table-card h2 {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  margin:0 0 8px;
+}
+
+.table-card p {
+  font-size:13px;
+  color:var(--muted);
+}
+
+.table-card img {
+  display:block;
+  width:100%;
+  max-width:700px;
+  margin:17px auto 0;
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+
+.final-card {
+  display:none;
+  text-align:center;
+  background:#E8F7EF;
+  border:1px solid #B9E4CB;
+  border-radius:var(--radius);
+  padding:30px 20px;
+  margin-top:30px;
+}
+
+.final-card.show { display:block; }
+
+.final-card h2 {
+  color:#116B47;
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  margin:0 0 8px;
+}
+
+.final-card p {
+  color:#426B55;
+  font-size:14px;
+}
+
+footer {
+  background:#071B20;
+  color:#A9BFBC;
+  padding:27px 6%;
+  font-size:12px;
+}
+
+.footer-inner {
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.footer-links {
+  display:flex;
+  gap:20px;
+}
+
+footer a {
+  color:#C5D8D4;
+  text-decoration:none;
+}
+
+footer a:hover { color:#50C9BB; }
+
+@media(max-width:650px) {
+  .hero { padding:48px 22px 58px; }
+  .question { padding:18px; }
+  .question-heading { gap:10px; }
+  .answer-input,.answer-select { max-width:100%; }
+  .footer-inner { justify-content:center; text-align:center; }
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-<a href="index.html" class="logo">Edu<span>Nova</span></a>
-<div class="nav-links">
-<a href="dashboard.html">DASHBOARD</a>
-<a href="normal-distribution-table-probabilities.html">LESSON 02</a>
-</div>
-</nav>
-
-<header class="hero">
-<div class="hero-glow"></div>
-<div class="hero-symbol">Z</div>
-<div class="hero-content">
-<div class="eyebrow">EDUNOVA · NORMAL DISTRIBUTION · PRACTICE</div>
-<h1>Put your <span>understanding</span> to the test.</h1>
-<p>Build your skills step by step, from reading normal distribution notation to solving probability problems using the standard normal table.</p>
-<div class="hero-meta">
-<span>12 QUESTIONS</span>
-<span>5 PROGRESSIVE LEVELS</span>
-<span>FOUNDATION TO CHALLENGE</span>
-</div>
-</div>
+<header>
+  <div class="logo">Edu<span>Nova</span></div>
+  <div class="header-label">Advanced Mathematics</div>
 </header>
 
-<main>
-
-<div class="kicker">LESSON 02 · INTERACTIVE PRACTICE</div>
-<h2>Using the N.D. Table to Calculate Probabilities</h2>
-<p class="lead">Attempt each question before revealing its worked solution. Use your calculations to understand the reasoning behind every answer.</p>
-
-<div class="intro">
-<strong>Before you begin</strong>
-<p>Show your working, use the probability table where required, and give probabilities to four decimal places unless stated otherwise.</p>
-<div class="formula">\(X\sim N(\mu,\sigma^2)\qquad Z=\frac{X-\mu}{\sigma}\)</div>
-<p>Remember: the table used in this lesson gives the cumulative area to the left of a positive Z-value.</p>
-</div>
-
-<div class="table-panel">
-<p><strong>Keep the probability table nearby.</strong><br>Open the original EduNova table whenever you need it.</p>
-<a href="assets/images/EduNova_Normal_Distribution_Probability_Table_HD.png" target="_blank" rel="noopener">OPEN PROBABILITY TABLE ↗</a>
-</div>
-
-<div class="progress-panel">
-<div class="progress-top">
-<span>Your practice progress</span>
-<span id="progressText">0 / 12 completed</span>
-</div>
-<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-</div>
-
-<!-- LEVEL 1 -->
-
-<section class="level">
-<div class="level-heading">
-<span class="level-number">01</span>
-<div><h2>Understanding the notation</h2><p>Foundation · Questions 1–2</p></div>
-</div>
-
-<!-- Q1 -->
-<article class="question" id="q1">
-<div class="question-head"><span class="qnum">01</span><h3>Reading a normal distribution</h3></div>
-<p>A random variable \(X\) follows the distribution:</p>
-<div class="formula">\(X\sim N(40,6^2)\)</div>
-<ol type="a">
-<li>State the mean.</li>
-<li>State the variance.</li>
-<li>State the standard deviation.</li>
-<li>Explain what the two parameters in \(N(\mu,\sigma^2)\) represent.</li>
-</ol>
-<textarea class="work" placeholder="Write your answers and working here..."></textarea>
-<div class="actions">
-<button class="btn btn-primary" onclick="reveal(1)">Check answers</button>
-<button class="btn btn-secondary" onclick="clearWork(1)">Clear working</button>
-</div>
-<div class="status" id="status1">✓ Solution viewed. Compare each part with your work.</div>
-<div class="solution" id="solution1">
-<h4>Worked solution</h4>
-<p>The notation is \(N(\mu,\sigma^2)\). The first parameter is the mean and the second is the variance.</p>
-<ol type="a">
-<li>\(\mu=40\)</li>
-<li>\(\sigma^2=6^2=36\)</li>
-<li>\(\sigma=6\)</li>
-<li>\(\mu\) represents the mean, while \(\sigma^2\) represents the variance.</li>
-</ol>
-<div class="answer">Answers: Mean = 40, Variance = 36, Standard deviation = 6.</div>
-</div>
-</article>
-
-<!-- Q2 -->
-<article class="question" id="q2">
-<div class="question-head"><span class="qnum">02</span><h3>Spot the notation mistake</h3></div>
-<p>A student writes \(Y\sim N(25,8)\) and claims that the mean is 25 and the standard deviation is 8.</p>
-<ol type="a">
-<li>Explain why the student's interpretation is incorrect.</li>
-<li>Write the correct notation if the mean is 25 and the standard deviation is 8.</li>
-<li>Write the correct notation if the mean is 25 and the variance is 8.</li>
-</ol>
-<textarea class="work" placeholder="Write your answers and working here..."></textarea>
-<div class="actions"><button class="btn btn-primary" onclick="reveal(2)">Check answers</button><button class="btn btn-secondary" onclick="clearWork(2)">Clear working</button></div>
-<div class="status" id="status2">✓ Solution viewed. Compare each part with your work.</div>
-<div class="solution" id="solution2">
-<h4>Worked solution</h4>
-<p>The second parameter in normal distribution notation represents the variance, not the standard deviation.</p>
-<ol type="a">
-<li>The notation gives a variance of 8, so the standard deviation is \(\sqrt8\), not 8.</li>
-<li>If the standard deviation is 8, the variance is \(8^2=64\).</li>
-<li>If the variance is 8, the notation is \(N(25,8)\).</li>
-</ol>
-<div class="answer">Answers: \(N(25,64)\) for standard deviation 8; \(N(25,8)\) for variance 8.</div>
-</div>
-</article>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Chapter 08 · Normal Distribution · Practice 02</div>
+    <h1>Using the N.D. Table to Calculate Probabilities</h1>
+    <p>Build your confidence with normal distribution probabilities, from reading the table to solving exam-style problems.</p>
+    <div class="hero-meta">
+      <span>12 Questions</span>
+      <span>Interactive Practice</span>
+      <span>Worked Solutions</span>
+    </div>
+  </div>
 </section>
 
-<!-- LEVEL 2 -->
+<main class="container">
 
-<section class="level">
-<div class="level-heading">
-<span class="level-number">02</span>
-<div><h2>Understanding the normal curve</h2><p>Foundation → Developing · Questions 3–5</p></div>
-</div>
+  <section class="progress-card">
+    <div class="progress-top">
+      <span>Your progress</span>
+      <span id="progressText">0 / 12 completed</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </section>
 
-<!-- Q3 -->
-<article class="question" id="q3">
-<div class="question-head"><span class="qnum">03</span><h3>The lengths of metal rods</h3></div>
-<p>A machine produces metal rods whose lengths are normally distributed with a mean of 120 cm and a standard deviation of 4 cm.</p>
-<ol type="a">
-<li>Write the distribution of the rod lengths using mathematical notation.</li>
-<li>State the variance.</li>
-<li>State the value at the centre of the normal curve.</li>
-<li>Describe how the curve changes if the standard deviation increases while the mean stays the same.</li>
-</ol>
-<textarea class="work" placeholder="Write your answers and working here..."></textarea>
-<div class="actions"><button class="btn btn-primary" onclick="reveal(3)">Check answers</button><button class="btn btn-secondary" onclick="clearWork(3)">Clear working</button></div>
-<div class="status" id="status3">✓ Solution viewed. Compare each part with your work.</div>
-<div class="solution" id="solution3">
-<h4>Worked solution</h4>
-<ol type="a">
-<li>\(X\sim N(120,4^2)\), or \(X\sim N(120,16)\).</li>
-<li>\(\sigma^2=4^2=16\text{ cm}^2\).</li>
-<li>The centre is the mean, 120 cm.</li>
-<li>The curve becomes wider and flatter because the values are more spread out around the same mean.</li>
-</ol>
-<div class="answer">Answers: \(N(120,16)\), variance = 16, centre = 120 cm.</div>
-</div>
-</article>
+  <section class="intro-card">
+    <h2>Before you begin</h2>
+    <p>Enter an answer for every part, then select <strong>Check answers</strong>. Each field is checked separately. You can correct your mistakes and try again. A question is completed only when all its answers are correct.</p>
+  </section>
 
-<!-- Q4 -->
-<article class="question" id="q4">
-<div class="question-head"><span class="qnum">04</span><h3>Comparing two distributions</h3></div>
-<p>Two sets of examination scores are modelled by:</p>
-<div class="formula">\(X\sim N(65,8^2)\qquad Y\sim N(65,12^2)\)</div>
-<ol type="a">
-<li>Which distribution has the greater standard deviation?</li>
-<li>Which curve is wider and flatter?</li>
-<li>Which curve is narrower and taller?</li>
-<li>Explain why both curves have the same centre.</li>
-</ol>
-<textarea class="work" placeholder="Write your answers and working here..."></textarea>
-<div class="actions"><button class="btn btn-primary" onclick="reveal(4)">Check answers</button><button class="btn btn-secondary" onclick="clearWork(4)">Clear working</button></div>
-<div class="status" id="status4">✓ Solution viewed. Compare each part with your work.</div>
-<div class="solution" id="solution4">
-<h4>Worked solution</h4>
-<p>The means are both 65, but the standard deviations are different.</p>
-<ol type="a">
-<li>\(Y\), because its standard deviation is 12 rather than 8.</li>
-<li>The curve for \(Y\) is wider and flatter.</li>
-<li>The curve for \(X\) is narrower and taller.</li>
-<li>Both curves have mean 65, so both are centred at 65.</li>
-</ol>
-<div class="answer">The distribution with the larger standard deviation has the greater spread.</div>
-</div>
-</article>
+  <!-- QUESTION 1 -->
+  <section class="question" id="q1">
+    <div class="question-heading">
+      <div class="q-number">01</div>
+      <h2>Understanding the normal distribution notation</h2>
+    </div>
+    <p>A random variable X follows the distribution X ~ N(40, 6²).</p>
 
-<!-- Q5 -->
-<article class="question" id="q5">
-<div class="question-head"><span class="qnum">05</span><h3>Locating values on a normal curve</h3></div>
-<p>A normally distributed variable has a mean of 50 and a standard deviation of 5.</p>
-<ol type="a">
-<li>Find the values one standard deviation below and above the mean.</li>
-<li>Find the values two standard deviations below and above the mean.</li>
-<li>Sketch a normal curve and label the mean and all four values.</li>
-</ol>
-<textarea class="work" placeholder="Write your calculations and sketch description here..."></textarea>
-<div class="actions"><button class="btn btn-primary" onclick="reveal(5)">Check answers</button><button class="btn btn-secondary" onclick="clearWork(5)">Clear working</button></div>
-<div class="status" id="status5">✓ Solution viewed. Compare each part with your work.</div>
-<div class="solution" id="solution5">
-<h4>Worked solution</h4>
-<p>Mean = 50 and standard deviation = 5.</p>
-<ol type="a">
-<li>One standard deviation from the mean: \(50-5=45\) and \(50+5=55\).</li>
-<li>Two standard deviations from the mean: \(50-10=40\) and \(50+10=60\).</li>
-<li>The labels from left to right are 40, 45, 50, 55 and 60. The curve is symmetrical around 50.</li>
-</ol>
-<div class="answer">The five labels are 40, 45, 50, 55 and 60.</div>
-</div>
-</article>
-</section>
+    <div class="subpart">
+      <label>(a) Find the mean.</label>
+      <input class="answer-input" data-answer="40" data-type="number" placeholder="Enter the mean">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(b) Find the variance.</label>
+      <input class="answer-input" data-answer="36" data-type="number" placeholder="Enter the variance">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(c) Find the standard deviation.</label>
+      <input class="answer-input" data-answer="6" data-type="number" placeholder="Enter the standard deviation">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(d) Which parameter represents the variance in the notation N(μ, σ²)?</label>
+      <select class="answer-select" data-answer="second">
+        <option value="">Choose your answer</option>
+        <option value="first">The first parameter</option>
+        <option value="second">The second parameter</option>
+      </select>
+      <div class="field-feedback"></div>
+    </div>
 
-<!-- LEVEL 3 -->
+    <div class="question-actions">
+      <button class="btn btn-primary" onclick="checkQuestion(1)">Check answers</button>
+      <button class="btn btn-secondary" onclick="showSolution(1)">Show worked solution</button>
+    </div>
+    <div class="question-result" id="result1"></div>
+    <div class="solution" id="solution1">
+      <h3>Worked solution</h3>
+      <p>For X ~ N(40, 6²), compare with X ~ N(μ, σ²).</p>
+      <p><strong>Mean:</strong> μ = 40.</p>
+      <p><strong>Variance:</strong> σ² = 6² = 36.</p>
+      <p><strong>Standard deviation:</strong> σ = 6.</p>
+      <p>The second parameter represents the variance, because the notation is N(μ, σ²).</p>
+    </div>
+  </section>
 
-<section class="level">
-<div class="level-heading">
-<span class="level-number">03</span>
-<div><h2>Reading the probability table</h2><p>Developing · Questions 6–8</p></div>
-</div>
+  <!-- QUESTION 2 -->
+  <section class="question" id="q2">
+    <div class="question-heading">
+      <div class="q-number">02</div>
+      <h2>Interpreting the parameters</h2>
+    </div>
+    <p>A random variable is written as X ~ N(25, 8). Remember that the second parameter is the variance.</p>
 
-<!-- Q6 -->
-<article class="question" id="q6">
-<div class="question-head"><span class="qnum">06</span><h3>Finding values in the table</h3></div>
-<p>Let \(Z\) be a standard normal random variable. Use the table to find:</p>
-<ol type="a">
-<li>\(\Phi(0.85)\)</li>
-<li>\(\Phi(1.24)\)</li>
-<li>\(\Phi(1.65)\)</li>
-<li>Explain what \(\Phi(1.24)\) represents as an area under the normal curve.</li>
-</ol>
-<textarea class="work" placeholder="Write your table lookups and answers here..."></textarea>
-<div class="actions"><button class="btn btn-primary" onclick="reveal(6)">Check answers</button><button class="btn btn-secondary" onclick="clearWork(6)">Clear working</button></div>
-<div class="status" id="status6">✓ Solution viewed. Compare each part with your work.</div>
-<div class="solution" id="solution6">
-<h4>Worked solution</h4>
-<p>Find the row and column corresponding to each Z-value in the table.</p>
-<ol type="a">
-<li>\(\Phi(0.85)=0.8023\)</li>
-<li>\(\Phi(1.24)=0.8925\)</li>
-<li>\(\Phi(1.65)=0.9505\)</li>
-<li>It represents the probability that \(Z\) is less than or equal to 1.24, which is the area to the left of 1.24.</li>
-</ol>
-<div class="answer">Answers: 0.8023, 0.8925, 0.9505.</div>
-</div>
-</article>
+    <div class="subpart">
+      <label>(a) Find the standard deviation.</label>
+      <input class="answer-input" data-answer="2.8284271247461903" data-type="number" data-tolerance="0.002" placeholder="Enter your answer">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(b) If the mean is 25 and the standard deviation is 8, what is the variance?</label>
+      <input class="answer-input" data-answer="64" data-type="number" placeholder="Enter your answer">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(c) Write the distribution when the mean is 25 and the variance is 8.</label>
+      <select class="answer-select" data-answer="n258">
+        <option value="">Choose the correct notation</option>
+        <option value="n258">N(25, 8)</option>
+        <option value="n2564">N(25, 64)</option>
+        <option value="n825">N(8, 25)</option>
+      </select>
+      <div class="field-feedback"></div>
+    </div>
 
-<!-- Q7 -->
-<article class="question" id="q7">
-<div class="question-head"><span class="qnum">07</span><h3>Finding probabilities to the right</h3></div>
-<p>Use the Normal Distribution Table to calculate:</p>
-<ol type="a">
-<li>\(P(Z>0.85)\)</li>
-<li>\(P(Z>1.28)\)</li>
-<li>\(P(Z>1.96)\)</li>
-<li>For each part, explain why the table value must be subtracted from 1.</li>
-</ol>
-<textarea class="work" placeholder="Write your calculations here..."></textarea>
-<div class="actions"><button class="btn btn-primary" onclick="reveal(7)">Check answers</button><button class="btn btn-secondary" onclick="clearWork(7)">Clear working</button></div>
-<div class="status" id="status7">✓ Solution viewed. Compare each part with your work.</div>
-<div class="solution" id="solution7">
-<h4>Worked solution</h4>
-<p>The table gives the area to the left. Each question asks for the area to the right, so use the complement:</p>
-<div class="formula">\(P(Z>a)=1-\Phi(a)\)</div>
-<ol type="a">
-<li>\(1-0.8023=\boxed{0.1977}\)</li>
-<li>\(1-0.8997=\boxed{0.1003}\)</li>
-<li>\(1-0.9750=\boxed{0.0250}\)</li>
-<li>The entire area is 1. Subtracting the left-hand area leaves the required right-hand area.</li>
-</ol>
-<div class="answer">Answers: 0.1977, 0.1003, 0.0250.</div>
-</div>
-</article>
+    <div class="question-actions">
+      <button class="btn btn-primary" onclick="checkQuestion(2)">Check answers</button>
+      <button class="btn btn-secondary" onclick="showSolution(2)">Show worked solution</button>
+    </div>
+    <div class="question-result" id="result2"></div>
+    <div class="solution" id="solution2">
+      <h3>Worked solution</h3>
+      <p>(a) Since σ² = 8, the standard deviation is σ = √8 ≈ <strong>2.828</strong>.</p>
+      <p>(b) If σ = 8, then σ² = 8² = <strong>64</strong>.</p>
+      <p>(c) Mean = 25 and variance = 8, so the notation is <strong>N(25, 8)</strong>.</p>
+    </div>
+  </section>
 
-<!-- Q8 -->
-<article class="question" id="q8">
-<div class="question-head"><span class="qnum">08</span><h3>Working with negative Z-values</h3></div>
-<p>Use symmetry of the standard normal distribution and the probability table to calculate:</p>
-<ol type="a">
-<li>\(P(Z<-0.85)\)</li>
-<li>\(P(Z<-1.28)\)</li>
-<li>\(P(Z>-1.65)\)</li>
-<li>Explain why a negative Z-score does not represent a negative probability.</li>
-</ol>
-<textarea class="work" placeholder="Write your calculations here..."></textarea>
-<div class="actions"><button class="btn btn-primary" onclick="reveal(8)">Check answers</button><button class="btn btn-secondary" onclick="clearWork(8)">Clear working</button></div>
-<div class="status" id="status8">✓ Solution viewed. Compare each part with your work.</div>
-<div class="solution" id="solution8">
-<h4>Worked solution</h4>
-<p>Use the symmetry of the standard normal curve:</p>
-<div class="formula">\(P(Z<-a)=1-\Phi(a)\)</div>
-<div class="formula">\(P(Z>-a)=\Phi(a)\)</div>
-<ol type="a">
-<li>\(1-0.8023=\boxed{0.1977}\)</li>
-<li>\(1-0.8997=\boxed{0.1003}\)</li>
-<li>\(\Phi(1.65)=\boxed{0.9505}\)</li>
-<li>A negative Z-score simply means the value is below the mean. Probability is an area and always lies between 0 and 1.</li>
-</ol>
-<div class="answer">Answers: 0.1977, 0.1003, 0.9505.</div>
-</div>
-</article>
-</section>
+  <!-- QUESTION 3 -->
+  <section class="question" id="q3">
+    <div class="question-heading">
+      <div class="q-number">03</div>
+      <h2>Comparing standard deviations</h2>
+    </div>
+    <p>The lengths of metal rods follow a normal distribution with mean 120 cm and standard deviation 4 cm.</p>
 
-<!-- LEVEL 4 -->
+    <div class="subpart">
+      <label>(a) Write the distribution using the notation N(μ, σ²).</label>
+      <select class="answer-select" data-answer="n12016">
+        <option value="">Choose the correct distribution</option>
+        <option value="n1204">N(120, 4)</option>
+        <option value="n12016">N(120, 16)</option>
+        <option value="n416">N(4, 16)</option>
+      </select>
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(b) Find the variance.</label>
+      <input class="answer-input" data-answer="16" data-type="number" placeholder="Enter the variance">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(c) What is the centre of the distribution?</label>
+      <input class="answer-input" data-answer="120" data-type="number" placeholder="Enter the centre">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(d) What happens to a normal curve when its standard deviation increases while its mean stays the same?</label>
+      <select class="answer-select" data-answer="wider">
+        <option value="">Choose your answer</option>
+        <option value="taller">It becomes narrower and taller</option>
+        <option value="wider">It becomes wider and flatter</option>
+        <option value="shifted">Its centre moves to the right</option>
+      </select>
+      <div class="field-feedback"></div>
+    </div>
 
-<section class="level">
-<div class="level-heading">
-<span class="level-number">04</span>
-<div><h2>Combining probability rules</h2><p>Intermediate · Questions 9–10</p></div>
-</div>
+    <div class="question-actions">
+      <button class="btn btn-primary" onclick="checkQuestion(3)">Check answers</button>
+      <button class="btn btn-secondary" onclick="showSolution(3)">Show worked solution</button>
+    </div>
+    <div class="question-result" id="result3"></div>
+    <div class="solution" id="solution3">
+      <h3>Worked solution</h3>
+      <p>Mean = 120 and standard deviation = 4.</p>
+      <p>Variance = 4² = <strong>16</strong>.</p>
+      <p>Therefore, X ~ <strong>N(120, 16)</strong>.</p>
+      <p>The mean determines the centre, while the standard deviation controls the spread. A larger standard deviation produces a wider and flatter curve.</p>
+    </div>
+  </section>
 
-<!-- Q9 -->
-<article class="question" id="q9">
-<div class="question-head"><span class="qnum">09</span><h3>Probabilities between two Z-values</h3></div>
-<p>Let \(Z\) be a standard normal random variable. Use the table to calculate:</p>
-<ol type="a">
-<li>\(P(0.50<Z<1.50)\)</li>
-<li>\(P(-1.20<Z<0)\)</li>
-<li>\(P(-1.00<Z<1.00)\)</li>
-<li>\(P(-1.50<Z<0.75)\)</li>
-</ol>
-<p class="hint">Show the cumulative table values used in each calculation.</p>
-<textarea class="work" placeholder="Write your calculations and table values here..."></textarea>
-<div class="actions"><button class="btn btn-primary" onclick="reveal(9)">Check answers</button><button class="btn btn-secondary" onclick="clearWork(9)">Clear working</button></div>
-<div class="status" id="status9">✓ Solution viewed. Compare each part with your work.</div>
-<div class="solution" id="solution9">
-<h4>Worked solution</h4>
-<p>For an interval, subtract the cumulative probability at the lower boundary from the cumulative probability at the upper boundary.</p>
-<ol type="a">
-<li>\(\Phi(1.50)-\Phi(0.50)\)
-<br>\(=0.9332-0.6915=\boxed{0.2417}\)</li>
-<li>\(0.5000-\Phi(-1.20)\)
-<br>\(=0.5000-0.1151=\boxed{0.3849}\)</li>
-<li>\(\Phi(1.00)-\Phi(-1.00)\)
-<br>\(=0.8413-0.1587=\boxed{0.6826}\)</li>
-<li>\(\Phi(0.75)-\Phi(-1.50)\)
-<br>\(=0.7734-0.0668=\boxed{0.7066}\)</li>
-</ol>
-<div class="answer">Answers: 0.2417, 0.3849, 0.6826, 0.7066.</div>
-</div>
-</article>
+  <!-- QUESTION 4 -->
+  <section class="question" id="q4">
+    <div class="question-heading">
+      <div class="q-number">04</div>
+      <h2>Comparing two normal distributions</h2>
+    </div>
+    <p>Two random variables have the following distributions:</p>
+    <p><strong>X ~ N(65, 8²)</strong> and <strong>Y ~ N(65, 12²)</strong>.</p>
 
-<!-- Q10 -->
-<article class="question" id="q10">
-<div class="question-head"><span class="qnum">10</span><h3>Applying the Z-score formula</h3></div>
-<p>The heights of a group of students are normally distributed with a mean of 170 cm and a standard deviation of 8 cm. Let \(X\) represent the height of a randomly selected student.</p>
-<ol type="a">
-<li>Write the distribution of \(X\).</li>
-<li>Calculate the Z-score corresponding to a height of 182 cm.</li>
-<li>Find the probability that a randomly selected student is shorter than 182 cm.</li>
-<li>Find the probability that a randomly selected student is taller than 158 cm.</li>
-<li>Find the probability that a student's height is between 162 cm and 178 cm.</li>
-</ol>
-<textarea class="work" placeholder="Write your calculations and answers here..."></textarea>
-<div class="actions"><button class="btn btn-primary" onclick="reveal(10)">Check answers</button><button class="btn btn-secondary" onclick="clearWork(10)">Clear working</button></div>
-<div class="status" id="status10">✓ Solution viewed. Compare each part with your work.</div>
-<div class="solution" id="solution10">
-<h4>Worked solution</h4>
-<p>We are given \(\mu=170\) and \(\sigma=8\).</p>
-<ol type="a">
-<li>\(X\sim N(170,8^2)\).</li>
-<li>\[
-z=\frac{182-170}{8}=\boxed{1.50}
-\]</li>
-<li>\[
-P(X<182)=P(Z<1.50)
-\]
-\[
-=\Phi(1.50)=\boxed{0.9332}
-\]</li>
-<li>First standardise 158:
-\[
-z=\frac{158-170}{8}=-1.50
-\]
-\[
-P(X>158)=P(Z>-1.50)
-\]
-\[
-=\Phi(1.50)=\boxed{0.9332}
-\]</li>
-<li>Standardise both boundaries:
-\[
-z_1=\frac{162-170}{8}=-1
-\]
-\[
-z_2=\frac{178-170}{8}=1
-\]
-\[
-P(-1<Z<1)=0.8413-0.1587
-\]
-\[
-=\boxed{0.6826}
-\]</li>
-</ol>
-<div class="answer">Answers: \(N(170,64)\), 1.50, 0.9332, 0.9332, 0.6826.</div>
-</div>
-</article>
-</section>
+    <div class="subpart">
+      <label>(a) Which distribution has the greater standard deviation?</label>
+      <select class="answer-select" data-answer="y">
+        <option value="">Choose your answer</option>
+        <option value="x">X</option>
+        <option value="y">Y</option>
+      </select>
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(b) Which curve is wider?</label>
+      <select class="answer-select" data-answer="y">
+        <option value="">Choose your answer</option>
+        <option value="x">The curve of X</option>
+        <option value="y">The curve of Y</option>
+      </select>
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(c) Which curve is taller at its centre?</label>
+      <select class="answer-select" data-answer="x">
+        <option value="">Choose your answer</option>
+        <option value="x">The curve of X</option>
+        <option value="y">The curve of Y</option>
+      </select>
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(d) What is the common mean?</label>
+      <input class="answer-input" data-answer="65" data-type="number" placeholder="Enter the mean">
+      <div class="field-feedback"></div>
+    </div>
 
-<!-- LEVEL 5 -->
+    <div class="question-actions">
+      <button class="btn btn-primary" onclick="checkQuestion(4)">Check answers</button>
+      <button class="btn btn-secondary" onclick="showSolution(4)">Show worked solution</button>
+    </div>
+    <div class="question-result" id="result4"></div>
+    <div class="solution" id="solution4">
+      <h3>Worked solution</h3>
+      <p>Both distributions have mean 65, so their centres are the same.</p>
+      <p>The standard deviation of X is 8, while the standard deviation of Y is 12.</p>
+      <p>Therefore, Y is wider and flatter. X is narrower and taller.</p>
+    </div>
+  </section>
 
-<section class="level">
-<div class="level-heading">
-<span class="level-number">05</span>
-<div><h2>Challenge problems</h2><p>Advanced · Questions 11–12</p></div>
-</div>
+  <!-- QUESTION 5 -->
+  <section class="question" id="q5">
+    <div class="question-heading">
+      <div class="q-number">05</div>
+      <h2>Using the mean and standard deviation</h2>
+    </div>
+    <p>A variable X follows a normal distribution with mean 50 and standard deviation 5.</p>
 
-<!-- Q11 -->
-<article class="question" id="q11">
-<div class="question-head"><span class="qnum">11</span><h3>Working backwards from a probability</h3></div>
-<p>Examination scores follow a normal distribution with a mean of 72 and a standard deviation of 6. A particular score has 97.72% of students scoring below it.</p>
-<ol type="a">
-<li>Use the Normal Distribution Table to find the corresponding positive Z-score.</li>
-<li>Calculate the examination score.</li>
-<li>Explain how you used the table to work backwards from a probability to a score.</li>
-</ol>
-<textarea class="work" placeholder="Write your calculations and reasoning here..."></textarea>
-<div class="actions"><button class="btn btn-primary" onclick="reveal(11)">Check answers</button><button class="btn btn-secondary" onclick="clearWork(11)">Clear working</button></div>
-<div class="status" id="status11">✓ Solution viewed. Compare each part with your work.</div>
-<div class="solution" id="solution11">
-<h4>Worked solution</h4>
-<p>The required cumulative probability is 0.9772.</p>
-<ol type="a">
-<li>Looking up 0.9772 in the table gives \(z=2.00\).</li>
-<li>Use \(x=\mu+z\sigma\):
-\[
-x=72+(2)(6)=\boxed{84}
-\]</li>
-<li>We first found the Z-value corresponding to the cumulative probability, then converted it back into an original score using the mean and standard deviation.</li>
-</ol>
-<div class="answer">The required examination score is 84.</div>
-</div>
-</article>
+    <div class="subpart">
+      <label>(a) Find the value one standard deviation below the mean.</label>
+      <input class="answer-input" data-answer="45" data-type="number" placeholder="Enter your answer">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(b) Find the value one standard deviation above the mean.</label>
+      <input class="answer-input" data-answer="55" data-type="number" placeholder="Enter your answer">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(c) Find the value two standard deviations below the mean.</label>
+      <input class="answer-input" data-answer="40" data-type="number" placeholder="Enter your answer">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(d) Find the value two standard deviations above the mean.</label>
+      <input class="answer-input" data-answer="60" data-type="number" placeholder="Enter your answer">
+      <div class="field-feedback"></div>
+    </div>
 
-<!-- Q12 -->
-<article class="question" id="q12">
-<div class="question-head"><span class="qnum">12</span><h3>The mathematics competition</h3></div>
-<p>Scores in a mathematics competition are normally distributed:</p>
-<div class="formula">\(X\sim N(60,10^2)\)</div>
-<p>A student receives a distinction if their score is greater than 75.</p>
-<ol type="a">
-<li>Calculate the Z-score corresponding to 75.</li>
-<li>Find the probability that a randomly selected student receives a distinction.</li>
-<li>Find the probability that a student scores between 50 and 75.</li>
-<li>If 800 students participate, estimate the number expected to receive a distinction.</li>
-<li>Explain why your answer to part (d) is an estimate rather than an exact number.</li>
-</ol>
-<textarea class="work" placeholder="Write your calculations and reasoning here..."></textarea>
-<div class="actions"><button class="btn btn-primary" onclick="reveal(12)">Check answers</button><button class="btn btn-secondary" onclick="clearWork(12)">Clear working</button></div>
-<div class="status" id="status12">✓ Solution viewed. Compare each part with your work.</div>
-<div class="solution" id="solution12">
-<h4>Worked solution</h4>
-<p>We are given \(\mu=60\) and \(\sigma=10\).</p>
-<ol type="a">
-<li>\[
-z=\frac{75-60}{10}=\boxed{1.50}
-\]</li>
-<li>A distinction requires a score greater than 75:
-\[
-P(X>75)=P(Z>1.50)
-\]
-\[
-=1-0.9332=\boxed{0.0668}
-\]</li>
-<li>Standardise 50:
-\[
-z=\frac{50-60}{10}=-1
-\]
-Then:
-\[
-P(50<X<75)=P(-1<Z<1.50)
-\]
-\[
-=0.9332-0.1587=\boxed{0.7745}
-\]</li>
-<li>Expected number:
-\[
-800(0.0668)=\boxed{53.44}
-\]
-Approximately 53 students.</li>
-<li>The probability model predicts a proportion in a group. The actual number of students receiving a distinction may differ from the expected number.</li>
-</ol>
-<div class="answer">Answers: 1.50, 0.0668, 0.7745, approximately 53 students.</div>
-</div>
-</article>
-</section>
+    <div class="question-actions">
+      <button class="btn btn-primary" onclick="checkQuestion(5)">Check answers</button>
+      <button class="btn btn-secondary" onclick="showSolution(5)">Show worked solution</button>
+    </div>
+    <div class="question-result" id="result5"></div>
+    <div class="solution" id="solution5">
+      <h3>Worked solution</h3>
+      <p>Mean = 50 and standard deviation = 5.</p>
+      <p>One standard deviation below: 50 − 5 = <strong>45</strong>.</p>
+      <p>One standard deviation above: 50 + 5 = <strong>55</strong>.</p>
+      <p>Two standard deviations below: 50 − 2(5) = <strong>40</strong>.</p>
+      <p>Two standard deviations above: 50 + 2(5) = <strong>60</strong>.</p>
+    </div>
+  </section>
 
-<section class="recap">
-<h3>Before you finish...</h3>
-<ul>
-<li>The table gives the cumulative area to the left of a positive Z-value.</li>
-<li>Use symmetry to convert negative Z-values into their corresponding positive values.</li>
-<li>Use \(1-\text{Table}\) when the required area is the complementary region.</li>
-<li>For an interval, subtract the cumulative probability at the lower boundary from the cumulative probability at the upper boundary.</li>
-<li>Always check whether the question asks for an area, a Z-score or an original value of \(X\).</li>
-</ul>
-</section>
+  <!-- TABLE REFERENCE -->
+  <section class="table-card">
+    <h2>Standard normal distribution table</h2>
+    <p>Use the probability table below for Questions 6–9. The table gives the cumulative probability to the left of a positive z-value.</p>
+    <img src="assets/images/EduNova_Normal_Distribution_Probability_Table_HD.png" alt="Standard normal distribution cumulative probability table" onerror="this.style.display='none';document.getElementById('tableFallback').style.display='block';">
+    <p id="tableFallback" style="display:none;color:#B94A48;">The table image could not be loaded. Check that the image path is correct.</p>
+  </section>
 
-<section class="completion" id="completion">
-<div id="dots"></div>
-<div style="font-size:45px">✦</div>
-<h2>Congratulations!</h2>
-<p>You've explored all 12 questions in this practice session.</p>
-<p>Keep building your mathematical confidence, one concept at a time.</p>
-<button class="done-button" onclick="finishPractice()">Done ✓</button>
-<p id="completionMessage" style="font-size:12px"></p>
-</section>
+  <!-- QUESTION 6 -->
+  <section class="question" id="q6">
+    <div class="question-heading">
+      <div class="q-number">06</div>
+      <h2>Reading probabilities from the table</h2>
+    </div>
+    <p>Use the standard normal distribution table to find the following values. Give your answers to four decimal places.</p>
 
-<div class="practice-end">
-<a id="backLesson" href="normal-distribution-table-probabilities.html">RETURN TO LESSON 02 ↗</a>
-</div>
+    <div class="subpart">
+      <label>(a) Find Φ(0.85).</label>
+      <input class="answer-input" data-answer="0.8023" data-type="number" placeholder="e.g. 0.8023">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(b) Find Φ(1.24).</label>
+      <input class="answer-input" data-answer="0.8925" data-type="number" placeholder="e.g. 0.8925">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(c) Find Φ(1.65).</label>
+      <input class="answer-input" data-answer="0.9505" data-type="number" placeholder="e.g. 0.9505">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(d) What does Φ(1.24) represent?</label>
+      <select class="answer-select" data-answer="left">
+        <option value="">Choose your answer</option>
+        <option value="right">The area to the right of 1.24</option>
+        <option value="left">The area to the left of 1.24</option>
+        <option value="between">The area between 0 and 1.24 only</option>
+      </select>
+      <div class="field-feedback"></div>
+    </div>
+
+    <div class="question-actions">
+      <button class="btn btn-primary" onclick="checkQuestion(6)">Check answers</button>
+      <button class="btn btn-secondary" onclick="showSolution(6)">Show worked solution</button>
+    </div>
+    <div class="question-result" id="result6"></div>
+    <div class="solution" id="solution6">
+      <h3>Worked solution</h3>
+      <p>Reading the table:</p>
+      <p>Φ(0.85) = <strong>0.8023</strong>.</p>
+      <p>Φ(1.24) = <strong>0.8925</strong>.</p>
+      <p>Φ(1.65) = <strong>0.9505</strong>.</p>
+      <p>Each value represents the area to the left of the given positive z-value.</p>
+    </div>
+  </section>
+
+  <!-- QUESTION 7 -->
+  <section class="question" id="q7">
+    <div class="question-heading">
+      <div class="q-number">07</div>
+      <h2>Probabilities to the right of a positive z-value</h2>
+    </div>
+    <p>Calculate each probability. Remember that the table gives the area to the left, while the total area under the curve is 1.</p>
+
+    <div class="subpart">
+      <label>(a) Find P(Z &gt; 0.85).</label>
+      <input class="answer-input" data-answer="0.1977" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(b) Find P(Z &gt; 1.28).</label>
+      <input class="answer-input" data-answer="0.1003" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(c) Find P(Z &gt; 1.96).</label>
+      <input class="answer-input" data-answer="0.0250" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(d) Which operation is used to calculate the right-tail probability from the table?</label>
+      <select class="answer-select" data-answer="subtract">
+        <option value="">Choose your answer</option>
+        <option value="add">Add the table value to 1</option>
+        <option value="subtract">Subtract the table value from 1</option>
+        <option value="multiply">Multiply the table value by 1</option>
+      </select>
+      <div class="field-feedback"></div>
+    </div>
+
+    <div class="question-actions">
+      <button class="btn btn-primary" onclick="checkQuestion(7)">Check answers</button>
+      <button class="btn btn-secondary" onclick="showSolution(7)">Show worked solution</button>
+    </div>
+    <div class="question-result" id="result7"></div>
+    <div class="solution" id="solution7">
+      <h3>Worked solution</h3>
+      <p>The right-tail probability is the complement of the left-tail probability.</p>
+      <p>P(Z &gt; 0.85) = 1 − 0.8023 = <strong>0.1977</strong>.</p>
+      <p>P(Z &gt; 1.28) = 1 − 0.8997 = <strong>0.1003</strong>.</p>
+      <p>P(Z &gt; 1.96) = 1 − 0.9750 = <strong>0.0250</strong>.</p>
+      <p>We subtract from 1 because the entire area under the curve is 1.</p>
+    </div>
+  </section>
+
+  <!-- QUESTION 8 -->
+  <section class="question" id="q8">
+    <div class="question-heading">
+      <div class="q-number">08</div>
+      <h2>Probabilities involving negative z-values</h2>
+    </div>
+    <p>Use the symmetry of the standard normal distribution to calculate the following probabilities.</p>
+
+    <div class="subpart">
+      <label>(a) Find P(Z &lt; −0.85).</label>
+      <input class="answer-input" data-answer="0.1977" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(b) Find P(Z &lt; −1.28).</label>
+      <input class="answer-input" data-answer="0.1003" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(c) Find P(Z &gt; −1.65).</label>
+      <input class="answer-input" data-answer="0.9505" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(d) What property allows us to use the table for positive z-values when working with negative z-values?</label>
+      <select class="answer-select" data-answer="symmetry">
+        <option value="">Choose your answer</option>
+        <option value="symmetry">Symmetry about the mean</option>
+        <option value="skewness">Positive skewness</option>
+        <option value="variance">The variance being equal to 1</option>
+      </select>
+      <div class="field-feedback"></div>
+    </div>
+
+    <div class="question-actions">
+      <button class="btn btn-primary" onclick="checkQuestion(8)">Check answers</button>
+      <button class="btn btn-secondary" onclick="showSolution(8)">Show worked solution</button>
+    </div>
+    <div class="question-result" id="result8"></div>
+    <div class="solution" id="solution8">
+      <h3>Worked solution</h3>
+      <p>By symmetry, P(Z &lt; −a) = P(Z &gt; a).</p>
+      <p>(a) P(Z &lt; −0.85) = 1 − 0.8023 = <strong>0.1977</strong>.</p>
+      <p>(b) P(Z &lt; −1.28) = 1 − 0.8997 = <strong>0.1003</strong>.</p>
+      <p>(c) P(Z &gt; −1.65) = P(Z &lt; 1.65) = <strong>0.9505</strong>.</p>
+      <p>The standard normal curve is symmetrical about zero.</p>
+    </div>
+  </section>
+
+  <!-- QUESTION 9 -->
+  <section class="question" id="q9">
+    <div class="question-heading">
+      <div class="q-number">09</div>
+      <h2>Probabilities between two z-values</h2>
+    </div>
+    <p>Find each probability using the difference between the two cumulative probabilities. Give your answers to four decimal places.</p>
+
+    <div class="subpart">
+      <label>(a) Find P(0.5 &lt; Z &lt; 1.5).</label>
+      <input class="answer-input" data-answer="0.2417" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(b) Find P(−1.2 &lt; Z &lt; 0).</label>
+      <input class="answer-input" data-answer="0.3849" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(c) Find P(−1 &lt; Z &lt; 1).</label>
+      <input class="answer-input" data-answer="0.6826" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(d) Find P(−1.5 &lt; Z &lt; 0.75).</label>
+      <input class="answer-input" data-answer="0.7066" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+
+    <div class="question-actions">
+      <button class="btn btn-primary" onclick="checkQuestion(9)">Check answers</button>
+      <button class="btn btn-secondary" onclick="showSolution(9)">Show worked solution</button>
+    </div>
+    <div class="question-result" id="result9"></div>
+    <div class="solution" id="solution9">
+      <h3>Worked solution</h3>
+      <p>(a) Φ(1.5) − Φ(0.5) = 0.9332 − 0.6915 = <strong>0.2417</strong>.</p>
+      <p>(b) 0.5000 − Φ(−1.2) = 0.5000 − 0.1151 = <strong>0.3849</strong>.</p>
+      <p>(c) Φ(1) − Φ(−1) = 0.8413 − 0.1587 = <strong>0.6826</strong>.</p>
+      <p>(d) Φ(0.75) − Φ(−1.5) = 0.7734 − 0.0668 = <strong>0.7066</strong>.</p>
+      <p>For an interval, subtract the cumulative probability at the lower boundary from the cumulative probability at the upper boundary.</p>
+    </div>
+  </section>
+
+  <!-- QUESTION 10 -->
+  <section class="question" id="q10">
+    <div class="question-heading">
+      <div class="q-number">10</div>
+      <h2>Applying the standard normal distribution</h2>
+    </div>
+    <p>A variable X follows X ~ N(170, 8²).</p>
+
+    <div class="subpart">
+      <label>(a) Find the standardised value (z-score) when X = 182.</label>
+      <input class="answer-input" data-answer="1.5" data-type="number" placeholder="Enter the z-score">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(b) Find P(X &lt; 182).</label>
+      <input class="answer-input" data-answer="0.9332" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(c) Find P(X &gt; 158).</label>
+      <input class="answer-input" data-answer="0.9332" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(d) Find P(162 &lt; X &lt; 178).</label>
+      <input class="answer-input" data-answer="0.6826" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+
+    <div class="question-actions">
+      <button class="btn btn-primary" onclick="checkQuestion(10)">Check answers</button>
+      <button class="btn btn-secondary" onclick="showSolution(10)">Show worked solution</button>
+    </div>
+    <div class="question-result" id="result10"></div>
+    <div class="solution" id="solution10">
+      <h3>Worked solution</h3>
+      <p>Standardise using z = (x − μ) / σ.</p>
+      <p>(a) z = (182 − 170) / 8 = <strong>1.5</strong>.</p>
+      <p>(b) P(X &lt; 182) = P(Z &lt; 1.5) = <strong>0.9332</strong>.</p>
+      <p>(c) For X = 158, z = (158 − 170) / 8 = −1.5.</p>
+      <p>P(X &gt; 158) = P(Z &gt; −1.5) = <strong>0.9332</strong>.</p>
+      <p>(d) The standardised boundaries are −1 and 1.</p>
+      <p>P(−1 &lt; Z &lt; 1) = 0.8413 − 0.1587 = <strong>0.6826</strong>.</p>
+    </div>
+  </section>
+
+  <!-- QUESTION 11 -->
+  <section class="question" id="q11">
+    <div class="question-heading">
+      <div class="q-number">11</div>
+      <h2>Finding an unknown value</h2>
+    </div>
+    <p>The examination scores of a group of students are normally distributed with mean 72 and standard deviation 6. A student scored higher than 97.72% of the students.</p>
+
+    <div class="subpart">
+      <label>(a) What is the cumulative probability corresponding to this score?</label>
+      <input class="answer-input" data-answer="0.9772" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(b) Use the normal distribution table to find the corresponding z-value.</label>
+      <input class="answer-input" data-answer="2" data-type="number" placeholder="Enter the z-value">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(c) Find the student's examination score.</label>
+      <input class="answer-input" data-answer="84" data-type="number" placeholder="Enter the score">
+      <div class="field-feedback"></div>
+    </div>
+
+    <div class="question-actions">
+      <button class="btn btn-primary" onclick="checkQuestion(11)">Check answers</button>
+      <button class="btn btn-secondary" onclick="showSolution(11)">Show worked solution</button>
+    </div>
+    <div class="question-result" id="result11"></div>
+    <div class="solution" id="solution11">
+      <h3>Worked solution</h3>
+      <p>(a) The cumulative probability is 97.72% = <strong>0.9772</strong>.</p>
+      <p>(b) From the table, Φ(2.00) = 0.9772, so z = <strong>2</strong>.</p>
+      <p>(c) Using x = μ + zσ:</p>
+      <p>x = 72 + 2(6) = <strong>84</strong>.</p>
+      <p>The student's score is 84.</p>
+    </div>
+  </section>
+
+  <!-- QUESTION 12 -->
+  <section class="question" id="q12">
+    <div class="question-heading">
+      <div class="q-number">12</div>
+      <h2>A real-life normal distribution problem</h2>
+    </div>
+    <p>The marks in an examination are normally distributed with mean 60 and standard deviation 10. A distinction is awarded to students who score more than 75. There are 800 students in total.</p>
+
+    <div class="subpart">
+      <label>(a) Find the z-score corresponding to a mark of 75.</label>
+      <input class="answer-input" data-answer="1.5" data-type="number" placeholder="Enter the z-score">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(b) Find the probability that a randomly selected student receives a distinction.</label>
+      <input class="answer-input" data-answer="0.0668" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(c) Find the probability that a student scores between 50 and 75.</label>
+      <input class="answer-input" data-answer="0.7745" data-type="number" placeholder="Enter the probability">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(d) Estimate the number of students who receive a distinction. Give your answer to the nearest whole student.</label>
+      <input class="answer-input" data-answer="53" data-type="number" placeholder="Enter the estimated number">
+      <div class="field-feedback"></div>
+    </div>
+    <div class="subpart">
+      <label>(e) Why is this number an estimate rather than an exact count?</label>
+      <select class="answer-select" data-answer="probability">
+        <option value="">Choose your answer</option>
+        <option value="probability">The probability gives an expected proportion, not the exact number of students</option>
+        <option value="mean">The mean changes for every student</option>
+        <option value="table">The normal distribution table gives percentages only</option>
+      </select>
+      <div class="field-feedback"></div>
+    </div>
+
+    <div class="question-actions">
+      <button class="btn btn-primary" onclick="checkQuestion(12)">Check answers</button>
+      <button class="btn btn-secondary" onclick="showSolution(12)">Show worked solution</button>
+    </div>
+    <div class="question-result" id="result12"></div>
+    <div class="solution" id="solution12">
+      <h3>Worked solution</h3>
+      <p>(a) z = (75 − 60) / 10 = <strong>1.5</strong>.</p>
+      <p>(b) P(X &gt; 75) = P(Z &gt; 1.5).</p>
+      <p>= 1 − 0.9332 = <strong>0.0668</strong>.</p>
+      <p>(c) Standardise the lower boundary:</p>
+      <p>z = (50 − 60) / 10 = −1.</p>
+      <p>P(50 &lt; X &lt; 75) = P(−1 &lt; Z &lt; 1.5).</p>
+      <p>= 0.9332 − 0.1587 = <strong>0.7745</strong>.</p>
+      <p>(d) Estimated number = 800 × 0.0668 = 53.44.</p>
+      <p>To the nearest whole student, this is <strong>53 students</strong>.</p>
+      <p>(e) The probability gives an expected proportion of students. The actual number in a particular group may differ.</p>
+    </div>
+  </section>
+
+  <section class="final-card" id="completionCard">
+    <h2>Practice completed!</h2>
+    <p>You have correctly answered all 12 questions. Excellent work in mastering normal distribution probabilities.</p>
+    <p><strong>12 / 12 questions completed</strong></p>
+  </section>
 
 </main>
 
 <footer>
-<div>
-<div class="logo" style="color:white">Edu<span>Nova</span></div>
-<div class="footer-tagline">Mathematics made clear.</div>
-</div>
-<div class="footer-center">
-<a href="terms.html">Terms of Use</a>
-<a href="privacy.html">Privacy Policy</a>
-</div>
-<div class="footer-right">
-© 2026 EduNova. All rights reserved.
-</div>
+  <div class="footer-inner">
+    <div><strong style="color:white;font-size:16px;">Edu<span style="color:#20B7A8;">Nova</span></strong></div>
+    <div class="footer-links">
+      <a href="terms.html">Terms of Use</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+    <div>© 2026 EduNova. All rights reserved.</div>
+  </div>
 </footer>
 
 <script>
-/* ---------------------------------------
-   QUESTION SOLUTION REVEAL
---------------------------------------- */
-
 const completedQuestions = new Set();
 
-function reveal(number){
-  const solution = document.getElementById("solution"+number);
-  const status = document.getElementById("status"+number);
+function parseNumber(value) {
+  return Number(value.trim().replace(",", "."));
+}
 
-  solution.classList.add("open");
-  status.classList.add("show");
+function checkField(field) {
+  const feedback = field.parentElement.querySelector(".field-feedback");
+  const raw = field.value.trim();
 
-  if(!completedQuestions.has(number)){
+  field.classList.remove("correct", "wrong");
+  feedback.className = "field-feedback";
+  feedback.textContent = "";
+
+  if (raw === "") {
+    feedback.textContent = "This field must be completed.";
+    feedback.classList.add("empty");
+    field.classList.add("wrong");
+    return "empty";
+  }
+
+  const expected = field.dataset.answer;
+  let correct = false;
+
+  if (field.dataset.type === "number") {
+    const entered = parseNumber(raw);
+    const target = Number(expected);
+    const tolerance = Number(field.dataset.tolerance || 0.00005);
+
+    correct = Number.isFinite(entered) &&
+              Math.abs(entered - target) <= tolerance;
+  } else {
+    correct = raw === expected;
+  }
+
+  if (correct) {
+    field.classList.add("correct");
+    feedback.textContent = "✓ Correct!";
+    feedback.classList.add("correct");
+    return "correct";
+  }
+
+  field.classList.add("wrong");
+  feedback.textContent = "✗ Wrong answer. Try again.";
+  feedback.classList.add("wrong");
+  return "wrong";
+}
+
+function checkQuestion(number) {
+  const question = document.getElementById("q" + number);
+  const fields = question.querySelectorAll(".answer-input, .answer-select");
+  const result = document.getElementById("result" + number);
+
+  let emptyCount = 0;
+  let wrongCount = 0;
+
+  fields.forEach(field => {
+    const status = checkField(field);
+    if (status === "empty") emptyCount++;
+    if (status === "wrong") wrongCount++;
+  });
+
+  if (emptyCount > 0) {
+    result.className = "question-result incomplete";
+    result.textContent = "Please complete all fields. " + emptyCount +
+      " field(s) still need an answer.";
+    completedQuestions.delete(number);
+  } else if (wrongCount > 0) {
+    result.className = "question-result error";
+    result.textContent = "Some answers are incorrect. Review the marked fields and try again.";
+    completedQuestions.delete(number);
+  } else {
+    result.className = "question-result success";
+    result.textContent = "✓ Excellent! All answers in this question are correct.";
     completedQuestions.add(number);
-    updateProgress();
   }
 
-  if(window.MathJax){
-    MathJax.typesetPromise([solution]).catch(()=>{});
-  }
+  updateProgress();
 }
 
-function clearWork(number){
-  const card = document.getElementById("q"+number);
-  const field = card.querySelector("textarea");
-  if(field) field.value="";
+function showSolution(number) {
+  const solution = document.getElementById("solution" + number);
+  solution.classList.toggle("show");
 }
 
-function updateProgress(){
+function updateProgress() {
   const count = completedQuestions.size;
+  const percentage = (count / 12) * 100;
+
   document.getElementById("progressText").textContent =
-    count+" / 12 completed";
+    count + " / 12 completed";
 
   document.getElementById("progressFill").style.width =
-    (count/12*100)+"%";
+    percentage + "%";
 
-  if(count===12){
-    document.getElementById("completion").classList.add("show");
-    document.getElementById("completion").scrollIntoView({
+  if (count === 12) {
+    document.getElementById("completionCard").classList.add("show");
+    document.getElementById("completionCard").scrollIntoView({
       behavior:"smooth",
       block:"center"
     });
-    createDots();
+  } else {
+    document.getElementById("completionCard").classList.remove("show");
   }
 }
-
-/* ---------------------------------------
-   COMPLETION ANIMATION
---------------------------------------- */
-
-function createDots(){
-  const container=document.getElementById("dots");
-  if(container.dataset.created)return;
-  container.dataset.created="true";
-
-  for(let i=0;i<32;i++){
-    const dot=document.createElement("span");
-    dot.className="dot";
-    dot.style.left=Math.random()*100+"%";
-    dot.style.bottom=Math.random()*30+"px";
-    dot.style.animationDelay=Math.random()*3+"s";
-    dot.style.animationDuration=(2+Math.random()*3)+"s";
-    container.appendChild(dot);
-  }
-}
-
-/* ---------------------------------------
-   COMPLETION
---------------------------------------- */
-
-function finishPractice(){
-  document.getElementById("completionMessage").textContent =
-    "Practice session completed!";
-
-  document.getElementById("backLesson").classList.add("show");
-  document.getElementById("backLesson").scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-  });
-
-  try{
-    localStorage.setItem(
-      "edunova_normal_distribution_lesson_02_practice",
-      "completed"
-    );
-  }catch(e){}
-}
-
-/* ---------------------------------------
-   RESTORE COMPLETION
---------------------------------------- */
-
-document.addEventListener("DOMContentLoaded",()=>{
-  try{
-    if(localStorage.getItem(
-      "edunova_normal_distribution_lesson_02_practice"
-    )==="completed"){
-      document.getElementById("backLesson").classList.add("show");
-      document.getElementById("completionMessage").textContent =
-        "This practice session was previously completed.";
-    }
-  }catch(e){}
-});
 </script>
-
-<script src="premium-access.js"></script>
 
 </body>
 </html>
