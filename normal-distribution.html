@@ -230,11 +230,8 @@ async function loadNormalDistributionProgress(){
 const {data,error} = await supabaseClient
   .from("lesson_progress")
   .select("topic_number")
-    const {data,error} = await supabaseClient
-      .from("lesson_progress")
-      .select("topic_number")
-      .eq("user_id",session.user.id)
-      .eq("chapter","Normal Distribution");
+  .eq("user_id",session.user.id)
+  .eq("chapter","Normal Distribution");
     if(error) throw error;
 
     const completed = new Set((data || []).map(row => Number(row.topic_number)));
