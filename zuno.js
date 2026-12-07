@@ -219,8 +219,8 @@ function renderAnnouncement(announcement) {
     newspaper.querySelector(".zuno-preview-label").textContent =
         template.label;
 
-    newspaper.querySelector(".zuno-paper-mini-title").textContent =
-    "Something new has happened!";
+  newspaper.querySelector(".zuno-paper-mini-title").textContent =
+    announcement.title;
    
     // Official newspaper
     newspaper.querySelector(".zuno-paper-article-category").textContent =
@@ -271,6 +271,113 @@ function renderAnnouncement(announcement) {
 
 // Make the renderer available for future announcements
 window.setZunoAnnouncement = renderAnnouncement;
+   
+// ==========================================
+// LOAD THE LATEST UNREAD EDUNOVA ANNOUNCEMENT
+// ==========================================
+
+window.loadZunoNotifications = async function () {
+    const client = window.supabaseClient;
+
+    if (!client) {
+        console.error("Zuno: Supabase client is unavailable.");
+        return;
+    }
+
+    try {
+        const {
+            data: { user },
+            error: authError
+        } = await client.auth.getUser();
+
+        if (authError || !user) {
+            console.warn("Zuno: No authenticated student found.");
+            return;
+        }
+
+        // Fetch published announcements.
+        const {
+            data: announcements,
+            error: announcementError
+        } = await client
+            .from("notifications")
+            .select("id, title, message, category, created_at, published_at")
+            .eq("is_published", true)
+            .order("published_at", {
+                ascending: false,
+                nullsFirst: false
+            })
+            .order("created_at", {
+                ascending: false
+            })
+            .limit(30);
+
+        if (announcementError) throw announcementError;
+
+        if (!announcements || announcements.length === 0) {
+            return;
+        }
+
+        // Find which announcements this student has already read.
+        const announcementIds = announcements.map(item => item.id);
+
+        const {
+            data: readRecords,
+            error: readError
+        } = await client
+            .from("notification_reads")
+            .select("notification_id")
+            .eq("student_id", user.id)
+            .in("notification_id", announcementIds);
+
+        if (readError) throw readError;
+
+        const readIds = new Set(
+            (readRecords || []).map(item => item.notification_id)
+        );
+
+        const unread = announcements.filter(
+            item => !readIds.has(item.id)
+        );
+
+        if (unread.length === 0) {
+            console.log("Zuno: No unread announcements.");
+            return;
+        }
+
+        const latest = unread[0];
+
+        const categoryTypes = {
+            feature: "feature",
+            notice: "notice",
+            achievement: "achievement",
+            update: "update",
+            event: "event"
+        };
+
+        const type = categoryTypes[
+            (latest.category || "").toLowerCase()
+        ] || "update";
+
+        // Keep the selected announcement for the next stage.
+        window.currentZunoNotification = latest;
+
+        showAnnouncement({
+            id: latest.id,
+            title: latest.title,
+            subtitle: "",
+            content: latest.message,
+            type: type,
+            issue: "EDUNOVA NEWS"
+        });
+
+        console.log("Zuno: Unread announcement loaded.");
+
+    } catch (error) {
+        console.error("Zuno notification loading failed:", error);
+    }
+};
+
 
    // Zuno's first welcome message
 const welcomeBubble1 = document.createElement("div");
