@@ -2358,46 +2358,43 @@ async function checkSession() {
         const elapsed = Date.now() - loadingStartedAt;
         const remaining = Math.max(0, 1500 - elapsed);
 
-        setTimeout(() => {
-            hideLoading();
+        setTimeout(async () => {
 
-            /* Zuno's introduction remains one-time. */
+    hideLoading();
 
-            if (
-                typeof window.welcomeZuno === "function" &&
-                student &&
-                student.zuno_intro_seen !== true
-            ) {
-                (async () => {
-                    try {
-                        await window.welcomeZuno();
+    if (!student || !session) return;
 
-                        const {
-                            error: introError
-                        } = await supabaseClient
-                            .from("students")
-                            .update({
-                                zuno_intro_seen: true
-                            })
-                            .eq("id", session.user.id);
+    // Preserve Zuno's one-time introduction.
+    if (
+        typeof window.welcomeZuno === "function" &&
+        student.zuno_intro_seen !== true
+    ) {
+        try {
+            await window.welcomeZuno();
 
-                        if (introError) {
-                            console.error(
-                                "Could not save Zuno's introduction status:",
-                                introError
-                            );
-                        }
+            const { error: introError } = await supabaseClient
+                .from("students")
+                .update({ zuno_intro_seen: true })
+                .eq("id", session.user.id);
 
-                    } catch (introError) {
-                        console.error(
-                            "Zuno's introduction failed:",
-                            introError
-                        );
-                    }
-                })();
+            if (introError) {
+                console.error(
+                    "Could not save Zuno's introduction status:",
+                    introError
+                );
             }
 
-        }, remaining);
+        } catch (error) {
+            console.error("Zuno introduction failed:", error);
+        }
+    }
+
+    // Check for unread announcements after the introduction.
+    if (typeof window.loadZunoNotifications === "function") {
+        await window.loadZunoNotifications();
+    }
+
+}, remaining);
     }
 }
 
