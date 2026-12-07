@@ -450,6 +450,8 @@ const paperClose = newspaper.querySelector(".zuno-paper-close");
 
 paperClose.addEventListener("click", () => {
 
+   console.log("ZUNO CLOSE BUTTON CLICKED");
+
     // Mark the current announcement as read.
     void markCurrentZunoNotificationAsRead();
 
