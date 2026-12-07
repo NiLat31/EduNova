@@ -403,46 +403,90 @@ const paperPreview = newspaper.querySelector(".zuno-paper-preview");
 paperPreview.addEventListener("click", () => {
     newspaper.classList.add("zuno-news-expanded");
 });
+   
+
+// Mark the current announcement as read in Supabase
+async function markCurrentZunoNotificationAsRead() {
+    const client = window.supabaseClient;
+    const notification = window.currentZunoNotification;
+
+    if (!client || !notification?.id) {
+        console.warn("Zuno: No current notification to mark as read.");
+        return;
+    }
+
+    try {
+        const {
+            data: { user },
+            error: authError
+        } = await client.auth.getUser();
+
+        if (authError) throw authError;
+        if (!user) throw new Error("No authenticated user.");
+
+        const { error } = await client
+            .from("notification_reads")
+            .insert({
+                student_id: user.id,
+                notification_id: notification.id
+            });
+
+        // A duplicate record means this announcement was already read.
+        if (error && error.code !== "23505") {
+            throw error;
+        }
+
+        console.log("Zuno: Announcement marked as read.");
+
+    } catch (error) {
+        console.error("Zuno: Could not mark announcement as read:", error);
+    }
+}
 
 // Close the newspaper and let Zuno say goodbye
 const paperClose = newspaper.querySelector(".zuno-paper-close");
 
 
+
 paperClose.addEventListener("click", () => {
 
-    // Close the newspaper
+    // Mark the current announcement as read.
+    void markCurrentZunoNotificationAsRead();
+
+    // Close the newspaper.
     newspaper.classList.remove("zuno-news-expanded");
     newspaper.classList.remove("zuno-news-visible");
 
-    // Prepare Zuno's farewell
+    // Prepare Zuno's farewell.
     welcomeBubble1.textContent = "See you next time! 👋";
     welcomeBubble1.style.zIndex = "10002";
     welcomeBubble1.style.display = "block";
 
-    // Keep Zuno visible during the farewell
+    // Keep Zuno visible during the farewell.
     robot.classList.add("zuno-visible");
 
-    // Show the message
+    // Show the message.
     welcomeBubble1.classList.add("zuno-welcome-visible");
 
     // Celebrate!
     animate("celebrating");
     launchConfetti();
 
-    // Give the farewell enough time
+    // Give the farewell enough time.
     setTimeout(() => {
         welcomeBubble1.classList.remove("zuno-welcome-visible");
 
         robot.classList.remove("zuno-visible");
         animate("sleeping");
 
-        // Restore the original greeting
+        // Restore the original greeting.
         welcomeBubble1.textContent = "Hi! I'm Zuno! 👋";
         welcomeBubble1.style.display = "";
         welcomeBubble1.style.zIndex = "";
     }, 4000);
 
 });
+
 
 
     const scene = robot.querySelector(".zuno-scene");
