@@ -2737,14 +2737,12 @@ async function checkSession() {
             const metadata =
                 session.user.user_metadata || {};
 
-            const username =
-                metadata.username ||
-                metadata.full_name ||
-                metadata.name ||
-                metadata.given_name ||
-                session.user.email?.split("@")[0] ||
-                "Student";
-
+           const username =
+    metadata.username ||
+    metadata.full_name ||
+    metadata.name ||
+    metadata.given_name ||
+    "Student";
             const detectedCountry =
                 metadata.detected_country ||
                 await detectCountry();
