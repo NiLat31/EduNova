@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="stylesheet" href="assets/css/content-protection.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071B20">
@@ -334,7 +335,7 @@ html:not(.premium-access-granted) body{visibility:hidden}
   </div>
 </header>
 
-<main id="lesson-content">
+<main id="lesson-content" class="protected-content">
 <section class="section reveal">
   <div class="section-kicker">01 / Before we begin</div>
   <h2>Prerequisite Knowledge: Understanding Probability</h2>
@@ -725,51 +726,9 @@ async function completeLesson(){
 document.getElementById("completeButton").addEventListener("click",completeLesson);
 checkSessionAndProgress();
 </script>
+
 <script src="premium-access.js"></script>
-
-<script>
-/* =====================================
-   EDUNOVA CONTENT PROTECTION
-===================================== */
-
-(function () {
-    const protectedArea = document.getElementById("lesson-content");
-
-    if (!protectedArea) return;
-
-    function isEditable(element) {
-        return element instanceof Element &&
-            !!element.closest(
-                'input, textarea, select, [contenteditable="true"]'
-            );
-    }
-
-    ["copy", "cut"].forEach(eventName => {
-        protectedArea.addEventListener(eventName, event => {
-            if (isEditable(event.target)) return;
-            event.preventDefault();
-        });
-    });
-
-    protectedArea.addEventListener("contextmenu", event => {
-        if (isEditable(event.target)) return;
-        if (event.target.closest("a, button")) return;
-        event.preventDefault();
-    });
-
-    protectedArea.addEventListener("keydown", event => {
-        if (isEditable(event.target)) return;
-
-        const key = event.key.toLowerCase();
-        const modifier = event.ctrlKey || event.metaKey;
-
-        if (modifier && (key === "c" || key === "x")) {
-            event.preventDefault();
-        }
-    });
-
-})();
-</script>
+<script src="assets/js/content-protection.js"></script>
 
 </body>
 </html>
