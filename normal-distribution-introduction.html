@@ -290,6 +290,28 @@ html:not(.premium-access-granted) body{visibility:hidden}
     font-size:10px;
   }
 }
+  
+/* =====================================
+   EDUNOVA CONTENT PROTECTION
+===================================== */
+
+#lesson-content,
+#lesson-content * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* Preserve interaction with form fields */
+#lesson-content input,
+#lesson-content textarea,
+#lesson-content select,
+#lesson-content [contenteditable="true"] {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+    -webkit-touch-callout: default;
+}
+
 </style>
 </head>
 
@@ -704,5 +726,59 @@ document.getElementById("completeButton").addEventListener("click",completeLesso
 checkSessionAndProgress();
 </script>
 <script src="premium-access.js"></script>
+  
+<script>
+/* =====================================
+   EDUNOVA CONTENT PROTECTION
+===================================== */
+
+(function () {
+    const protectedArea = document.getElementById("lesson-content");
+
+    if (!protectedArea) return;
+
+    function isEditable(element) {
+        return !!element.closest(
+            'input, textarea, select, [contenteditable="true"]'
+        );
+    }
+
+    // Block copying and cutting from protected content.
+    ["copy", "cut"].forEach(eventName => {
+        protectedArea.addEventListener(eventName, event => {
+            if (isEditable(event.target)) return;
+
+            event.preventDefault();
+        });
+    });
+
+    // Block the context menu on ordinary lesson content.
+    protectedArea.addEventListener("contextmenu", event => {
+        if (isEditable(event.target)) return;
+
+        if (event.target.closest("a, button")) return;
+
+        event.preventDefault();
+    });
+
+    // Block common copy and cut keyboard shortcuts.
+    protectedArea.addEventListener("keydown", event => {
+        if (isEditable(event.target)) return;
+
+        const key = event.key.toLowerCase();
+        const modifier = event.ctrlKey || event.metaKey;
+
+        if (modifier && (key === "c" || key === "x")) {
+            event.preventDefault();
+        }
+    });
+
+})();
+</script>
+
+<script src="premium-access.js"></script>
+</body>
+</html>
+
 </body>
 </html>
