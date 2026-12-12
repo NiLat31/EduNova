@@ -726,7 +726,7 @@ document.getElementById("completeButton").addEventListener("click",completeLesso
 checkSessionAndProgress();
 </script>
 <script src="premium-access.js"></script>
-  
+
 <script>
 /* =====================================
    EDUNOVA CONTENT PROTECTION
@@ -738,30 +738,25 @@ checkSessionAndProgress();
     if (!protectedArea) return;
 
     function isEditable(element) {
-        return !!element.closest(
-            'input, textarea, select, [contenteditable="true"]'
-        );
+        return element instanceof Element &&
+            !!element.closest(
+                'input, textarea, select, [contenteditable="true"]'
+            );
     }
 
-    // Block copying and cutting from protected content.
     ["copy", "cut"].forEach(eventName => {
         protectedArea.addEventListener(eventName, event => {
             if (isEditable(event.target)) return;
-
             event.preventDefault();
         });
     });
 
-    // Block the context menu on ordinary lesson content.
     protectedArea.addEventListener("contextmenu", event => {
         if (isEditable(event.target)) return;
-
         if (event.target.closest("a, button")) return;
-
         event.preventDefault();
     });
 
-    // Block common copy and cut keyboard shortcuts.
     protectedArea.addEventListener("keydown", event => {
         if (isEditable(event.target)) return;
 
@@ -775,10 +770,6 @@ checkSessionAndProgress();
 
 })();
 </script>
-
-<script src="premium-access.js"></script>
-</body>
-</html>
 
 </body>
 </html>
