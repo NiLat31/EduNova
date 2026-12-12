@@ -1,47 +1,49 @@
 
 /* =====================================
-   EDUNOVA CONTENT PROTECTION
+   EDUNOVA UNIVERSAL CONTENT PROTECTION
 ===================================== */
 
 (function () {
-    const protectedAreas = document.querySelectorAll(".protected-content");
+    "use strict";
 
-    protectedAreas.forEach(protectedArea => {
+    const protectedArea = document.querySelector("main");
 
-        function isEditable(element) {
-            return element instanceof Element &&
-                !!element.closest(
-                    'input, textarea, select, [contenteditable="true"]'
-                );
-        }
+    if (!protectedArea) return;
 
-        // Discourage copying and cutting
-        ["copy", "cut"].forEach(eventName => {
-            protectedArea.addEventListener(eventName, event => {
-                if (isEditable(event.target)) return;
-                event.preventDefault();
-            });
-        });
+    protectedArea.classList.add("protected-content");
 
-        // Discourage right-clicking on protected content
-        protectedArea.addEventListener("contextmenu", event => {
+    function isEditable(element) {
+        return element instanceof Element &&
+            !!element.closest(
+                'input, textarea, select, [contenteditable="true"]'
+            );
+    }
+
+    // Discourage copying and cutting
+    ["copy", "cut"].forEach(eventName => {
+        protectedArea.addEventListener(eventName, event => {
             if (isEditable(event.target)) return;
-            if (event.target.closest("a, button")) return;
             event.preventDefault();
         });
-
-        // Discourage common copy/cut shortcuts
-        protectedArea.addEventListener("keydown", event => {
-            if (isEditable(event.target)) return;
-
-            const key = event.key.toLowerCase();
-            const modifier = event.ctrlKey || event.metaKey;
-
-            if (modifier && (key === "c" || key === "x")) {
-                event.preventDefault();
-            }
-        });
-
     });
-})();
 
+    // Discourage right-click copying
+    protectedArea.addEventListener("contextmenu", event => {
+        if (isEditable(event.target)) return;
+        if (event.target.closest("a, button")) return;
+        event.preventDefault();
+    });
+
+    // Discourage common copy/cut shortcuts
+    protectedArea.addEventListener("keydown", event => {
+        if (isEditable(event.target)) return;
+
+        const key = event.key.toLowerCase();
+        const modifier = event.ctrlKey || event.metaKey;
+
+        if (modifier && (key === "c" || key === "x")) {
+            event.preventDefault();
+        }
+    });
+
+})();
