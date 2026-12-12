@@ -12,6 +12,21 @@
 
     protectedArea.classList.add("protected-content");
 
+    // Automatically load the shared protection CSS
+    const cssPath = new URL(
+        "../css/content-protection.css",
+        document.currentScript.src
+    ).href;
+
+    if (!document.querySelector(
+        'link[href*="content-protection.css"]'
+    )) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = cssPath;
+        document.head.appendChild(link);
+    }
+
     function isEditable(element) {
         return element instanceof Element &&
             !!element.closest(
@@ -34,7 +49,7 @@
         event.preventDefault();
     });
 
-    // Discourage common copy/cut shortcuts
+    // Discourage common copy shortcuts
     protectedArea.addEventListener("keydown", event => {
         if (isEditable(event.target)) return;
 
