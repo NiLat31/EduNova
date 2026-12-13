@@ -83,60 +83,71 @@ nav ul li a:hover {
     color: #ff3333;
 }
 
+
 /* =========================================
-   HERO
+   EDUNOVA | ANIMATED MATHEMATICAL HERO
+   INTEGRATION TOPIC 05
 ========================================= */
 
 .hero {
-    min-height: 455px;
-    background:
-        radial-gradient(
-            circle at 85% 50%,
-            rgba(224,0,0,0.16),
-            transparent 35%
-        ),
-        linear-gradient(125deg, #080808 0%, #151515 100%);
-    color: white;
+    min-height: 510px;
+    position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
     padding: 75px 8%;
-    position: relative;
-    overflow: hidden;
+    color: #fff;
+    background:
+        radial-gradient(
+            ellipse at 78% 48%,
+            rgba(224, 0, 0, 0.19),
+            transparent 38%
+        ),
+        linear-gradient(120deg, #080808, #171313 75%, #100909);
 }
 
+/* Ambient animated background */
 .hero::before {
     content: "";
     position: absolute;
-    width: 420px;
-    height: 420px;
-    border: 1px solid rgba(224,0,0,0.17);
+    width: 520px;
+    height: 520px;
+    right: 2%;
+    top: -5%;
+    border: 1px solid rgba(255,255,255,0.055);
     border-radius: 50%;
-    right: -110px;
-    top: 30px;
+    animation: heroOrbit 28s linear infinite;
 }
 
 .hero::after {
     content: "";
     position: absolute;
-    width: 300px;
-    height: 300px;
-    border: 1px solid rgba(224,0,0,0.12);
+    width: 390px;
+    height: 390px;
+    right: 8%;
+    top: 8%;
+    border: 1px solid rgba(224,0,0,0.13);
     border-radius: 50%;
-    right: -50px;
-    top: 90px;
+    animation: heroOrbit 20s linear infinite reverse;
 }
 
+@keyframes heroOrbit {
+    to { transform: rotate(360deg); }
+}
+
+/* Text */
 .hero-content {
-    max-width: 850px;
+    width: 55%;
+    max-width: 680px;
     position: relative;
-    z-index: 2;
-    animation: heroReveal 0.9s ease both;
+    z-index: 3;
+    animation: heroReveal 1s ease both;
 }
 
 @keyframes heroReveal {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(24px);
     }
     to {
         opacity: 1;
@@ -145,41 +156,283 @@ nav ul li a:hover {
 }
 
 .eyebrow {
-    color: #ff3333;
-    font-size: 13px;
+    color: #ff4545;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 2.5px;
+    letter-spacing: 2.7px;
     text-transform: uppercase;
     margin-bottom: 22px;
 }
 
 .hero h1 {
     font-family: "Playfair Display", serif;
-    font-size: clamp(44px, 6vw, 76px);
-    line-height: 1.08;
+    font-size: clamp(43px, 5.3vw, 70px);
+    line-height: 1.1;
     font-weight: 600;
-    margin-bottom: 25px;
+    margin-bottom: 23px;
     letter-spacing: -1px;
 }
 
 .hero p {
-    max-width: 720px;
-    font-size: 18px;
+    max-width: 590px;
+    font-size: 16px;
     color: #c9c9c9;
-    line-height: 1.85;
+    line-height: 1.9;
+}
+
+/* Mathematical animation panel */
+.hero-visual {
+    position: absolute;
+    z-index: 2;
+    width: 390px;
+    height: 330px;
+    right: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: visualAppear 1.3s ease both;
+}
+
+@keyframes visualAppear {
+    from {
+        opacity: 0;
+        transform: translate(20px, -45%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(0, -50%);
+    }
+}
+
+.math-orbit {
+    position: absolute;
+    width: 285px;
+    height: 285px;
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 50%;
+    animation: orbitPulse 5s ease-in-out infinite;
+}
+
+.math-orbit::before,
+.math-orbit::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff4545;
+    box-shadow: 0 0 16px rgba(255, 35, 35, 0.9);
+}
+
+.math-orbit::before {
+    top: 30px;
+    left: 43px;
+}
+
+.math-orbit::after {
+    bottom: 35px;
+    right: 30px;
+}
+
+@keyframes orbitPulse {
+    0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.55;
+    }
+    50% {
+        transform: scale(1.04);
+        opacity: 1;
+    }
+}
+
+.math-panel {
+    position: relative;
+    z-index: 2;
+    width: 320px;
+    padding: 27px 25px;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 19px;
+    background: rgba(24, 19, 19, 0.82);
+    backdrop-filter: blur(15px);
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.4),
+        0 0 45px rgba(224,0,0,0.09);
+    animation: panelFloat 5s ease-in-out infinite;
+}
+
+@keyframes panelFloat {
+    0%, 100% { margin-top: 0; }
+    50% { margin-top: -13px; }
+}
+
+.math-panel-label {
+    color: #a9a1a1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.math-formula {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    color: #fff;
+    font-family: "Times New Roman", serif;
+    font-size: 29px;
+    white-space: nowrap;
+}
+
+.math-fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.35;
+}
+
+.math-numerator {
+    color: #ff6262;
+    padding: 0 12px 7px;
+    border-bottom: 1px solid rgba(255,255,255,0.65);
+    animation: numeratorGlow 3s ease-in-out infinite;
+}
+
+.math-denominator {
+    color: #fff;
+    padding-top: 6px;
+}
+
+@keyframes numeratorGlow {
+    0%, 100% {
+        text-shadow: 0 0 0 transparent;
+    }
+    50% {
+        text-shadow: 0 0 17px rgba(255, 65, 65, 0.8);
+    }
+}
+
+.math-arrow {
+    color: #ff5555;
+    font-size: 25px;
+    animation: arrowMove 2s ease-in-out infinite;
+}
+
+@keyframes arrowMove {
+    0%, 100% { transform: translateX(0); opacity: 0.65; }
+    50% { transform: translateX(6px); opacity: 1; }
+}
+
+.math-result {
+    margin-top: 23px;
+    padding: 14px 10px;
+    text-align: center;
+    border-radius: 11px;
+    background: rgba(224,0,0,0.10);
+    border: 1px solid rgba(255,65,65,0.17);
+    color: #ff7777;
+    font-family: "Times New Roman", serif;
+    font-size: 25px;
+    animation: resultGlow 4s ease-in-out infinite;
+}
+
+@keyframes resultGlow {
+    0%, 100% { box-shadow: 0 0 0 rgba(224,0,0,0); }
+    50% { box-shadow: 0 0 22px rgba(224,0,0,0.13); }
+}
+
+.math-caption {
+    margin-top: 15px;
+    text-align: center;
+    color: #a9a1a1;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
 }
 
 .hero-decoration {
-    position: absolute;
-    right: 7%;
-    bottom: -25px;
-    font-family: "Times New Roman", serif;
-    font-size: clamp(120px, 18vw, 245px);
-    color: rgba(255,255,255,0.035);
-    font-style: italic;
-    user-select: none;
-    z-index: 1;
+    display: none;
 }
+
+/* Mobile */
+@media (max-width: 850px) {
+    .hero {
+        min-height: 760px;
+        padding: 65px 7% 45px;
+        display: block;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 650px;
+    }
+
+    .hero-visual {
+        position: relative;
+        width: 100%;
+        max-width: 390px;
+        height: 310px;
+        right: auto;
+        top: auto;
+        margin: 25px auto 0;
+        transform: none;
+        animation: none;
+    }
+
+    .math-orbit {
+        width: 250px;
+        height: 250px;
+    }
+
+    .math-panel {
+        width: min(320px, 90%);
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        min-height: 720px;
+        padding-top: 52px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .hero-visual {
+        height: 275px;
+    }
+
+    .math-panel {
+        padding: 23px 17px;
+    }
+
+    .math-formula {
+        font-size: 25px;
+    }
+
+    .math-result {
+        font-size: 22px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .hero *,
+    .hero::before,
+    .hero::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
 
 /* =========================================
    MAIN CONTENT
@@ -557,49 +810,145 @@ p {
     box-shadow: none;
 }
 
+
 /* =========================================
-   PRACTICE SECTION
+   EDUNOVA PREMIUM PRACTICE CARD
 ========================================= */
 
 .practice-section {
+    position: relative;
+    overflow: hidden;
+    max-width: 900px;
+    margin: 85px auto;
+    padding: 65px 35px;
     text-align: center;
-    padding: 65px 25px;
-    border-top: 1px solid #e9e3e3;
-    border-bottom: 1px solid #e9e3e3;
-    background: linear-gradient(
-        180deg,
-        transparent,
-        rgba(224,0,0,0.025)
-    );
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(224, 0, 0, 0.09),
+            transparent 38%
+        ),
+        linear-gradient(145deg, #ffffff, #fffafa);
+    border: 1px solid rgba(224, 0, 0, 0.13);
+    border-radius: 22px;
+    box-shadow:
+        0 18px 55px rgba(30, 10, 10, 0.07),
+        0 3px 12px rgba(224, 0, 0, 0.035);
+}
+
+/* Decorative background circle */
+.practice-section::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    top: -135px;
+    right: -75px;
+    border-radius: 50%;
+    background: rgba(224, 0, 0, 0.045);
+    pointer-events: none;
+}
+
+.practice-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    margin: auto;
+}
+
+.practice-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 15px;
+    margin-bottom: 22px;
+    border-radius: 50px;
+    background: rgba(224, 0, 0, 0.07);
+    color: #c90000;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.practice-label::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e00000;
+    box-shadow: 0 0 9px rgba(224, 0, 0, 0.4);
+}
+
+.practice-section h2 {
+    margin: 0 0 16px;
+    color: #171717;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 4vw, 39px);
+    font-weight: 700;
+    letter-spacing: -0.7px;
 }
 
 .practice-section p {
-    max-width: 650px;
-    margin: 0 auto 30px;
-    color: #666;
+    max-width: 540px;
+    margin: 0 auto 32px;
+    color: #686868;
+    font-size: 15px;
+    line-height: 1.9;
 }
 
 .practice-button {
-    display: inline-block;
-    background: linear-gradient(135deg, #ed0000, #bd0000);
-    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-width: 185px;
+    padding: 16px 29px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ed1717, #b90000);
+    color: #ffffff;
     text-decoration: none;
-    padding: 16px 36px;
-    border-radius: 7px;
+    font-size: 14px;
     font-weight: 700;
-    font-size: 15px;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 9px 22px rgba(224, 0, 0, 0.2);
     transition:
         transform 0.3s ease,
         box-shadow 0.3s ease,
         background 0.3s ease;
-    box-shadow: 0 7px 18px rgba(224,0,0,0.18);
+}
+
+.practice-button::after {
+    content: "→";
+    font-size: 19px;
+    transition: transform 0.3s ease;
 }
 
 .practice-button:hover {
-    background: linear-gradient(135deg, #ff2020, #d00000);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 25px rgba(224,0,0,0.25);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(224, 0, 0, 0.27);
+    background: linear-gradient(135deg, #ff2929, #c90000);
+}
+
+.practice-button:hover::after {
+    transform: translateX(5px);
+}
+
+@media (max-width: 600px) {
+    .practice-section {
+        margin: 55px 15px;
+        padding: 48px 22px;
+        border-radius: 17px;
+    }
+
+    .practice-section p {
+        font-size: 14px;
+    }
+
+    .practice-button {
+        width: 100%;
+        max-width: 260px;
+    }
 }
 
 /* =========================================
@@ -1065,37 +1414,81 @@ html:not(.premium-access-granted) body {
     </nav>
 
 
-    <!-- ================================
-         HERO
-    ================================= -->
+  
+<!-- ================================
+     ANIMATED MATHEMATICAL HERO
+================================= -->
 
-    <section class="hero">
+<section class="hero">
 
-        <div class="hero-content">
+    <div class="hero-content">
 
-            <div class="eyebrow">
-                Integration • Topic 05
+        <div class="eyebrow">
+            Integration • Topic 05
+        </div>
+
+        <h1>
+            Integrating<br>
+            f′(x) / f(x)
+        </h1>
+
+        <p>
+            Learn how to recognize when the numerator is the derivative
+            of the denominator, or a constant multiple of it, and use
+            this pattern to integrate functions involving natural
+            logarithms.
+        </p>
+
+    </div>
+
+    <!-- Animated mathematical visual -->
+
+    <div class="hero-visual" aria-hidden="true">
+
+        <div class="math-orbit"></div>
+
+        <div class="math-panel">
+
+            <div class="math-panel-label">
+                The integration pattern
             </div>
 
-            <h1>
-                Integrating<br>
-                f′(x) / f(x)
-            </h1>
+            <div class="math-formula">
 
-            <p>
-                Learn how to recognize when the numerator is the derivative
-                of the denominator, or a constant multiple of it, and use
-                this pattern to integrate functions involving natural
-                logarithms.
-            </p>
+                <span>∫</span>
+
+                <span class="math-fraction">
+
+                    <span class="math-numerator">
+                        f′(x)
+                    </span>
+
+                    <span class="math-denominator">
+                        f(x)
+                    </span>
+
+                </span>
+
+                <span>dx</span>
+
+                <span class="math-arrow">→</span>
+
+            </div>
+
+            <div class="math-result">
+                ln|f(x)| + C
+            </div>
+
+            <div class="math-caption">
+                Derivative of a function over itself
+            </div>
 
         </div>
 
-        <div class="hero-decoration">
-            f′/f
-        </div>
+    </div>
 
-    </section>
+</section>
+
 
 
     <main>
@@ -2153,26 +2546,39 @@ html:not(.premium-access-granted) body {
              PRACTICE
         ================================= -->
 
-        <section class="practice-section">
+      
+<!-- ================================
+     PREMIUM PRACTICE CARD
+================================= -->
 
-            <h2>
-                Ready to Practice?
-            </h2>
+<section class="practice-section">
 
-            <p>
-                Now test whether you can recognize the pattern, spot missing
-                constants, and avoid the traps.
-            </p>
+    <div class="practice-inner">
 
+        <span class="practice-label">
+            Put It Into Practice
+        </span>
 
-            <a
-                href="integration-fprime-over-f-questions.html"
-                class="practice-button"
-            >
-                Questions
-            </a>
+        <h2>
+            Ready to Test Your Understanding?
+        </h2>
 
-        </section>
+        <p>
+            You've explored the method. Now put your understanding
+            to the test with carefully designed questions that
+            challenge your recognition of patterns and constants.
+        </p>
+
+        <a
+            href="integration-fprime-over-f-questions.html"
+            class="practice-button"
+        >
+            Start Practising
+        </a>
+
+    </div>
+
+</section>
 
 
         <!-- ================================
