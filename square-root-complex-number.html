@@ -1,445 +1,3501 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#e52b20">
-<title>EduNova | Square Roots of Complex Numbers</title>
-<meta name="description" content="Learn how to find the square roots of complex numbers through clear explanations, worked examples and interactive practice.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<script>
-window.MathJax = {
-  tex: {inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']]},
-  svg: {fontCache: 'global'}
-};
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--red:#e52b20;--red-dark:#b91f18;--red-soft:#fff0ee;--ink:#191919;--muted:#62666d;--paper:#f7f7f8;--line:#e7e7eb;--green:#198754;--blue:#287da0;--purple:#7553a6;--shadow:0 16px 45px rgba(24,24,27,.08)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;font-size:17px;line-height:1.68}button,input{font:inherit}button{cursor:pointer}.topbar{position:sticky;top:0;z-index:20;background:#101114;backdrop-filter:blur(14px);border-bottom:1px solid #292a2e}.nav{max-width:1180px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{
-  display:inline-block;
-  background:transparent;
-  border-radius:0;
-  padding:0;
-  font:700 1.55rem "Playfair Display",serif;
-  color:#fff;
-  text-decoration:none;
-  letter-spacing:.1px;
-  line-height:1.2;
-}.brand-dark{color:#111}.brand-accent{color:#B85C38}.brand small{display:block;font:500 10px "DM Sans",sans-serif;color:#777;letter-spacing:1.5px;text-transform:uppercase;margin-top:1px}.navlinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.navlinks a{font-size:14px;color:#eee;text-decoration:none;font-weight:700}.navlinks a:hover{color:#B85C38}
-.nav-right{
-  display:flex;
-  align-items:center;
-  gap:14px;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recognize Integrals | EduNova</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+
+    <style>
+
+    /* Hide premium content until access is verified */
+    html:not(.premium-access-granted) body {
+        visibility: hidden;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+
+   body {
+    font-family: "DM Sans", sans-serif;
+    background: #f4f4f5;
+    color: #171717;
+    line-height: 1.8;
+    overflow-x: hidden;
 }
 
-.chapter-card{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:9px 15px;
-  min-width:230px;
-  border:1px solid rgba(167,139,250,.35);
-  border-radius:14px;
-  background:linear-gradient(135deg,#211936,#30234b);
-  color:#fff;
-  text-decoration:none;
-  transition:transform .2s ease,border-color .2s ease,background .2s ease;
+html {
+    scroll-behavior: smooth;
 }
 
-.chapter-card:hover{
-  transform:translateY(-2px);
-  border-color:#b69af5;
-  background:linear-gradient(135deg,#30234b,#403060);
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        nav {
+    height: 78px;
+    background: rgba(17, 17, 17, 0.96);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
-.chapter-card-icon{
-  width:43px;
-  height:43px;
-  flex-shrink:0;
-  display:grid;
-  place-items:center;
-  border-radius:11px;
-  background:rgba(167,139,250,.16);
-  color:#c4b5fd;
-  font:700 25px "Playfair Display",serif;
+
+        .logo {
+            font-family: "Playfair Display", serif;
+            font-size: 28px;
+            color: white;
+            text-decoration: none;
+        }
+
+
+        .logo span {
+            color: #e00000;
+        }
+
+
+        .back-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+
+        .back-link:hover {
+            color: #e00000;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            background: #111;
+            color: white;
+            padding: 85px 7%;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        .hero-content {
+            max-width: 1100px;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+
+        .hero small {
+            color: #e00000;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+
+        .hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(42px, 6vw, 68px);
+            line-height: 1.1;
+            margin: 15px 0 20px;
+        }
+
+
+        .hero p {
+            color: #ccc;
+            max-width: 720px;
+            font-size: 18px;
+        }
+
+
+        /* =========================
+           HERO DECORATION
+        ========================= */
+
+       .hero-decoration {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 440px;
+    height: 340px;
+    pointer-events: none;
+    z-index: 1;
 }
 
-.chapter-card-text{
-  display:flex;
-  flex-direction:column;
-  line-height:1.35;
+.scanner-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 125px;
+    height: 125px;
+    border: 1px solid rgba(229, 43, 32, 0.5);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, rgba(229,43,32,0.2), rgba(229,43,32,0.03) 70%);
+    box-shadow: 0 0 35px rgba(229,43,32,0.18), inset 0 0 25px rgba(229,43,32,0.12);
+    animation: corePulse 3s ease-in-out infinite;
 }
 
-.chapter-card-label{
-  color:#c4b5fd;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:1.2px;
+.scanner-core span {
+    color: #ff5148;
+    font-family: "Playfair Display", serif;
+    font-size: 76px;
+    line-height: 1;
+    text-shadow: 0 0 25px rgba(229,43,32,0.65);
 }
 
-.chapter-card-title{
-  color:#fff;
-  font-size:13px;
-  font-weight:800;
+.scanner-ring {
+    position: absolute;
+    inset: -17px;
+    border: 1px solid rgba(229,43,32,0.22);
+    border-radius: 50%;
+    animation: ringRotate 12s linear infinite;
 }
 
-.chapter-card-arrow{
-  margin-left:auto;
-  color:#c4b5fd;
-  font-size:20px;
+.scanner-ring::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff5148;
+    box-shadow: 0 0 14px #ff5148;
 }
 
-@media(max-width:560px){
-  .chapter-card{
-    min-width:0;
-    padding:7px;
-    gap:8px;
-  }
-  .chapter-card-icon{
-    width:36px;
-    height:36px;
-    font-size:21px;
-  }
-  .chapter-card-label{font-size:8px}
-  .chapter-card-title{font-size:11px}
-  .nav-right{gap:8px}
+.function-card {
+    position: absolute;
+    padding: 13px 19px;
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 13px;
+    background: rgba(255,255,255,0.055);
+    color: #e8e8e8;
+    font-size: 17px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.16);
+    animation: cardFloat 4s ease-in-out infinite;
 }
-.nav-progress{height:3px;background:#f3d8d5}.nav-progress span{display:block;height:100%;width:0;background:var(--red);transition:width .3s}.wrap{max-width:1120px;margin:auto;padding:0 24px}.hero{position:relative;overflow:hidden;background:#101114;color:white;padding:78px 0 72px}.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.11);border-radius:50%;width:430px;height:430px;right:-90px;top:-210px;animation:orbit 24s linear infinite}.hero:after{width:300px;height:300px;right:-25px;top:-145px;animation-direction:reverse;border-color:rgba(229,43,32,.4)}@keyframes orbit{to{transform:rotate(360deg)}}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:44px;position:relative;z-index:1}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:#B85C38}.hero h1{font:700 clamp(38px,5.4vw,64px)/1.08 "Playfair Display",serif;margin:14px 0 18px;max-width:680px}.hero p{color:#d5d5d8;max-width:630px;font-size:18px;margin:0 0 27px}.hero-meta{display:flex;gap:10px;flex-wrap:wrap}.pill{border:1px solid #424349;color:#eee;border-radius:99px;padding:7px 13px;font-size:13px}.hero-art{min-height:280px;display:grid;place-items:center;position:relative}.complex-orbit{width:min(100%,350px);aspect-ratio:1;border:1px solid rgba(255,255,255,.2);border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle,rgba(229,43,32,.16),transparent 65%)}.complex-orbit:before,.complex-orbit:after{content:"";position:absolute;background:rgba(255,255,255,.35)}.complex-orbit:before{height:1px;width:90%;left:5%;top:50%}.complex-orbit:after{width:1px;height:90%;top:5%;left:50%}.orbit-ring{position:absolute;inset:17%;border:1px dashed rgba(255,255,255,.3);border-radius:50%;animation:orbit 18s linear infinite}.orbit-point{position:absolute;width:15px;height:15px;border-radius:50%;background:#ff756a;box-shadow:0 0 25px #ff756a;top:18%;left:70%;animation:float 3s ease-in-out infinite}.orbit-point.two{width:11px;height:11px;background:#fff;box-shadow:0 0 18px #fff;top:70%;left:22%;animation-delay:1s}@keyframes float{50%{transform:translateY(-13px)}}.hero-equation{position:relative;z-index:2;font:700 clamp(30px,4vw,48px) "Playfair Display",serif;color:#fff;text-shadow:0 4px 22px rgba(229,43,32,.3)}.hero-equation em{color:#B85C38;font-style:normal}.btn{border:0;border-radius:12px;padding:12px 19px;font-weight:800;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(229,43,32,.2)}.btn-primary:hover{background:var(--red-dark)}.btn-light{background:#fff;color:#222}.btn-outline{background:#fff;border:1px solid var(--line);color:#333}.btn-small{padding:9px 13px;font-size:14px}.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:34px;padding-top:42px;padding-bottom:90px}.sidebar{position:sticky;top:88px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 22px rgba(0,0,0,.03)}.side-title{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#888;font-weight:800;margin:0 0 12px}.side-link{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:2px 0;border-radius:9px;color:#555;text-decoration:none;font-size:14px;font-weight:700}.side-link:hover,.side-link.active{background:var(--red-soft);color:#B85C38}.side-num{width:23px;height:23px;border-radius:7px;background:#f0f0f2;display:grid;place-items:center;font-size:11px}.side-link.active .side-num{background:var(--red);color:white}.side-note{margin-top:20px;padding:13px;background:#fff8f1;border-radius:12px;font-size:13px;color:#76522f}.content{min-width:0}.section{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,38px);margin-bottom:25px;box-shadow:0 5px 22px rgba(0,0,0,.025)}.section-kicker{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#B85C38}h2{font:700 clamp(27px,3vw,36px)/1.2 "Playfair Display",serif;margin:8px 0 14px}h3{font-size:20px;margin:24px 0 9px}p{margin:10px 0 15px}.lead{font-size:18px;color:#45474d}.mathbox{background:#fbf7f6;border:1px solid #f1d8d4;border-left:4px solid var(--red);border-radius:13px;padding:17px 20px;margin:18px 0;overflow-x:auto;text-align:center;font-size:19px}.callout{padding:16px 18px;border-radius:13px;background:#eef7fa;border:1px solid #d5eaf0;margin:17px 0}.callout strong{color:#21677e}.callout.good{background:#eff8f2;border-color:#d4eadb}.callout.warn{background:#fff8eb;border-color:#f1e0b9}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mini-card{background:#fafafa;border:1px solid var(--line);border-radius:14px;padding:18px}.mini-card h3{margin:0 0 7px;font-size:17px}.step-list{counter-reset:steps;display:grid;gap:12px;margin:20px 0}.step{counter-increment:steps;display:grid;grid-template-columns:36px 1fr;gap:13px;align-items:start}.step:before{content:counter(steps);width:32px;height:32px;border-radius:10px;background:var(--red-soft);color:#B85C38;display:grid;place-items:center;font-weight:800}.step p{margin:2px 0}.worked{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:18px}.worked-head{background:#191a1e;color:white;padding:14px 18px;font-weight:800;display:flex;justify-content:space-between;gap:12px}.worked-body{padding:19px}.solution-step{padding:12px 14px;border-bottom:1px solid #eee}.solution-step:last-child{border:0}.solution-step b{color:#B85C38}.solution-step .math{overflow-x:auto;padding:4px 0;text-align:center;font-size:18px}.reveal{display:none}.reveal.show{display:block;animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.interactive-panel{background:#18191d;color:white;border-radius:16px;padding:21px;margin:18px 0}.interactive-panel p{color:#d5d5d8}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}.practice-level{border:1px solid var(--line);border-radius:16px;margin:15px 0;overflow:hidden}.level-head{padding:15px 18px;background:#fafafa;display:flex;justify-content:space-between;align-items:center;gap:12px}.level-head strong{font-size:17px}.level-tag{font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:5px 9px;border-radius:30px;background:#f1eeee;color:#555}.question{padding:20px;border-top:1px solid var(--line)}.question p{font-weight:700}.answer-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:13px 0}.answer-row label{font-size:14px;color:#555;font-weight:700}.answer-row input{width:100px;padding:10px 11px;border:1px solid #d7d7dc;border-radius:9px;background:#fff}.feedback{min-height:26px;font-size:14px;font-weight:700;margin:7px 0}.feedback.correct{color:var(--green)}.feedback.incorrect{color:#B85C38}.solution-toggle{background:none;border:0;color:var(--blue);font-weight:800;padding:8px 0}.solution-box{display:none;background:#f7fafb;border-radius:12px;padding:15px;margin-top:10px}.solution-box.show{display:block}.solution-box p{font-weight:400}.choice-list{display:grid;gap:9px;margin:14px 0}.choice{border:1px solid #ddd;border-radius:10px;padding:11px 13px;text-align:left;background:white;color:#333}.choice.selected{border-color:var(--red);background:var(--red-soft)}.choice.correct-choice{border-color:var(--green);background:#eff8f2}.progress-wrap{background:#eee;border-radius:20px;height:9px;overflow:hidden;margin:13px 0}.progress-fill{height:100%;width:0;background:var(--red);transition:width .4s}.progress-text{font-size:13px;color:var(--muted);font-weight:700}.congrats{display:none;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#17181c,#2b2020);color:#fff;border-radius:20px;padding:45px 24px;margin-top:24px}.congrats.show{display:block;animation:fade .5s ease}.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti i{position:absolute;top:-20px;width:8px;height:14px;background:var(--c);left:var(--x);animation:fall var(--d) linear infinite;animation-delay:var(--delay);transform:rotate(20deg)}@keyframes fall{to{transform:translateY(390px) rotate(600deg);opacity:.1}}.congrats h2{font-size:38px;color:#fff}.congrats p{color:#ddd;max-width:550px;margin:12px auto 22px}.trophy{font-size:48px;display:inline-block;animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px) rotate(5deg)}}footer{background:#111216;color:#ddd;padding:28px 24px}.footer-inner{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer-brand{font:800 25px "Playfair Display",serif;color:#fff}.footer-brand span{color:#B85C38}.footer-tag{font-size:12px;color:#aaa}.footer-links{display:flex;gap:18px}.footer-links a{color:#ddd;text-decoration:none;font-size:13px}.footer-copy{font-size:12px;color:#aaa}.toast{position:fixed;bottom:20px;right:20px;background:#191a1e;color:white;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:50;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:none}.small{font-size:14px;color:var(--muted)}.divider{height:1px;background:var(--line);margin:23px 0}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;display:flex;gap:5px;overflow-x:auto;white-space:nowrap;padding:10px}.side-title,.side-note{display:none}.side-link{flex:0 0 auto}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:230px}.complex-orbit{width:240px}.navlinks{gap:10px}.navlinks a{font-size:12px}}
-@media(max-width:560px){body{font-size:16px}.wrap{padding:0 17px}.nav{padding:10px 16px}.brand{font-size:23px}.navlinks a:nth-child(2),.navlinks a:nth-child(3){display:none}.hero{padding:53px 0}.hero p{font-size:16px}.section{padding:21px 17px;border-radius:15px}.two-col{grid-template-columns:1fr}.mathbox{font-size:17px;padding:14px 10px}.layout{padding-top:22px}.answer-row input{width:82px}.footer-inner{justify-content:center;text-align:center}.footer-links{justify-content:center;width:100%}}
-</style>
+
+.card-one {
+    top: 12px;
+    left: 5px;
+}
+
+.card-two {
+    top: 25px;
+    right: 0;
+    animation-delay: 0.7s;
+}
+
+.card-three {
+    bottom: 22px;
+    left: 0;
+    animation-delay: 1.4s;
+}
+
+.card-four {
+    bottom: 12px;
+    right: 0;
+    animation-delay: 2.1s;
+}
+
+.scanner-beam {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(229,43,32,0.1), #ff5148, rgba(229,43,32,0.1), transparent);
+    box-shadow: 0 0 15px rgba(229,43,32,0.65);
+    transform: translateY(-50%);
+    animation: beamScan 4s ease-in-out infinite;
+}
+
+@keyframes corePulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.07); }
+}
+
+@keyframes ringRotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes beamScan {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 1; }
+}
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 75px 30px;
+        }
+
+
+        section {
+            margin-bottom: 75px;
+        }
+
+
+        h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+
+        h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+
+        p {
+            margin-bottom: 18px;
+        }
+
+
+        /* =========================
+           KEEP IN MIND
+        ========================= */
+
+        .keep-box {
+            background: white;
+            border-left: 5px solid #e00000;
+            padding: 25px 28px;
+            margin: 30px 0;
+        }
+
+
+        .keep-box strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+
+
+        /* =========================
+           FORMULA BOX
+        ========================= */
+
+        .formula-box {
+            background: #111;
+            color: white;
+            padding: 32px;
+            margin: 30px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+
+
+        .formula-box math {
+            font-size: 28px;
+        }
+
+
+        .formula-label {
+            color: #aaa;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+
+        /* =========================
+           EXAMPLE
+        ========================= */
+
+        .example {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 32px;
+            margin: 30px 0;
+        }
+
+
+        .example-title {
+            color: #e00000;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+
+        .step {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+
+        .step:last-child {
+            border-bottom: none;
+        }
+
+
+        .step math {
+            font-size: 24px;
+        }
+
+
+        /* =========================
+           IMPORTANT BOX
+        ========================= */
+
+        .important-box {
+            background: #111;
+            color: white;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+
+        .important-box strong {
+            color: #e00000;
+        }
+
+
+        /* =========================
+           TRIG CYCLE
+        ========================= */
+
+        .cycle-card {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 45px 30px;
+            margin-top: 35px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+
+        .cycle-card h3 {
+            margin-bottom: 10px;
+        }
+
+
+        .cycle-intro {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #555;
+        }
+
+
+        .mode-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px 0 15px;
+            flex-wrap: wrap;
+        }
+
+
+        .mode-button {
+            background: white;
+            border: 2px solid #111;
+            color: #111;
+
+            padding: 13px 25px;
+
+            font-family: "DM Sans", sans-serif;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+        }
+
+
+        .mode-button:hover {
+            background: #111;
+            color: white;
+        }
+
+
+        .mode-button.active {
+            background: #e00000;
+            border-color: #e00000;
+            color: white;
+        }
+
+
+        .direction-text {
+            color: #e00000;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+
+        .cycle-wrapper {
+            position: relative;
+
+            width: 580px;
+            height: 580px;
+
+            max-width: 100%;
+
+            margin: 0 auto;
+        }
+
+
+        .cycle-ring {
+            position: absolute;
+
+            width: 350px;
+            height: 350px;
+
+            left: 50%;
+            top: 50%;
+
+            transform: translate(-50%, -50%);
+
+            border: 3px solid #111;
+            border-radius: 50%;
+        }
+
+
+        /* =========================
+           FUNCTION NODES
+        ========================= */
+
+        .function-node {
+            position: absolute;
+
+            width: 125px;
+            height: 125px;
+
+            border-radius: 50%;
+
+            background: white;
+            border: 3px solid #111;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            cursor: pointer;
+
+            z-index: 5;
+
+            transition: 0.25s;
+        }
+
+
+        .function-node:hover {
+            background: #111;
+            color: white;
+        }
+
+
+        .function-node.active {
+            background: #e00000;
+            border-color: #e00000;
+            color: white;
+        }
+
+
+        .function-node math {
+            font-size: 25px;
+        }
+
+
+        .sin-node {
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+        }
+
+
+        .cos-node {
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+
+        .minus-sin-node {
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+        }
+
+
+        .minus-cos-node {
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+
+        .sin-node:hover,
+        .sin-node.active {
+            transform: translateX(-50%) scale(1.08);
+        }
+
+
+        .cos-node:hover,
+        .cos-node.active {
+            transform: translateY(-50%) scale(1.08);
+        }
+
+
+        .minus-sin-node:hover,
+        .minus-sin-node.active {
+            transform: translateX(-50%) scale(1.08);
+        }
+
+
+        .minus-cos-node:hover,
+        .minus-cos-node.active {
+            transform: translateY(-50%) scale(1.08);
+        }
+
+
+        /* =========================
+           CENTRE
+        ========================= */
+
+        .cycle-centre {
+            position: absolute;
+
+            width: 130px;
+            height: 130px;
+
+            left: 50%;
+            top: 50%;
+
+            transform: translate(-50%, -50%);
+
+            background: #111;
+            color: white;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+
+            z-index: 4;
+        }
+
+
+        .cycle-centre small {
+            color: #aaa;
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+
+        .cycle-centre strong {
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           DIRECTION ARROWS
+        ========================= */
+
+        .arrow {
+            position: absolute;
+
+            width: 55px;
+            height: 55px;
+
+            color: #e00000;
+
+            z-index: 2;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 34px;
+            font-weight: 700;
+
+            transition: 0.3s;
+        }
+
+
+        .arrow-top-right {
+            left: 62%;
+            top: 22%;
+            transform: rotate(45deg);
+        }
+
+
+        .arrow-bottom-right {
+            right: 22%;
+            top: 61%;
+            transform: rotate(45deg);
+        }
+
+
+        .arrow-bottom-left {
+            left: 30%;
+            bottom: 21%;
+            transform: rotate(45deg);
+        }
+
+
+        .arrow-top-left {
+            left: 21%;
+            top: 36%;
+            transform: rotate(45deg);
+        }
+
+
+        .cycle-wrapper.integration .arrow {
+            transform: rotate(225deg);
+        }
+
+
+        /* =========================
+           CYCLE RESULT
+        ========================= */
+
+        .cycle-result {
+            background: #111;
+            color: white;
+
+            max-width: 620px;
+
+            margin: 20px auto 0;
+
+            padding: 25px;
+
+            min-height: 115px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+
+        .result-label {
+            color: #aaa;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+
+        .cycle-result math {
+            font-size: 28px;
+        }
+
+
+        /* =========================
+           RECOGNITION TABLE
+        ========================= */
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 30px;
+        }
+
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+
+        th {
+            background: #111;
+            color: white;
+            padding: 17px;
+            text-align: left;
+        }
+
+
+        td {
+            padding: 18px;
+            border-bottom: 1px solid #ddd;
+        }
+
+
+        td math {
+            font-size: 21px;
+        }
+
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+
+        /* =========================
+           SUMMARY
+        ========================= */
+
+        .summary-box {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 35px;
+        }
+
+
+        .summary-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+
+        /* =========================
+           PRACTICE
+        ========================= */
+
+        .practice-section {
+            text-align: center;
+
+            background: white;
+            border: 1px solid #ddd;
+
+            padding: 55px 35px;
+
+            margin-top: 20px;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+
+        .practice-section h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+
+        .practice-section p {
+            margin: 0 auto 30px;
+            color: #555;
+            max-width: 650px;
+        }
+
+
+        .practice-button {
+            display: inline-block;
+
+            background: #111;
+            color: white;
+
+            padding: 16px 30px;
+
+            font-weight: 700;
+            letter-spacing: 0.5px;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+        }
+
+
+        .practice-button:hover {
+            background: #e00000;
+        }
+
+/* =========================================
+   COMPLETION
+========================================= */
+
+.completion-section {
+    position: relative;
+    overflow: hidden;
+    background: #111;
+    color: white;
+    padding: 65px 35px;
+    margin-top: 70px;
+    text-align: center;
+}
+
+.completion-content {
+    position: relative;
+    z-index: 2;
+}
+
+.completion-label {
+    color: #e00000;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.completion-section h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.completion-section p {
+    color: #ccc;
+    max-width: 650px;
+    margin: 0 auto 28px;
+    font-size: 17px;
+}
+
+.complete-button {
+    background: #e00000;
+    color: white;
+    border: none;
+    padding: 16px 30px;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.complete-button:hover {
+    background: white;
+    color: #111;
+}
+
+.complete-button:disabled {
+    cursor: default;
+}
+
+.completed-message {
+    display: none;
+}
+
+.completion-section.completed .completion-prompt {
+    display: none;
+}
+
+.completion-section.completed .completed-message {
+    display: block;
+}
+
+.completion-section.completed {
+    background: #111;
+}
+
+
+/* =========================================
+   CELEBRATION STRIPS
+========================================= */
+
+.party-strip {
+    position: absolute;
+    width: 10px;
+    height: 75px;
+    top: -90px;
+    transform: rotate(25deg);
+    opacity: 0;
+}
+
+.party-strip:nth-child(1) {
+    left: 8%;
+    background: #e00000;
+}
+
+.party-strip:nth-child(2) {
+    left: 20%;
+    background: #fff;
+}
+
+.party-strip:nth-child(3) {
+    left: 32%;
+    background: #e00000;
+}
+
+.party-strip:nth-child(4) {
+    left: 44%;
+    background: #fff;
+}
+
+.party-strip:nth-child(5) {
+    left: 56%;
+    background: #e00000;
+}
+
+.party-strip:nth-child(6) {
+    left: 68%;
+    background: #fff;
+}
+
+.party-strip:nth-child(7) {
+    left: 80%;
+    background: #e00000;
+}
+
+.party-strip:nth-child(8) {
+    left: 92%;
+    background: #fff;
+}
+
+.completion-section.completed .party-strip {
+    animation: celebrationDrop 1.2s ease-out forwards;
+}
+
+.completion-section.completed .party-strip:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.completion-section.completed .party-strip:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.completion-section.completed .party-strip:nth-child(3) {
+    animation-delay: 0.19s;
+}
+
+.completion-section.completed .party-strip:nth-child(4) {
+    animation-delay: 0.26s;
+}
+
+.completion-section.completed .party-strip:nth-child(5) {
+    animation-delay: 0.33s;
+}
+
+.completion-section.completed .party-strip:nth-child(6) {
+    animation-delay: 0.40s;
+}
+
+.completion-section.completed .party-strip:nth-child(7) {
+    animation-delay: 0.47s;
+}
+
+.completion-section.completed .party-strip:nth-child(8) {
+    animation-delay: 0.54s;
+}
+
+@keyframes celebrationDrop {
+
+    0% {
+        top: -90px;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 110%;
+        opacity: 0;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .completion-section.completed .party-strip {
+        animation: none;
+    }
+
+}
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #111;
+            color: white;
+
+            padding: 45px 7%;
+
+            text-align: center;
+        }
+
+
+        footer .logo {
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+
+        footer p {
+            color: #aaa;
+            margin: 0;
+        }
+
+
+        /* =========================
+           INLINE MATH
+        ========================= */
+
+        .inline-math {
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+
+
+        .inline-math math {
+            font-size: 1em;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 650px) {
+
+            .hero {
+                padding: 65px 7%;
+            }
+
+
+           .hero-decoration {
+    right: -150px;
+    width: 340px;
+    height: 280px;
+    opacity: 0.35;
+    transform: translateY(-50%) scale(0.85);
+    transform-origin: center right;
+}
+
+            main {
+                padding: 55px 20px;
+            }
+
+
+            h2 {
+                font-size: 32px;
+            }
+
+
+            .cycle-wrapper {
+                width: 450px;
+                height: 450px;
+                transform: scale(0.78);
+                transform-origin: top center;
+                margin-bottom: -100px;
+            }
+
+
+            .cycle-ring {
+                width: 300px;
+                height: 300px;
+            }
+
+
+            .function-node {
+                width: 105px;
+                height: 105px;
+            }
+
+
+            .cycle-centre {
+                width: 110px;
+                height: 110px;
+            }
+
+        }
+
+    </style>
+
 </head>
+
+
 <body>
-<header class="topbar">
-  <div class="nav">
-    <a class="brand" href="dashboard.html">Edu<span class="brand-accent">Nova</span></a>
-    <div class="nav-right">
- <a href="complex-numbers.html" class="chapter-card" aria-label="Return to Complex Numbers chapter">
-  <span class="chapter-card-icon">ℂ</span>
-  <span class="chapter-card-text">
-    <span class="chapter-card-label">BACK TO CHAPTER</span>
-    <span class="chapter-card-title">Complex Numbers</span>
-  </span>
-  <span class="chapter-card-arrow" aria-hidden="true">←</span>
-</a>
-  <button class="logout-btn" onclick="logout()">Log out</button>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <a href="dashboard.html" class="logo">
+        Edu<span>Nova</span>
+    </a>
+
+    <a href="integration.html" class="back-link">
+        ← Integration
+    </a>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<header class="hero">
+
+    <div class="hero-content">
+
+        <small>Integration • Lesson 2</small>
+
+        <h1>Recognize Integrals</h1>
+
+        <p>
+            Learn how to recognize common functions and choose
+            the correct integration rule before doing any calculations.
+        </p>
+
+    </div>
+
+
+    <!-- HERO DECORATION -->
+
+<div class="hero-decoration">
+
+    <div class="scanner-core">
+        <div class="scanner-ring"></div>
+        <span>∫</span>
+    </div>
+
+    <div class="function-card card-one">eˣ</div>
+    <div class="function-card card-two">sin x</div>
+    <div class="function-card card-three">1/x</div>
+    <div class="function-card card-four">(ax + b)ⁿ</div>
+
+    <div class="scanner-beam"></div>
+
 </div>
-  </div>
-  <div class="nav-progress"><span id="readingProgress"></span></div>
+
 </header>
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow">Chapter 07 · Complex Numbers · Topic 03</div>
-      <h1>Square Roots of <span style="color:#B85C38">Complex Numbers</span></h1>
-      <p>A complex number can have square roots too. Learn how to find them, understand why they come in pairs, and check your answers with confidence.</p>
-      <div class="hero-meta"><span class="pill">Clear explanations</span><span class="pill">Guided examples</span><span class="pill">Interactive practice</span></div>
-      <div style="margin-top:27px"><a class="btn btn-primary" href="#lesson">Start learning <span aria-hidden="true">↓</span></a></div>
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main>
+
+
+<!-- =========================
+     INTRODUCTION
+========================= -->
+
+<section>
+
+    <h2>Introduction</h2>
+
+    <p>
+        Before integrating a function, it is important to recognize
+        what type of function you are looking at.
+    </p>
+
+    <p>
+        Some integrals follow familiar rules. Once you recognize
+        the form of the function, you can apply the correct rule
+        directly.
+    </p>
+
+
+    <div class="keep-box">
+
+        <strong>Keep in mind</strong>
+
+        Recognition comes first.
+        Look at the function carefully before choosing an integration rule.
+
     </div>
-    <div class="hero-art" aria-label="Animated complex number plane illustration">
-      <div class="complex-orbit">
-        <div class="orbit-ring"></div><span class="orbit-point"></span><span class="orbit-point two"></span>
-        <div class="hero-equation">\( \sqrt{z} \) <em> = ?</em></div>
-      </div>
-    </div>
-  </div>
+
 </section>
 
-<div class="wrap layout" id="lesson">
-  <aside class="sidebar">
-    <p class="side-title">On this page</p>
-    <a class="side-link active" href="#idea"><span class="side-num">01</span> The big idea</a>
-    <a class="side-link" href="#method"><span class="side-num">02</span> The method</a>
-    <a class="side-link" href="#example"><span class="side-num">03</span> Worked example</a>
-    <a class="side-link" href="#practice"><span class="side-num">04</span> Practice</a>
-    <div class="side-note">Take your time. Understanding each step matters more than finishing quickly.</div>
-  </aside>
 
-  <main class="content">
-    <section class="section" id="idea">
-      <div class="section-kicker">01 · The big idea</div>
-      <h2>What does a square root mean?</h2>
-      <p class="lead">Finding a square root means answering this question: <strong>which number gives the original number when we multiply it by itself?</strong></p>
-      <p>For example, the square roots of \(25\) are \(5\) and \(-5\), because both numbers produce \(25\) when squared.</p>
-      <div class="mathbox">\[5^2=25 \qquad (-5)^2=25\]</div>
-      <p>The same idea works with complex numbers. If we want the square roots of a complex number \(z\), we look for a complex number that gives \(z\) when squared.</p>
-      <div class="callout good"><strong>Remember:</strong> Unless the number is zero, its two square roots are opposites. If one root is \(u+vi\), the other is \(-u-vi\).</div>
-      <div class="two-col">
-        <div class="mini-card"><h3>One number</h3><div class="mathbox">\[w=u+vi\]</div><p class="small">This is the root we are trying to discover.</p></div>
-        <div class="mini-card"><h3>Square it</h3><div class="mathbox">\[w^2=z\]</div><p class="small">Our answer is correct when squaring it gives the original complex number.</p></div>
-      </div>
-    </section>
+<!-- =========================
+     BASIC RULES
+========================= -->
 
-    <section class="section" id="method">
-      <div class="section-kicker">02 · Build the method</div>
-      <h2>Turn one complex equation into two real equations</h2>
-      <p>Suppose we want to find the square roots of \(a+bi\), where \(a\) and \(b\) are real numbers. We do not know the answer yet, so give its square root a name:</p>
-      <div class="mathbox">\[\sqrt{a+bi}=x+yi\]</div>
-      <p>Here, \(x\) is the real part and \(y\) is the coefficient of the imaginary part. Now square both sides.</p>
-      <div class="mathbox">\[(x+yi)^2=a+bi\]</div>
-      <p>Expand the left side carefully. Remember that \(i^2=-1\).</p>
-      <div class="mathbox">\[\begin{aligned}(x+yi)^2&=x^2+2xyi+y^2i^2\\&=x^2-y^2+2xyi\end{aligned}\]</div>
-      <p>Now compare the real parts with each other, and the imaginary parts with each other.</p>
-      <div class="two-col">
-        <div class="mini-card"><h3>Real parts</h3><div class="mathbox">\[\boxed{x^2-y^2=a}\]</div></div>
-        <div class="mini-card"><h3>Imaginary parts</h3><div class="mathbox">\[\boxed{2xy=b}\]</div></div>
-      </div>
-      <div class="callout"><strong>Why can we compare them?</strong> Two complex numbers are equal only when their real parts match and their imaginary coefficients match. For example, \(3+4i=3+4i\), but \(3+4i\ne3+5i\).</div>
-      <h3>Our solving plan</h3>
-      <div class="step-list">
-        <div class="step"><p><strong>Write the unknown root</strong><br>Let it be \(x+yi\), with \(x,y\in\mathbb R\).</p></div>
-        <div class="step"><p><strong>Square and expand</strong><br>Use \(i^2=-1\) to simplify the expression.</p></div>
-        <div class="step"><p><strong>Compare the two parts</strong><br>Obtain \(x^2-y^2=a\) and \(2xy=b\).</p></div>
-        <div class="step"><p><strong>Solve for \(x\) and \(y\)</strong><br>Use the equations together, then check the result by squaring.</p></div>
-        <div class="step"><p><strong>Give both roots</strong><br>If one root is \(x+yi\), the other is \(-x-yi\).</p></div>
-      </div>
-      <div class="interactive-panel">
-        <strong>Quick check: which pair of equations is correct?</strong>
-        <p>After expanding \((x+yi)^2=a+bi\), choose the correct comparison.</p>
-        <div class="choice-list" id="methodChoices">
-          <button class="choice" data-correct="false">\(x^2+y^2=a,\quad 2xy=b\)</button>
-          <button class="choice" data-correct="true">\(x^2-y^2=a,\quad 2xy=b\)</button>
-          <button class="choice" data-correct="false">\(x^2-y^2=b,\quad 2xy=a\)</button>
-        </div>
-        <div id="methodFeedback" class="feedback" aria-live="polite"></div>
-      </div>
-    </section>
+<section>
 
-    <section class="section" id="example">
-      <div class="section-kicker">03 · Follow a complete solution</div>
-      <h2>Worked example</h2>
-      <p>Find the two square roots of:</p>
-      <div class="mathbox">\[7+24i\]</div>
-      <p>We will build the answer from the two equations rather than guess it.</p>
-      <div class="worked">
-        <div class="worked-head"><span>Solution, step by step</span><span style="color:#ff9a91">Example 01</span></div>
-        <div class="worked-body">
-          <div class="solution-step"><b>Step 1 · Set up the unknown</b><div class="math">Let one square root be \(x+yi\).</div><p>Then \((x+yi)^2=7+24i\).</p></div>
-          <div class="solution-step"><b>Step 2 · Expand</b><div class="math">\[x^2-y^2+2xyi=7+24i\]</div><p>Match the real and imaginary parts:</p><div class="math">\[x^2-y^2=7 \qquad 2xy=24\]</div></div>
-          <div class="solution-step"><b>Step 3 · Simplify the second equation</b><div class="math">\[2xy=24 \quad\Rightarrow\quad xy=12\]</div><p>So \(y=\dfrac{12}{x}\). We can substitute this into the first equation.</p></div>
-          <div class="solution-step"><b>Step 4 · Substitute and solve</b><div class="math">\[x^2-\left(\frac{12}{x}\right)^2=7\]</div><div class="math">\[x^2-\frac{144}{x^2}=7\]</div><p>Multiply every term by \(x^2\):</p><div class="math">\[x^4-144=7x^2\]</div><div class="math">\[x^4-7x^2-144=0\]</div><p>Factorise:</p><div class="math">\[(x^2-16)(x^2+9)=0\]</div><p>Therefore \(x^2=16\) or \(x^2=-9\). Since \(x\) is real, \(x^2=-9\) is impossible. Thus \(x=4\) or \(x=-4\).</p></div>
-          <div class="solution-step"><b>Step 5 · Find the matching value of \(y\)</b><p>Use \(xy=12\).</p><div class="math">If \(x=4\), then \(y=3\).</div><div class="math">If \(x=-4\), then \(y=-3\).</div><p>The two roots are therefore opposites.</p></div>
-          <div class="solution-step"><b>Step 6 · State and verify</b><div class="math">\[\boxed{4+3i\quad\text{and}\quad -4-3i}\]</div><p>Check the first root:</p><div class="math">\[(4+3i)^2=16+24i+9i^2=7+24i\]</div><p>It works. The negative root also works because squaring a negative gives the same result.</p></div>
-        </div>
-      </div>
-      <div class="callout good"><strong>Key lesson:</strong> We did not choose \(x=4\) randomly. The equations led us to \(x^2=16\), and the second equation told us which value of \(y\) belongs with each value of \(x\).</div>
-    </section>
+    <h2>Basic Integration Rules</h2>
 
-    <section class="section" id="practice">
-      <div class="section-kicker">05 · Your turn</div>
-      <h2>Practice makes the method yours</h2>
-      <p class="lead">For Questions 1–6, enter the values of \(x\) and \(y\) for the root written as \(x+yi\) with positive real part. The other root is its negative.</p>
-      <div class="progress-text"><span id="scoreText">0 of 7 activities completed</span></div>
-      <div class="progress-wrap"><div class="progress-fill" id="practiceProgress"></div></div>
+    <p>
+        Start with these important rules.
+    </p>
 
-      <div class="practice-level">
-        <div class="level-head"><strong>Level 1 · Build confidence</strong><span class="level-tag">Foundation</span></div>
-        <div class="question" data-question="1" data-x="2" data-y="-1">
-          <p>1. Find the square roots of \(3-4i\). Enter \(x\) and \(y\) for \(x+yi\).</p>
-          <div class="answer-row"><label for="q1x">x =</label><input id="q1x" type="number" step="any"><label for="q1y">y =</label><input id="q1y" type="number" step="any"><button class="btn btn-primary btn-small check-answer">Check</button></div>
-          <div class="feedback" aria-live="polite"></div><button class="solution-toggle">Show complete solution ▾</button>
-          <div class="solution-box"><p>Let the root be \(x+yi\). Comparing parts gives \(x^2-y^2=3\) and \(2xy=-4\), so \(xy=-2\). The values \(x=2,y=-1\) satisfy both: \(4-1=3\) and \(2(2)(-1)=-4\).</p><div class="mathbox">\[\boxed{2-i\quad\text{and}\quad -2+i}\]</div></div>
-        </div>
-        <div class="question" data-question="2" data-x="4" data-y="-3">
-          <p>2. Find the square roots of \(7-24i\).</p>
-          <div class="answer-row"><label for="q2x">x =</label><input id="q2x" type="number" step="any"><label for="q2y">y =</label><input id="q2y" type="number" step="any"><button class="btn btn-primary btn-small check-answer">Check</button></div>
-          <div class="feedback" aria-live="polite"></div><button class="solution-toggle">Show complete solution ▾</button>
-          <div class="solution-box"><p>The equations are \(x^2-y^2=7\) and \(2xy=-24\). The pair \(x=4,y=-3\) gives \(16-9=7\) and \(2(4)(-3)=-24\).</p><div class="mathbox">\[\boxed{4-3i\quad\text{and}\quad -4+3i}\]</div></div>
-        </div>
-      </div>
 
-      <div class="practice-level">
-        <div class="level-head"><strong>Level 2 · Stretch your skills</strong><span class="level-tag">Intermediate</span></div>
-        <div class="question" data-question="3" data-x="11" data-y="6">
-          <p>3. Find the square roots of \(85+132i\).</p>
-          <div class="answer-row"><label for="q3x">x =</label><input id="q3x" type="number" step="any"><label for="q3y">y =</label><input id="q3y" type="number" step="any"><button class="btn btn-primary btn-small check-answer">Check</button></div>
-          <div class="feedback" aria-live="polite"></div><button class="solution-toggle">Show complete solution ▾</button>
-          <div class="solution-box"><p>We need \(x^2-y^2=85\) and \(2xy=132\), so \(xy=66\). The pair \(11,6\) works: \(121-36=85\) and \(2(11)(6)=132\).</p><div class="mathbox">\[\boxed{11+6i\quad\text{and}\quad -11-6i}\]</div></div>
-        </div>
-        <div class="question" data-question="4" data-x="20" data-y="8">
-          <p>4. Find the square roots of \(336+320i\).</p>
-          <div class="answer-row"><label for="q4x">x =</label><input id="q4x" type="number" step="any"><label for="q4y">y =</label><input id="q4y" type="number" step="any"><button class="btn btn-primary btn-small check-answer">Check</button></div>
-          <div class="feedback" aria-live="polite"></div><button class="solution-toggle">Show complete solution ▾</button>
-          <div class="solution-box"><p>The equations are \(x^2-y^2=336\) and \(2xy=320\), giving \(xy=160\). The pair \(20,8\) works because \(400-64=336\) and \(2(20)(8)=320\).</p><div class="mathbox">\[\boxed{20+8i\quad\text{and}\quad -20-8i}\]</div></div>
-        </div>
-      </div>
+    <!-- x^n -->
 
-      <div class="practice-level">
-        <div class="level-head"><strong>Level 3 · Work backwards</strong><span class="level-tag">Advanced</span></div>
-        <div class="question" data-question="5" data-type="coeff">
-          <p>5. The two square roots of \(55-48i\) are \(a-3i\) and \(b+ci\). Find \(a\), \(b\) and \(c\).</p>
-          <div class="answer-row"><label for="q5a">a =</label><input id="q5a" type="number" step="any"><label for="q5b">b =</label><input id="q5b" type="number" step="any"><label for="q5c">c =</label><input id="q5c" type="number" step="any"><button class="btn btn-primary btn-small check-answer">Check</button></div>
-          <div class="feedback" aria-live="polite"></div><button class="solution-toggle">Show complete solution ▾</button>
-          <div class="solution-box"><p>Square \(a-3i\): \(a^2-9-6ai=55-48i\). Comparing real parts gives \(a^2=64\); comparing imaginary coefficients gives \(-6a=-48\), so \(a=8\). The other square root is the negative: \(-8+3i\). Hence \(b=-8\) and \(c=3\).</p><div class="mathbox">\[\boxed{a=8,\quad b=-8,\quad c=3}\]</div></div>
-        </div>
-      </div>
+    <div class="formula-box">
 
-      <div class="practice-level">
-        <div class="level-head"><strong>Level 4 · Think like a mathematician</strong><span class="level-tag">Reasoning</span></div>
-        <div class="question" data-question="6" data-type="choice">
-          <p>6. A student expands \((x+yi)^2\) and writes \(x^2+y^2+2xyi\). What is the mistake?</p>
-          <div class="choice-list" id="errorChoices">
-            <button class="choice" data-correct="false">The middle term should be \(xyi\).</button>
-            <button class="choice" data-correct="true">They forgot that \(i^2=-1\), so \(y^2i^2=-y^2\).</button>
-            <button class="choice" data-correct="false">The real and imaginary parts should be swapped.</button>
-          </div>
-          <div class="feedback" id="errorFeedback" aria-live="polite"></div>
-          <div class="solution-box" id="errorSolution"><p>The expansion is \(x^2+2xyi+y^2i^2\). Since \(i^2=-1\), it becomes \(x^2-y^2+2xyi\). The student's error is treating \(i^2\) as \(+1\).</p></div>
+        <div class="formula-label">
+            Power Rule
         </div>
-        <div class="question" data-question="7" data-type="choice">
-          <p>7. If \(w\) is a square root of a non-zero complex number \(z\), what is the other square root?</p>
-          <div class="choice-list" id="oppositeChoices">
-            <button class="choice" data-correct="false">The complex conjugate of \(w\), always.</button>
-            <button class="choice" data-correct="true">\(-w\), because \((-w)^2=w^2=z\).</button>
-            <button class="choice" data-correct="false">\(w+i\).</button>
-          </div>
-          <div class="feedback" id="oppositeFeedback" aria-live="polite"></div>
-          <div class="solution-box" id="oppositeSolution"><p>If \(w^2=z\), then \((-w)^2=(-1)^2w^2=w^2=z\). Thus the two roots are \(w\) and \(-w\). A conjugate is not generally the other root.</p></div>
-        </div>
-      </div>
 
-      <div class="callout good"><strong>Self-check tip:</strong> Once you have a proposed root \(x+yi\), square it. If the result is the original complex number, your root is correct. Then include its negative as the second root.</div>
-      <div class="congrats" id="congrats">
-        <div class="confetti" id="confetti"></div>
-        <div class="trophy">✦</div>
-        <h2>You've completed the lesson!</h2>
-        <p>You worked through the idea, the algebra and the reasoning. That's real mathematical progress. Keep practising until the method feels natural.</p>
-        <button class="btn btn-light" id="finishLesson">Mark lesson as complete</button>
-        <p class="small" style="color:#bbb;margin-top:15px">Your next step: revisit any solution you want to strengthen.</p>
-      </div>
-      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px">
-        <span class="small">Chapter 07 · Topic 03</span>
-        <button class="btn btn-primary" id="completePractice">Finish practice</button>
-      </div>
-    </section>
-  </main>
-</div>
+        <math display="block">
+
+            <mrow>
+
+                <mo>∫</mo>
+
+                <msup>
+                    <mi>x</mi>
+                    <mi>n</mi>
+                </msup>
+
+                <mi>dx</mi>
+
+                <mo>=</mo>
+
+                <mfrac>
+
+                    <msup>
+                        <mi>x</mi>
+                        <mrow>
+                            <mi>n</mi>
+                            <mo>+</mo>
+                            <mn>1</mn>
+                        </mrow>
+                    </msup>
+
+                    <mrow>
+                        <mi>n</mi>
+                        <mo>+</mo>
+                        <mn>1</mn>
+                    </mrow>
+
+                </mfrac>
+
+                <mo>+</mo>
+                <mi>C</mi>
+
+            </mrow>
+
+        </math>
+
+        <p style="color:#aaa; margin-top:15px;">
+            where n ≠ −1
+        </p>
+
+    </div>
+
+
+    <!-- constant -->
+
+    <div class="formula-box">
+
+        <div class="formula-label">
+            Constant Rule
+        </div>
+
+        <math display="block">
+
+            <mrow>
+
+                <mo>∫</mo>
+
+                <mi>a</mi>
+
+                <mi>dx</mi>
+
+                <mo>=</mo>
+
+                <mi>a</mi>
+                <mi>x</mi>
+
+                <mo>+</mo>
+
+                <mi>C</mi>
+
+            </mrow>
+
+        </math>
+
+    </div>
+
+
+    <!-- ax+b -->
+
+    <div class="formula-box">
+
+        <div class="formula-label">
+            Linear Function Raised to a Power
+        </div>
+
+        <math display="block">
+
+            <mrow>
+
+                <mo>∫</mo>
+
+                <msup>
+
+                    <mrow>
+
+                        <mo>(</mo>
+
+                        <mi>a</mi>
+                        <mi>x</mi>
+
+                        <mo>+</mo>
+
+                        <mi>b</mi>
+
+                        <mo>)</mo>
+
+                    </mrow>
+
+                    <mi>n</mi>
+
+                </msup>
+
+                <mi>dx</mi>
+
+                <mo>=</mo>
+
+                <mfrac>
+
+                    <msup>
+
+                        <mrow>
+
+                            <mo>(</mo>
+
+                            <mi>a</mi>
+                            <mi>x</mi>
+
+                            <mo>+</mo>
+
+                            <mi>b</mi>
+
+                            <mo>)</mo>
+
+                        </mrow>
+
+                        <mrow>
+
+                            <mi>n</mi>
+
+                            <mo>+</mo>
+
+                            <mn>1</mn>
+
+                        </mrow>
+
+                    </msup>
+
+                    <mrow>
+
+                        <mi>a</mi>
+
+                        <mo>(</mo>
+
+                        <mi>n</mi>
+
+                        <mo>+</mo>
+
+                        <mn>1</mn>
+
+                        <mo>)</mo>
+
+                    </mrow>
+
+                </mfrac>
+
+                <mo>+</mo>
+
+                <mi>C</mi>
+
+            </mrow>
+
+        </math>
+
+        <p style="color:#aaa; margin-top:15px;">
+            where n ≠ −1
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     EXPONENTIAL
+========================= -->
+
+<section>
+
+    <h2>
+        Recognizing
+        <span class="inline-math">
+            <math>
+                <msup>
+                    <mi>e</mi>
+                    <mrow>
+                        <mi>a</mi>
+                        <mi>x</mi>
+                    </mrow>
+                </msup>
+            </math>
+        </span>
+    </h2>
+
+    <p>
+        If the function contains an exponential term of the form
+        <span class="inline-math">
+            <math>
+                <msup>
+                    <mi>e</mi>
+                    <mrow>
+                        <mi>a</mi>
+                        <mi>x</mi>
+                    </mrow>
+                </msup>
+            </math>
+        </span>,
+        use the following rule.
+    </p>
+
+
+    <div class="formula-box">
+
+        <math display="block">
+
+            <mrow>
+
+                <mo>∫</mo>
+
+                <msup>
+                    <mi>e</mi>
+                    <mrow>
+                        <mi>a</mi>
+                        <mi>x</mi>
+                    </mrow>
+                </msup>
+
+                <mi>dx</mi>
+
+                <mo>=</mo>
+
+                <mfrac>
+
+                    <mn>1</mn>
+
+                    <mi>a</mi>
+
+                </mfrac>
+
+                <msup>
+
+                    <mi>e</mi>
+
+                    <mrow>
+                        <mi>a</mi>
+                        <mi>x</mi>
+                    </mrow>
+
+                </msup>
+
+                <mo>+</mo>
+
+                <mi>C</mi>
+
+            </mrow>
+
+        </math>
+
+    </div>
+
+
+    <div class="example">
+
+        <div class="example-title">
+            Worked Example
+        </div>
+
+
+        <div class="step">
+
+            <p>Find:</p>
+
+            <math display="block">
+
+                <mrow>
+
+                    <mo>∫</mo>
+
+                    <msup>
+                        <mi>e</mi>
+                        <mrow>
+                            <mn>3</mn>
+                            <mi>x</mi>
+                        </mrow>
+                    </msup>
+
+                    <mi>dx</mi>
+
+                </mrow>
+
+            </math>
+
+        </div>
+
+
+        <div class="step">
+
+            <p>
+                Here, <span class="inline-math"><math><mi>a</mi><mo>=</mo><mn>3</mn></math></span>.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <math display="block">
+
+                <mrow>
+
+                    <mo>=</mo>
+
+                    <mfrac>
+                        <mn>1</mn>
+                        <mn>3</mn>
+                    </mfrac>
+
+                    <msup>
+                        <mi>e</mi>
+                        <mrow>
+                            <mn>3</mn>
+                            <mi>x</mi>
+                        </mrow>
+                    </msup>
+
+                    <mo>+</mo>
+
+                    <mi>C</mi>
+
+                </mrow>
+
+            </math>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TRIG CYCLE
+========================= -->
+
+<section>
+
+    <h2>Recognizing Trigonometric Integrals</h2>
+
+    <p>
+        Trigonometric functions can be recognized using a simple
+        four-function cycle.
+    </p>
+
+    <div class="important-box">
+
+        <strong>Remember:</strong>
+
+        Differentiation moves <strong>clockwise</strong> around the cycle,
+        while integration moves <strong>anti-clockwise</strong>.
+
+    </div>
+
+
+    <div class="cycle-card">
+
+        <h3>The Sin–Cos Cycle</h3>
+
+        <p class="cycle-intro">
+            Choose differentiation or integration, then click a function
+            to see where it moves next.
+        </p>
+
+
+        <div class="mode-buttons">
+
+            <button
+                class="mode-button active"
+                id="differentiateButton"
+                onclick="setMode('differentiate')">
+
+                DIFFERENTIATION
+
+            </button>
+
+
+            <button
+                class="mode-button"
+                id="integrateButton"
+                onclick="setMode('integrate')">
+
+                INTEGRATION
+
+            </button>
+
+        </div>
+
+
+        <div class="direction-text" id="directionText">
+            DIFFERENTIATION → CLOCKWISE
+        </div>
+
+
+        <div class="cycle-wrapper" id="cycleWrapper">
+
+            <div class="cycle-ring"></div>
+
+
+            <div class="arrow arrow-top-right">
+                →
+            </div>
+
+            <div class="arrow arrow-bottom-right">
+                ↓
+            </div>
+
+            <div class="arrow arrow-bottom-left">
+                ←
+            </div>
+
+            <div class="arrow arrow-top-left">
+                ↑
+            </div>
+
+
+            <!-- SIN -->
+
+            <button
+                class="function-node sin-node active"
+                id="sinNode"
+                onclick="chooseFunction('sin')">
+
+                <math>
+
+                    <mrow>
+                        <mi>sin</mi>
+                        <mi>x</mi>
+                    </mrow>
+
+                </math>
+
+            </button>
+
+
+            <!-- COS -->
+
+            <button
+                class="function-node cos-node"
+                id="cosNode"
+                onclick="chooseFunction('cos')">
+
+                <math>
+
+                    <mrow>
+                        <mi>cos</mi>
+                        <mi>x</mi>
+                    </mrow>
+
+                </math>
+
+            </button>
+
+
+            <!-- -SIN -->
+
+            <button
+                class="function-node minus-sin-node"
+                id="minusSinNode"
+                onclick="chooseFunction('minusSin')">
+
+                <math>
+
+                    <mrow>
+
+                        <mo>−</mo>
+
+                        <mi>sin</mi>
+                        <mi>x</mi>
+
+                    </mrow>
+
+                </math>
+
+            </button>
+
+
+            <!-- -COS -->
+
+            <button
+                class="function-node minus-cos-node"
+                id="minusCosNode"
+                onclick="chooseFunction('minusCos')">
+
+                <math>
+
+                    <mrow>
+
+                        <mo>−</mo>
+
+                        <mi>cos</mi>
+                        <mi>x</mi>
+
+                    </mrow>
+
+                </math>
+
+            </button>
+
+
+            <!-- CENTRE -->
+
+            <div class="cycle-centre">
+
+                <small id="centreMode">
+                    DIFFERENTIATION
+                </small>
+
+                <strong id="centreDirection">
+                    CLOCKWISE
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESULT -->
+
+        <div class="cycle-result">
+
+            <div class="result-label">
+                Next function
+            </div>
+
+            <div id="cycleResult">
+
+                <math display="block">
+
+                    <mrow>
+
+                        <mi>sin</mi>
+                        <mi>x</mi>
+
+                        <mo>→</mo>
+
+                        <mi>cos</mi>
+                        <mi>x</mi>
+
+                    </mrow>
+
+                </math>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TRIG FORMULAS
+========================= -->
+
+<section>
+
+    <h2>Common Trigonometric Rules</h2>
+
+
+    <div class="formula-box">
+
+        <div class="formula-label">
+            Cosine
+        </div>
+
+        <math display="block">
+
+            <mrow>
+
+                <mo>∫</mo>
+
+                <mi>cos</mi>
+                <mo>(</mo>
+                <mi>a</mi>
+                <mi>x</mi>
+                <mo>)</mo>
+
+                <mi>dx</mi>
+
+                <mo>=</mo>
+
+                <mfrac>
+
+                    <mn>1</mn>
+                    <mi>a</mi>
+
+                </mfrac>
+
+                <mi>sin</mi>
+                <mo>(</mo>
+                <mi>a</mi>
+                <mi>x</mi>
+                <mo>)</mo>
+
+                <mo>+</mo>
+
+                <mi>C</mi>
+
+            </mrow>
+
+        </math>
+
+    </div>
+
+
+    <div class="formula-box">
+
+        <div class="formula-label">
+            Sine
+        </div>
+
+        <math display="block">
+
+            <mrow>
+
+                <mo>∫</mo>
+
+                <mi>sin</mi>
+                <mo>(</mo>
+                <mi>a</mi>
+                <mi>x</mi>
+                <mo>)</mo>
+
+                <mi>dx</mi>
+
+                <mo>=</mo>
+
+                <mo>−</mo>
+
+                <mfrac>
+
+                    <mn>1</mn>
+                    <mi>a</mi>
+
+                </mfrac>
+
+                <mi>cos</mi>
+                <mo>(</mo>
+                <mi>a</mi>
+                <mi>x</mi>
+                <mo>)</mo>
+
+                <mo>+</mo>
+
+                <mi>C</mi>
+
+            </mrow>
+
+        </math>
+
+    </div>
+
+
+    <div class="example">
+
+        <div class="example-title">
+            Worked Example
+        </div>
+
+
+        <div class="step">
+
+            <p>Find:</p>
+
+            <math display="block">
+
+                <mrow>
+
+                    <mo>∫</mo>
+
+                    <mi>sin</mi>
+                    <mo>(</mo>
+                    <mn>4</mn>
+                    <mi>x</mi>
+                    <mo>)</mo>
+
+                    <mi>dx</mi>
+
+                </mrow>
+
+            </math>
+
+        </div>
+
+
+        <div class="step">
+
+            <p>
+                The function is sine, so integration moves
+                anti-clockwise from
+                <span class="inline-math">
+                    <math>
+                        <mi>sin</mi>
+                        <mi>x</mi>
+                    </math>
+                </span>
+                to
+                <span class="inline-math">
+                    <math>
+                        <mo>−</mo>
+                        <mi>cos</mi>
+                        <mi>x</mi>
+                    </math>
+                </span>.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <math display="block">
+
+                <mrow>
+
+                    <mo>=</mo>
+
+                    <mo>−</mo>
+
+                    <mfrac>
+
+                        <mn>1</mn>
+                        <mn>4</mn>
+
+                    </mfrac>
+
+                    <mi>cos</mi>
+                    <mo>(</mo>
+                    <mn>4</mn>
+                    <mi>x</mi>
+                    <mo>)</mo>
+
+                    <mo>+</mo>
+
+                    <mi>C</mi>
+
+                </mrow>
+
+            </math>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     1/x
+========================= -->
+
+<section>
+
+    <h2>
+        Recognizing
+        <span class="inline-math">
+            <math>
+                <mfrac>
+                    <mn>1</mn>
+                    <mi>x</mi>
+                </mfrac>
+            </math>
+        </span>
+    </h2>
+
+    <p>
+        The function
+        <span class="inline-math">
+            <math>
+                <mfrac>
+                    <mn>1</mn>
+                    <mi>x</mi>
+                </mfrac>
+            </math>
+        </span>
+        is a special case.
+        We cannot use the ordinary power rule because its power is
+        <span class="inline-math">
+            <math>
+                <mi>n</mi>
+                <mo>=</mo>
+                <mo>−</mo>
+                <mn>1</mn>
+            </math>
+        </span>.
+    </p>
+
+
+    <div class="formula-box">
+
+        <div class="formula-label">
+            Special Rule
+        </div>
+
+        <math display="block">
+
+            <mrow>
+
+                <mo>∫</mo>
+
+                <mfrac>
+
+                    <mn>1</mn>
+                    <mi>x</mi>
+
+                </mfrac>
+
+                <mi>dx</mi>
+
+                <mo>=</mo>
+
+                <mi>ln</mi>
+
+                <mo>|</mo>
+
+                <mi>x</mi>
+
+                <mo>|</mo>
+
+                <mo>+</mo>
+
+                <mi>C</mi>
+
+            </mrow>
+
+        </math>
+
+    </div>
+
+
+    <div class="example">
+
+        <div class="example-title">
+            Worked Example
+        </div>
+
+
+        <div class="step">
+
+            <p>Find:</p>
+
+            <math display="block">
+
+                <mrow>
+
+                    <mo>∫</mo>
+
+                    <mfrac>
+                        <mn>1</mn>
+                        <mi>x</mi>
+                    </mfrac>
+
+                    <mi>dx</mi>
+
+                </mrow>
+
+            </math>
+
+        </div>
+
+
+        <div class="step">
+
+            <math display="block">
+
+                <mrow>
+
+                    <mo>=</mo>
+
+                    <mi>ln</mi>
+
+                    <mo>|</mo>
+                    <mi>x</mi>
+                    <mo>|</mo>
+
+                    <mo>+</mo>
+
+                    <mi>C</mi>
+
+                </mrow>
+
+            </math>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     a/(bx+d)
+========================= -->
+
+<section>
+
+    <h2>
+        Recognizing
+        <span class="inline-math">
+            <math>
+                <mfrac>
+                    <mi>a</mi>
+                    <mrow>
+                        <mi>b</mi>
+                        <mi>x</mi>
+                        <mo>+</mo>
+                        <mi>d</mi>
+                    </mrow>
+                </mfrac>
+            </math>
+        </span>
+    </h2>
+
+    <p>
+        Another important form is a constant divided by a linear
+        expression.
+    </p>
+
+
+    <div class="formula-box">
+
+        <div class="formula-label">
+            Linear Denominator Rule
+        </div>
+
+        <math display="block">
+
+            <mrow>
+
+                <mo>∫</mo>
+
+                <mfrac>
+
+                    <mi>a</mi>
+
+                    <mrow>
+
+                        <mi>b</mi>
+                        <mi>x</mi>
+
+                        <mo>+</mo>
+
+                        <mi>d</mi>
+
+                    </mrow>
+
+                </mfrac>
+
+                <mi>dx</mi>
+
+                <mo>=</mo>
+
+                <mfrac>
+
+                    <mi>a</mi>
+                    <mi>b</mi>
+
+                </mfrac>
+
+                <mi>ln</mi>
+
+                <mo>|</mo>
+
+                <mi>b</mi>
+                <mi>x</mi>
+
+                <mo>+</mo>
+
+                <mi>d</mi>
+
+                <mo>|</mo>
+
+                <mo>+</mo>
+
+                <mi>C</mi>
+
+            </mrow>
+
+        </math>
+
+    </div>
+
+
+    <div class="example">
+
+        <div class="example-title">
+            Worked Example
+        </div>
+
+
+        <div class="step">
+
+            <p>Find:</p>
+
+            <math display="block">
+
+                <mrow>
+
+                    <mo>∫</mo>
+
+                    <mfrac>
+
+                        <mn>6</mn>
+
+                        <mrow>
+
+                            <mn>2</mn>
+                            <mi>x</mi>
+
+                            <mo>+</mo>
+
+                            <mn>5</mn>
+
+                        </mrow>
+
+                    </mfrac>
+
+                    <mi>dx</mi>
+
+                </mrow>
+
+            </math>
+
+        </div>
+
+
+        <div class="step">
+
+            <p>
+                Here:
+            </p>
+
+            <math display="block">
+
+                <mrow>
+
+                    <mi>a</mi>
+                    <mo>=</mo>
+                    <mn>6</mn>
+
+                    <mo>,</mo>
+
+                    <mi>b</mi>
+                    <mo>=</mo>
+                    <mn>2</mn>
+
+                </mrow>
+
+            </math>
+
+        </div>
+
+
+        <div class="step">
+
+            <p>
+                Therefore:
+            </p>
+
+            <math display="block">
+
+                <mrow>
+
+                    <mo>=</mo>
+
+                    <mfrac>
+
+                        <mn>6</mn>
+                        <mn>2</mn>
+
+                    </mfrac>
+
+                    <mi>ln</mi>
+
+                    <mo>|</mo>
+
+                    <mn>2</mn>
+                    <mi>x</mi>
+
+                    <mo>+</mo>
+
+                    <mn>5</mn>
+
+                    <mo>|</mo>
+
+                    <mo>+</mo>
+
+                    <mi>C</mi>
+
+                </mrow>
+
+            </math>
+
+        </div>
+
+
+        <div class="step">
+
+            <math display="block">
+
+                <mrow>
+
+                    <mo>=</mo>
+
+                    <mn>3</mn>
+
+                    <mi>ln</mi>
+
+                    <mo>|</mo>
+
+                    <mn>2</mn>
+                    <mi>x</mi>
+
+                    <mo>+</mo>
+
+                    <mn>5</mn>
+
+                    <mo>|</mo>
+
+                    <mo>+</mo>
+
+                    <mi>C</mi>
+
+                </mrow>
+
+            </math>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     RECOGNITION TABLE
+========================= -->
+
+<section>
+
+    <h2>How to Recognize the Form</h2>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Function</th>
+                    <th>Recognize it as</th>
+                    <th>Use</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+
+                    <td>
+
+                        <math>
+                            <msup>
+                                <mi>e</mi>
+                                <mrow>
+                                    <mi>a</mi>
+                                    <mi>x</mi>
+                                </mrow>
+                            </msup>
+                        </math>
+
+                    </td>
+
+                    <td>
+                        Exponential
+                    </td>
+
+                    <td>
+                        Exponential rule
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        <math>
+                            <mi>cos</mi>
+                            <mo>(</mo>
+                            <mi>a</mi>
+                            <mi>x</mi>
+                            <mo>)</mo>
+                        </math>
+
+                    </td>
+
+                    <td>
+                        Cosine
+                    </td>
+
+                    <td>
+                        Trigonometric rule
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        <math>
+                            <mi>sin</mi>
+                            <mo>(</mo>
+                            <mi>a</mi>
+                            <mi>x</mi>
+                            <mo>)</mo>
+                        </math>
+
+                    </td>
+
+                    <td>
+                        Sine
+                    </td>
+
+                    <td>
+                        Trigonometric rule
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        <math>
+
+                            <mfrac>
+                                <mn>1</mn>
+                                <mi>x</mi>
+                            </mfrac>
+
+                        </math>
+
+                    </td>
+
+                    <td>
+                        Reciprocal of x
+                    </td>
+
+                    <td>
+                        Natural logarithm rule
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+
+                        <math>
+
+                            <mfrac>
+
+                                <mi>a</mi>
+
+                                <mrow>
+
+                                    <mi>b</mi>
+                                    <mi>x</mi>
+
+                                    <mo>+</mo>
+
+                                    <mi>d</mi>
+
+                                </mrow>
+
+                            </mfrac>
+
+                        </math>
+
+                    </td>
+
+                    <td>
+                        Constant over linear function
+                    </td>
+
+                    <td>
+                        Logarithm rule
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     COMMON MISTAKES
+========================= -->
+
+<section>
+
+    <h2>Common Mistakes</h2>
+
+
+    <div class="important-box">
+
+        <p>
+            <strong>1. Forgetting the extra factor.</strong>
+        </p>
+
+        <p>
+            When integrating
+            <span class="inline-math">
+                <math>
+                    <msup>
+                        <mi>e</mi>
+                        <mrow>
+                            <mi>a</mi>
+                            <mi>x</mi>
+                        </mrow>
+                    </msup>
+                </math>
+            </span>,
+            <span class="inline-math">
+                <math>
+                    <mi>sin</mi>
+                    <mo>(</mo>
+                    <mi>a</mi>
+                    <mi>x</mi>
+                    <mo>)</mo>
+                </math>
+            </span>,
+            or
+            <span class="inline-math">
+                <math>
+                    <mi>cos</mi>
+                    <mo>(</mo>
+                    <mi>a</mi>
+                    <mi>x</mi>
+                    <mo>)</mo>
+                </math>
+            </span>,
+            remember the factor
+            <span class="inline-math">
+                <math>
+                    <mfrac>
+                        <mn>1</mn>
+                        <mi>a</mi>
+                    </mfrac>
+                </math>
+            </span>.
+        </p>
+
+
+        <p>
+            <strong>2. Using the power rule for
+                <span class="inline-math">
+                    <math>
+                        <mfrac>
+                            <mn>1</mn>
+                            <mi>x</mi>
+                        </mfrac>
+                    </math>
+                </span>.
+            </strong>
+        </p>
+
+        <p>
+            The power rule does not work when
+            <span class="inline-math">
+                <math>
+                    <mi>n</mi>
+                    <mo>=</mo>
+                    <mo>−</mo>
+                    <mn>1</mn>
+                </math>
+            </span>.
+            Use the logarithm rule instead.
+        </p>
+
+
+        <p>
+            <strong>3. Forgetting \(+C\).</strong>
+        </p>
+
+        <p>
+            Always include the constant of integration when finding
+            an indefinite integral.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SUMMARY
+========================= -->
+
+<section>
+
+    <h2>Lesson Summary</h2>
+
+
+    <div class="summary-box">
+
+        <div class="summary-item">
+
+            <strong>Power:</strong>
+
+            <math>
+
+                <mrow>
+
+                    <mo>∫</mo>
+
+                    <msup>
+                        <mi>x</mi>
+                        <mi>n</mi>
+                    </msup>
+
+                    <mi>dx</mi>
+
+                    <mo>=</mo>
+
+                    <mfrac>
+
+                        <msup>
+                            <mi>x</mi>
+                            <mrow>
+                                <mi>n</mi>
+                                <mo>+</mo>
+                                <mn>1</mn>
+                            </mrow>
+                        </msup>
+
+                        <mrow>
+                            <mi>n</mi>
+                            <mo>+</mo>
+                            <mn>1</mn>
+                        </mrow>
+
+                    </mfrac>
+
+                    <mo>+</mo>
+
+                    <mi>C</mi>
+
+                </mrow>
+
+            </math>
+
+        </div>
+
+
+        <div class="summary-item">
+
+            <strong>Exponential:</strong>
+
+            <math>
+
+                <mrow>
+
+                    <mo>∫</mo>
+
+                    <msup>
+
+                        <mi>e</mi>
+
+                        <mrow>
+                            <mi>a</mi>
+                            <mi>x</mi>
+                        </mrow>
+
+                    </msup>
+
+                    <mi>dx</mi>
+
+                    <mo>=</mo>
+
+                    <mfrac>
+                        <mn>1</mn>
+                        <mi>a</mi>
+                    </mfrac>
+
+                    <msup>
+
+                        <mi>e</mi>
+
+                        <mrow>
+                            <mi>a</mi>
+                            <mi>x</mi>
+                        </mrow>
+
+                    </msup>
+
+                    <mo>+</mo>
+
+                    <mi>C</mi>
+
+                </mrow>
+
+            </math>
+
+        </div>
+
+
+        <div class="summary-item">
+
+            <strong>Sine:</strong>
+
+            <math>
+
+                <mrow>
+
+                    <mo>∫</mo>
+
+                    <mi>sin</mi>
+                    <mo>(</mo>
+                    <mi>a</mi>
+                    <mi>x</mi>
+                    <mo>)</mo>
+
+                    <mi>dx</mi>
+
+                    <mo>=</mo>
+
+                    <mo>−</mo>
+
+                    <mfrac>
+                        <mn>1</mn>
+                        <mi>a</mi>
+                    </mfrac>
+
+                    <mi>cos</mi>
+                    <mo>(</mo>
+                    <mi>a</mi>
+                    <mi>x</mi>
+                    <mo>)</mo>
+
+                    <mo>+</mo>
+
+                    <mi>C</mi>
+
+                </mrow>
+
+            </math>
+
+        </div>
+
+
+        <div class="summary-item">
+
+            <strong>Cosine:</strong>
+
+            <math>
+
+                <mrow>
+
+                    <mo>∫</mo>
+
+                    <mi>cos</mi>
+                    <mo>(</mo>
+                    <mi>a</mi>
+                    <mi>x</mi>
+                    <mo>)</mo>
+
+                    <mi>dx</mi>
+
+                    <mo>=</mo>
+
+                    <mfrac>
+                        <mn>1</mn>
+                        <mi>a</mi>
+                    </mfrac>
+
+                    <mi>sin</mi>
+                    <mo>(</mo>
+                    <mi>a</mi>
+                    <mi>x</mi>
+                    <mo>)</mo>
+
+                    <mo>+</mo>
+
+                    <mi>C</mi>
+
+                </mrow>
+
+            </math>
+
+        </div>
+
+
+        <div class="summary-item">
+
+            <strong>Reciprocal:</strong>
+
+            <math>
+
+                <mrow>
+
+                    <mo>∫</mo>
+
+                    <mfrac>
+                        <mn>1</mn>
+                        <mi>x</mi>
+                    </mfrac>
+
+                    <mi>dx</mi>
+
+                    <mo>=</mo>
+
+                    <mi>ln</mi>
+
+                    <mo>|</mo>
+                    <mi>x</mi>
+                    <mo>|</mo>
+
+                    <mo>+</mo>
+
+                    <mi>C</mi>
+
+                </mrow>
+
+            </math>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PRACTICE
+========================= -->
+
+<section class="practice-section">
+
+    <h2>Ready to Practice?</h2>
+
+    <p>
+        Test your understanding of recognizing common integrals
+        with interactive questions.
+    </p>
+
+    <a href="recognize-integrals-questions.html" class="practice-button">
+        START QUESTIONS →
+    </a>
+
+</section>
+
+
+<!-- =====================================
+     COMPLETION
+===================================== -->
+
+<section class="completion-section" id="completionSection">
+
+    <span class="party-strip"></span>
+    <span class="party-strip"></span>
+    <span class="party-strip"></span>
+    <span class="party-strip"></span>
+    <span class="party-strip"></span>
+    <span class="party-strip"></span>
+    <span class="party-strip"></span>
+    <span class="party-strip"></span>
+
+    <div class="completion-content">
+
+        <div class="completion-prompt">
+
+            <div class="completion-label">
+                LESSON 02 / 08
+            </div>
+
+            <h2>
+                Lesson complete?
+            </h2>
+
+            <p>
+                You have reached the end of the explanation.
+                Mark this lesson as complete to save your progress.
+            </p>
+
+            <button
+                class="complete-button"
+                id="completeButton"
+                type="button"
+            >
+                ✓ COMPLETE LESSON
+            </button>
+
+        </div>
+
+        <div class="completed-message">
+
+            <div class="completion-label">
+                INTEGRATION • TOPIC 02
+            </div>
+
+            <h2>
+                Congratulations!
+            </h2>
+
+            <p>
+                You completed
+                <strong>Recognize Integrals</strong>.
+                Your progress has been saved.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
 
 <footer>
-  <div class="footer-inner">
-    <div><div class="footer-brand">Edu<span>Nova</span></div><div class="footer-tag">Mathematics made clear.</div></div>
-    <div class="footer-links"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="dashboard.html">Dashboard</a></div>
-    <div class="footer-copy">© 2026 EduNova. All rights reserved.</div>
-  </div>
+
+    <a href="dashboard.html" class="logo">
+        Edu<span>Nova</span>
+    </a>
+
+    <p>
+        Mathematics made clear.
+    </p>
+
+    <p style="margin-top:12px;">
+        © 2026 EduNova. All rights reserved.
+    </p>
+
+
+<div class="policy-links" style="font-size:12px;display:flex;gap:14px;flex-wrap:wrap;margin-top:12px"><a href="terms.html" style="color:inherit;text-decoration:none">Terms of Use</a><a href="privacy.html" style="color:inherit;text-decoration:none">Privacy Policy</a></div>
 </footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+<!-- =========================
+     SUPABASE
+========================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const { createClient } = supabase;
 
-const SUPABASE_URL = "https://majvqtbortonsrgdknms.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_J3xbJWRcBIei3PLPg9GG3Q_JAjemfD_";
+    const SUPABASE_URL = "https://majvqtbortonsrgdknms.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_J3xbJWRcBIei3PLPg9GG3Q_JAjemfD_";
 
-window.eduNovaSupabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-);
-const $ = (s, root=document) => root.querySelector(s);
-const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)}
-function typeset(){if(window.MathJax?.typesetPromise) MathJax.typesetPromise()}
-$$(".solution-toggle").forEach(btn=>btn.addEventListener("click",()=>{const box=btn.nextElementSibling;box.classList.toggle("show");btn.textContent=box.classList.contains("show")?"Hide complete solution ▴":"Show complete solution ▾";typeset()}));
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
 
-let completed = new Set();
-const totalActivities = 7;
-function updateProgress(){
-  $("#scoreText").textContent=`${completed.size} of ${totalActivities} activities completed`;
-  $("#practiceProgress").style.width=`${completed.size/totalActivities*100}%`;
-  if(completed.size===totalActivities){$("#congrats").classList.add("show");makeConfetti();typeset()}
-}
-function markDone(n){completed.add(String(n));updateProgress()}
-$$(".question[data-x]").forEach(q=>{
-  $(".check-answer",q).addEventListener("click",()=>{
-    const x=Number($("input[id$='x']",q).value), y=Number($("input[id$='y']",q).value);
-    const feedback=$(".feedback",q);
-    if($("input[id$='x']",q).value.trim()==="" || $("input[id$='y']",q).value.trim()===""){feedback.textContent="Enter both values before checking.";feedback.className="feedback incorrect";return}
-    const ok=Math.abs(x-Number(q.dataset.x))<1e-9 && Math.abs(y-Number(q.dataset.y))<1e-9;
-    if(ok){feedback.textContent="Correct! Both equations are satisfied.";feedback.className="feedback correct";markDone(q.dataset.question)}
-    else{feedback.textContent="Not quite. Recheck the real-part equation and the sign in 2xy.";feedback.className="feedback incorrect"}
-  });
-});
-function setupChoice(containerId,feedbackId,solutionId,activity){
-  const container=$("#"+containerId);
-  const feedback=$("#"+feedbackId);
-  const solution=solutionId ? $("#"+solutionId) : null;
-
-  $$(".choice",container).forEach(btn=>btn.addEventListener("click",()=>{
-    $$(".choice",container).forEach(b=>b.classList.remove("selected","correct-choice"));
-    btn.classList.add("selected");
-
-    if(btn.dataset.correct==="true"){
-      btn.classList.add("correct-choice");
-      feedback.textContent="Exactly right. Your reasoning is on track.";
-      feedback.className="feedback correct";
-      if(solution) solution.classList.add("show");
-      markDone(activity);
-      typeset();
-    }else{
-      feedback.textContent="Not quite. Think about the role of i² or the meaning of a square root.";
-      feedback.className="feedback incorrect";
-      if(solution) solution.classList.remove("show");
-    }
-  }));
-}
-setupChoice("methodChoices","methodFeedback",null,"1");
-setupChoice("errorChoices","errorFeedback","errorSolution","6");
-setupChoice("oppositeChoices","oppositeFeedback","oppositeSolution","7");
-$$(".question[data-type='coeff'] .check-answer").forEach(()=>{});
-const coeffQuestion=$(".question[data-type='coeff']");
-$(".check-answer",coeffQuestion).addEventListener("click",()=>{
-  const vals=["q5a","q5b","q5c"].map(id=>$("#"+id).value.trim());
-  const feedback=$(".feedback",coeffQuestion);
-  if(vals.some(v=>v==="")){feedback.textContent="Enter all three values first.";feedback.className="feedback incorrect";return}
-  if(vals[0]==="8"&&vals[1]==="-8"&&vals[2]==="3"){feedback.textContent="Correct! You used the fact that the two roots are opposites.";feedback.className="feedback correct";markDone("5")}
-  else{feedback.textContent="Not quite. Square a − 3i first, then compare the two parts.";feedback.className="feedback incorrect"}
-});
-$("#completePractice").addEventListener("click",()=>{
-  $("#congrats").classList.add("show");
-  $("#congrats").scrollIntoView({behavior:"smooth",block:"center"});
-  makeConfetti();typeset();
-});
-function makeConfetti(){
-  const box=$("#confetti");if(box.dataset.made)return;box.dataset.made="1";
-  const colors=["#ff6b61","#ffd166","#70d6ff","#b8f2a1","#d6a5ff"];
-  for(let i=0;i<42;i++){const piece=document.createElement("i");piece.style.setProperty("--x",Math.random()*100+"%");piece.style.setProperty("--d",3+Math.random()*4+"s");piece.style.setProperty("--delay",Math.random()*-5+"s");piece.style.setProperty("--c",colors[i%colors.length]);box.appendChild(piece)}
-}
-$("#finishLesson").addEventListener("click",async()=>{
-  const btn=$("#finishLesson");btn.disabled=true;btn.textContent="Saving…";
-  const lesson={chapter:"Complex Numbers",topic_number:3,completed_at:new Date().toISOString()};
-  try{
-    // Add your existing Supabase URL, anon key and authenticated client setup here.
-    // This page intentionally does not invent credentials or mark a student complete without a valid session.
-    if(window.eduNovaSupabase){
-      const {data:{user}}=await window.eduNovaSupabase.auth.getUser();
-      if(user){
-        const {error}=await window.eduNovaSupabase.from("lesson_progress").upsert(
-          {user_id:user.id,chapter:lesson.chapter,topic_number:lesson.topic_number,completed_at:lesson.completed_at},
-          {onConflict:"user_id,chapter,topic_number"}
-        );
-        if(error) throw error;
-        toast("Lesson completion saved to your account.");
-      }else{localStorage.setItem("edunova_complex_topic_03_completed","true");toast("Completed on this device. Sign in to sync your progress.");}
-    }else{localStorage.setItem("edunova_complex_topic_03_completed","true");toast("Lesson completed on this device.");}
-    btn.textContent="Completed ✓";
-  }catch(error){console.error(error);btn.disabled=false;btn.textContent="Try saving again";toast("Could not sync progress. Your practice answers are still here.");}
-});
-window.addEventListener("scroll",()=>{
-  const max=document.documentElement.scrollHeight-window.innerHeight;
-  $("#readingProgress").style.width=(max>0?window.scrollY/max*100:0)+"%";
-  const sections=["idea","method","example","shortcut","practice"];
-  let current=sections[0];
-  for(const id of sections){if($("#"+id).getBoundingClientRect().top<170)current=id}
-  $$(".side-link").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+current));
-});
-typeset();
 </script>
+<script>
 
-  <script src="premium-access.js"></script>
+    let mode = "differentiate";
+
+    let selectedFunction = "sin";
+
+
+    /* =========================
+       CYCLE RELATIONSHIPS
+    ========================= */
+
+    const relationships = {
+
+        sin: {
+            differentiate: "cos",
+            integrate: "minusCos"
+        },
+
+        cos: {
+            differentiate: "minusSin",
+            integrate: "sin"
+        },
+
+        minusSin: {
+            differentiate: "minusCos",
+            integrate: "cos"
+        },
+
+        minusCos: {
+            differentiate: "sin",
+            integrate: "minusSin"
+        }
+
+    };
+
+
+    /* =========================
+       MATH DISPLAY
+       Returns MROW only
+    ========================= */
+
+    const mathDisplay = {
+
+        sin: `
+            <mrow>
+                <mi>sin</mi>
+                <mi>x</mi>
+            </mrow>
+        `,
+
+        cos: `
+            <mrow>
+                <mi>cos</mi>
+                <mi>x</mi>
+            </mrow>
+        `,
+
+        minusSin: `
+            <mrow>
+                <mo>−</mo>
+                <mi>sin</mi>
+                <mi>x</mi>
+            </mrow>
+        `,
+
+        minusCos: `
+            <mrow>
+                <mo>−</mo>
+                <mi>cos</mi>
+                <mi>x</mi>
+            </mrow>
+        `
+
+    };
+
+
+    /* =========================
+       SET MODE
+    ========================= */
+
+    function setMode(newMode) {
+
+        mode = newMode;
+
+
+        const differentiateButton =
+            document.getElementById("differentiateButton");
+
+        const integrateButton =
+            document.getElementById("integrateButton");
+
+        const directionText =
+            document.getElementById("directionText");
+
+        const centreMode =
+            document.getElementById("centreMode");
+
+        const centreDirection =
+            document.getElementById("centreDirection");
+
+        const cycleWrapper =
+            document.getElementById("cycleWrapper");
+
+
+        if (mode === "differentiate") {
+
+            differentiateButton.classList.add("active");
+
+            integrateButton.classList.remove("active");
+
+            directionText.textContent =
+                "DIFFERENTIATION → CLOCKWISE";
+
+            centreMode.textContent =
+                "DIFFERENTIATION";
+
+            centreDirection.textContent =
+                "CLOCKWISE";
+
+            cycleWrapper.classList.remove("integration");
+
+        }
+
+        else {
+
+            integrateButton.classList.add("active");
+
+            differentiateButton.classList.remove("active");
+
+            directionText.textContent =
+                "INTEGRATION → ANTI-CLOCKWISE";
+
+            centreMode.textContent =
+                "INTEGRATION";
+
+            centreDirection.textContent =
+                "ANTI-CLOCKWISE";
+
+            cycleWrapper.classList.add("integration");
+
+        }
+
+
+        updateResult();
+
+    }
+
+
+    /* =========================
+       CHOOSE FUNCTION
+    ========================= */
+
+    function chooseFunction(functionName) {
+
+        selectedFunction = functionName;
+
+
+        document
+            .querySelectorAll(".function-node")
+            .forEach(function(node) {
+
+                node.classList.remove("active");
+
+            });
+
+
+        const ids = {
+
+            sin: "sinNode",
+
+            cos: "cosNode",
+
+            minusSin: "minusSinNode",
+
+            minusCos: "minusCosNode"
+
+        };
+
+
+        document
+            .getElementById(ids[functionName])
+            .classList.add("active");
+
+
+        updateResult();
+
+    }
+
+
+    /* =========================
+       UPDATE RESULT
+    ========================= */
+
+    function updateResult() {
+
+        const nextFunction =
+            relationships[selectedFunction][mode];
+
+
+        document.getElementById("cycleResult").innerHTML = `
+
+            <math display="block">
+
+                <mrow>
+
+                    ${mathDisplay[selectedFunction]}
+
+                    <mo>→</mo>
+
+                    ${mathDisplay[nextFunction]}
+
+                </mrow>
+
+            </math>
+
+        `;
+
+    }
+
+
+    /* =========================
+       INITIAL STATE
+    ========================= */
+
+    chooseFunction("sin");
+
+
+    /* =========================
+       FIX INLINE MATHEMATICS
+    ========================= */
+
+    document.querySelectorAll("p, h2").forEach(function(element) {
+
+        element.innerHTML = element.innerHTML.replace(
+            /\\\((.*?)\\\)/g,
+            function(match, content) {
+
+                if (content === "+C") {
+                    return "+C";
+                }
+
+                return match;
+
+            }
+        );
+
+    });
+
+</script>
+<script>
+
+    /* =========================================
+       LESSON COMPLETION
+    ========================================= */
+
+    const LESSON_CHAPTER = "Integration";
+    const LESSON_TOPIC_NUMBER = 2;
+
+
+    async function checkLessonCompletion() {
+
+        const {
+            data: { user }
+        } = await supabaseClient.auth.getUser();
+
+
+        if (!user) {
+            return;
+        }
+
+
+        const { data, error } = await supabaseClient
+            .from("lesson_progress")
+            .select("completed_at")
+            .eq("user_id", user.id)
+            .eq("chapter", LESSON_CHAPTER)
+            .eq("topic_number", LESSON_TOPIC_NUMBER)
+            .maybeSingle();
+
+
+        if (error) {
+
+            console.error(
+                "Progress check error:",
+                error
+            );
+
+            return;
+        }
+
+
+        if (data) {
+
+            showCompletedState();
+
+        }
+
+    }
+
+
+    async function completeLesson() {
+
+        const button =
+            document.getElementById("completeButton");
+
+
+        button.disabled = true;
+
+        button.textContent = "SAVING...";
+
+
+        const {
+            data: { user }
+        } = await supabaseClient.auth.getUser();
+
+
+        if (!user) {
+
+            button.disabled = false;
+
+            button.textContent =
+                "✓ COMPLETE LESSON";
+
+            alert("Please log in before completing this lesson.");
+
+            return;
+
+        }
+
+
+        const { error } = await supabaseClient
+            .from("lesson_progress")
+            .upsert(
+                {
+                    user_id: user.id,
+                    chapter: LESSON_CHAPTER,
+                    topic_number: LESSON_TOPIC_NUMBER,
+                    completed_at: new Date().toISOString()
+                },
+                {
+                    onConflict:
+                        "user_id,chapter,topic_number"
+                }
+            );
+
+
+        if (error) {
+
+            console.error(
+                "Lesson completion error:",
+                error
+            );
+
+            button.disabled = false;
+
+            button.textContent =
+                "✓ COMPLETE LESSON";
+
+            alert(
+                "Something went wrong while saving your progress."
+            );
+
+            return;
+
+        }
+
+
+        showCompletedState();
+
+    }
+
+
+    function showCompletedState() {
+
+        const section =
+            document.getElementById("completionSection");
+
+        const button =
+            document.getElementById("completeButton");
+
+
+        section.classList.add("completed");
+
+        button.disabled = true;
+
+        button.textContent =
+            "✓ LESSON COMPLETED";
+
+    }
+
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        () => {
+
+            const completeButton =
+                document.getElementById("completeButton");
+
+
+            if (completeButton) {
+
+                completeButton.addEventListener(
+                    "click",
+                    completeLesson
+                );
+
+            }
+
+
+            checkLessonCompletion();
+
+        }
+    );
+
+</script>
+    <script src="premium-access.js"></script>
 <script src="assets/js/content-protection.js"></script>
+    
 </body>
+
 </html>
