@@ -1,0 +1,2184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071B20">
+
+<meta name="description" content="Learn how to standardise normally distributed variables, calculate probabilities and find unknown values.">
+
+<title>EduNova | Non-standardised Variables</title>
+
+<link rel="icon" type="image/png" href="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']],
+    displayMath: [['\\[','\\]']]
+  },
+  svg: {
+    fontCache: 'global'
+  },
+  options: {
+    skipHtmlTags: ['script','noscript','style','textarea','pre','code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+:root {
+  --ocean: #071B20;
+  --deep: #0B292F;
+  --deep2: #103B42;
+  --teal: #398C83;
+  --bright: #69C4B5;
+  --soft: #B9E2D9;
+  --mist: #E5F2EF;
+  --ink: #10272A;
+  --muted: #64777A;
+  --white: #FFFFFF;
+  --line: #DDEAE7;
+  --green: #287D58;
+  --red: #B94A43;
+  --paper: #F5F9F8;
+  --shadow: 0 14px 40px rgba(7,27,32,.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.75;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* NAVIGATION */
+
+nav {
+  height: 75px;
+  padding: 0 7%;
+  background: var(--ocean);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 800;
+  color: #191919;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #e52b20;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-right a {
+  color: #D4E8E4;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-right a:hover {
+  color: var(--bright);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 390px;
+  padding: 80px 8% 95px;
+  background:
+    radial-gradient(circle at 80% 30%, rgba(57,140,131,.23), transparent 35%),
+    linear-gradient(125deg, #071B20, #0B292F 55%, #103B42);
+  position: relative;
+  overflow: hidden;
+  color: white;
+}
+
+.hero-content {
+  max-width: 850px;
+  position: relative;
+  z-index: 3;
+  animation: heroEnter 1s ease both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--bright);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 25px;
+  height: 2px;
+  background: var(--bright);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.14;
+  max-width: 760px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: var(--bright);
+}
+
+.hero p {
+  max-width: 620px;
+  color: #C6DCD8;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.hero-decoration {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  width: 260px;
+  height: 260px;
+  transform: translateY(-50%);
+  border: 1px solid rgba(105,196,181,.25);
+  border-radius: 50%;
+  animation: rotate 30s linear infinite;
+}
+
+.hero-decoration::before,
+.hero-decoration::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(105,196,181,.3);
+  border-radius: 50%;
+}
+
+.hero-decoration::before {
+  inset: 25px;
+}
+
+.hero-decoration::after {
+  inset: 55px;
+}
+
+.orbit {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  background: var(--bright);
+  border-radius: 50%;
+  top: 30px;
+  left: 45px;
+  box-shadow: 0 0 20px var(--bright);
+}
+
+.hero-formula {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  color: var(--soft);
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+/* PROGRESS */
+
+.progress-area {
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 0 25px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.progress-track {
+  height: 7px;
+  background: #DCE9E6;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg,var(--teal),var(--bright));
+  border-radius: 20px;
+  transition: width .7s ease;
+}
+
+/* MAIN */
+
+main {
+  max-width: 1050px;
+  padding: 0 25px 80px;
+  margin: auto;
+}
+
+.section {
+  margin-top: 50px;
+  animation: sectionEnter .7s ease both;
+}
+
+.section-label {
+  color: var(--teal);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(27px,4vw,36px);
+  line-height: 1.3;
+  margin-bottom: 20px;
+  color: var(--ocean);
+}
+
+.section h3 {
+  font-size: 19px;
+  margin: 25px 0 12px;
+  color: var(--deep);
+}
+
+.section p {
+  color: #455B5E;
+  margin: 13px 0;
+}
+
+.math-box {
+  background: var(--mist);
+  border: 1px solid #C8E3DC;
+  border-radius: 15px;
+  padding: 25px;
+  margin: 22px 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.math-box .MathJax {
+  font-size: 110% !important;
+}
+
+.note {
+  background: white;
+  border-left: 4px solid var(--teal);
+  padding: 18px 21px;
+  border-radius: 0 12px 12px 0;
+  margin: 22px 0;
+  box-shadow: 0 5px 20px rgba(7,27,32,.04);
+}
+
+.note strong {
+  color: var(--deep);
+}
+
+.example {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 25px;
+  margin: 25px 0;
+  box-shadow: 0 8px 25px rgba(7,27,32,.035);
+}
+
+.example-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--teal);
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.example-number {
+  width: 30px;
+  height: 30px;
+  background: var(--mist);
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+}
+
+.step {
+  border-left: 2px solid #B9DDD4;
+  padding: 4px 0 4px 18px;
+  margin: 20px 0;
+}
+
+.step strong {
+  color: var(--deep);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.step p {
+  margin: 5px 0;
+}
+
+.diagram-card {
+  background: var(--ocean);
+  border-radius: 18px;
+  padding: 25px;
+  margin: 25px 0;
+  color: white;
+  overflow: hidden;
+}
+
+.diagram-card h3 {
+  color: var(--soft);
+  margin-top: 0;
+}
+
+.diagram-card p {
+  color: #C5DBD6;
+}
+
+.curve-svg {
+  width: 100%;
+  max-width: 700px;
+  display: block;
+  margin: 12px auto;
+}
+
+.curve-fill {
+  fill: rgba(105,196,181,.23);
+  stroke: none;
+}
+
+.curve-line {
+  fill: none;
+  stroke: #69C4B5;
+  stroke-width: 3;
+}
+
+.axis-line {
+  stroke: #9BBDB7;
+  stroke-width: 1.5;
+}
+
+.axis-label {
+  fill: #D1E8E2;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+}
+
+.formula-caption {
+  color: var(--soft);
+  text-align: center;
+  font-size: 13px;
+}
+
+/* CHECKPOINTS */
+
+.checkpoint {
+  background: #F0F7F5;
+  border: 1px solid #D6E9E3;
+  padding: 24px;
+  border-radius: 16px;
+  margin: 28px 0;
+}
+
+.checkpoint-title {
+  color: var(--teal);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.option-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.option {
+  border: 1px solid #D8E5E1;
+  background: white;
+  padding: 12px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+  font-size: 14px;
+  transition: .2s;
+}
+
+.option:hover {
+  border-color: var(--teal);
+  background: #F6FBF9;
+}
+
+.option:disabled {
+  cursor: default;
+  opacity: .85;
+}
+
+.option.correct {
+  border-color: var(--green);
+  background: #E5F4EB;
+  color: #216342;
+}
+
+.option.wrong {
+  border-color: var(--red);
+  background: #FBEDEC;
+  color: #9C3732;
+}
+
+.feedback {
+  display: none;
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.feedback.show {
+  display: block;
+}
+
+.feedback.good {
+  color: var(--green);
+}
+
+.feedback.bad {
+  color: var(--red);
+}
+
+/* REFERENCE TABLE */
+
+.reference-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 25px;
+  margin: 25px 0;
+  box-shadow: var(--shadow);
+}
+
+.table-intro {
+  margin-bottom: 20px;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.decision-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.decision-table th {
+  background: var(--deep);
+  color: white;
+  padding: 17px 13px;
+  font-weight: 700;
+}
+
+.decision-table th:first-child {
+  border-radius: 10px 0 0 0;
+}
+
+.decision-table th:last-child {
+  border-radius: 0 10px 0 0;
+}
+
+.decision-table td {
+  padding: 17px 13px;
+  border-bottom: 1px solid var(--line);
+  color: #344E50;
+}
+
+.decision-table tbody tr:nth-child(even) {
+  background: #F0F7F5;
+}
+
+.decision-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sign-positive {
+  color: var(--green) !important;
+  font-weight: 800;
+}
+
+.sign-negative {
+  color: var(--red) !important;
+  font-weight: 800;
+}
+
+/* RECAP */
+
+.recap {
+  background: linear-gradient(130deg,var(--ocean),var(--deep2));
+  color: white;
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 45px;
+}
+
+.recap h2 {
+  color: var(--soft);
+}
+
+.recap ul {
+  padding-left: 22px;
+}
+
+.recap li {
+  color: #D1E4E0;
+  margin: 12px 0;
+}
+
+/* COMPLETION */
+
+.completion {
+  display: none;
+  position: relative;
+  overflow: hidden;
+  margin-top: 55px;
+  padding: 55px 25px;
+  text-align: center;
+  background: linear-gradient(135deg,#0B292F,#103B42);
+  border-radius: 22px;
+  color: white;
+}
+
+.completion.show {
+  display: block;
+  animation: completionEnter .8s ease both;
+}
+
+.completion h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(30px,5vw,43px);
+  color: white;
+  margin-bottom: 12px;
+}
+
+.completion p {
+  color: #C6DFD9;
+  max-width: 540px;
+  margin: 10px auto 22px;
+}
+
+.party-icon {
+  font-size: 47px;
+  margin-bottom: 15px;
+  animation: partyBounce 2s ease-in-out infinite;
+}
+
+.confetti {
+  position: absolute;
+  width: 9px;
+  height: 17px;
+  top: -25px;
+  border-radius: 2px;
+  animation: confettiFall 3.5s linear infinite;
+  pointer-events: none;
+}
+
+.practice-button {
+  display: none;
+  background: var(--bright);
+  color: var(--ocean);
+  text-decoration: none;
+  font-weight: 800;
+  padding: 15px 28px;
+  border-radius: 11px;
+  margin-top: 15px;
+  transition: .25s;
+  box-shadow: 0 8px 25px rgba(105,196,181,.2);
+}
+
+.practice-button.show {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.practice-button:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.complete-button {
+  display: block;
+  margin: 35px auto 0;
+  border: none;
+  background: var(--teal);
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 16px 30px;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.complete-button:hover {
+  background: var(--deep2);
+  transform: translateY(-2px);
+}
+
+.complete-button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.save-message {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--ocean);
+  text-align: center;
+  padding: 35px 20px;
+  color: #AFCBC5;
+  font-size: 13px;
+}
+
+footer strong {
+  color: var(--bright);
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 12px;
+}
+
+.footer-links a {
+  color: #B9D1CB;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+/* ANIMATIONS */
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sectionEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rotate {
+  to { transform: translateY(-50%) rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%,100% { opacity: .7; }
+  50% { opacity: 1; }
+}
+
+@keyframes completionEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes partyBounce {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-9px) rotate(5deg); }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(500px) rotate(650deg);
+    opacity: 0;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+  nav {
+    padding: 0 5%;
+    height: 67px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .nav-right {
+    gap: 10px;
+  }
+
+  .nav-right a {
+    font-size: 11px;
+  }
+
+  .hero {
+    padding: 65px 7% 75px;
+    min-height: 340px;
+  }
+
+  .hero-decoration {
+    opacity: .25;
+    right: -100px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  main {
+    padding: 0 16px 55px;
+  }
+
+  .progress-area {
+    padding: 0 17px;
+  }
+
+  .section {
+    margin-top: 38px;
+  }
+
+  .example,
+  .reference-card {
+    padding: 19px;
+  }
+
+  .diagram-card {
+    padding: 18px;
+  }
+
+  .completion {
+    padding: 45px 18px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html" class="logo"><span>Edu</span>Nova</a>
+
+  <div class="nav-right">
+    <a href="normal-distribution.html">← Chapter 08</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">Chapter 08 · Topic 03</div>
+
+    <h1>
+      Non-standardised
+      <span>Variables</span>
+    </h1>
+
+    <p>
+      A normal variable does not always have a mean of zero
+      or a standard deviation of one. In this lesson, we'll
+      discover how to transform it into a standard normal
+      variable and use what we already know to solve
+      probability problems.
+    </p>
+
+  </div>
+
+  <div class="hero-decoration">
+    <div class="orbit"></div>
+    <div class="hero-formula">Z</div>
+  </div>
+
+</section>
+
+<!-- PROGRESS -->
+
+<div class="progress-area">
+
+  <div class="progress-info">
+    <span>Lesson progress</span>
+    <span id="progressText">0% completed</span>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+</div>
+
+<main>
+
+<!-- SECTION 1 -->
+
+<section class="section">
+
+  <div class="section-label">01 · Building the idea</div>
+
+  <h2>Why do we need standardisation?</h2>
+
+  <p>
+    In the previous lessons, we studied the standard normal
+    distribution. It has two special properties:
+  </p>
+
+  <div class="math-box">
+    \[
+    Z\sim N(0,1)
+    \]
+    \[
+    \text{Mean}=0
+    \qquad
+    \text{Standard deviation}=1
+    \]
+  </div>
+
+  <p>
+    This made it possible to use the standard normal table
+    to calculate probabilities.
+  </p>
+
+  <p>
+    However, not every normally distributed variable has
+    these same properties.
+  </p>
+
+  <p>
+    For example, suppose the heights of a particular
+    population follow a normal distribution with a mean
+    of 170 cm and a standard deviation of 8 cm.
+  </p>
+
+  <div class="math-box">
+    \[
+    X\sim N(170,8^2)
+    \]
+  </div>
+
+  <p>
+    Clearly, this variable does not have a mean of zero
+    or a standard deviation of one.
+  </p>
+
+  <p>
+    So, how can we use the standard normal table when
+    our variable follows a different normal distribution?
+  </p>
+
+  <div class="note">
+    <strong>The key idea:</strong>
+    Instead of changing the probabilities, we transform
+    the values of the variable so that we can work with
+    the standard normal distribution.
+  </div>
+
+</section>
+
+<!-- SECTION 2 -->
+
+<section class="section">
+
+  <div class="section-label">02 · Understanding the distance</div>
+
+  <h2>How far is a value from the mean?</h2>
+
+  <p>
+    Before introducing the formula, let's understand
+    what we actually want to measure.
+  </p>
+
+  <p>
+    Consider the distribution:
+  </p>
+
+  <div class="math-box">
+    \[
+    X\sim N(170,8^2)
+    \]
+  </div>
+
+  <p>
+    Suppose we want to examine a value of 186.
+    Its distance from the mean is:
+  </p>
+
+  <div class="math-box">
+    \[
+    186-170=16
+    \]
+  </div>
+
+  <p>
+    This tells us that 186 is 16 units above the mean.
+    But is 16 a large or small distance?
+  </p>
+
+  <p>
+    We need to compare this distance with the standard
+    deviation, which tells us the scale of variation
+    in the distribution.
+  </p>
+
+  <p>
+    Since the standard deviation is 8:
+  </p>
+
+  <div class="math-box">
+    \[
+    \frac{16}{8}=2
+    \]
+  </div>
+
+  <p>
+    Therefore, 186 is two standard deviations above
+    the mean.
+  </p>
+
+  <div class="diagram-card">
+
+    <h3>Visualising the distance</h3>
+
+    <p>
+      Each interval represents one standard deviation.
+    </p>
+
+    <svg viewBox="0 0 700 205" class="curve-svg">
+
+      <line x1="55" y1="130" x2="645" y2="130" class="axis-line"/>
+
+      <path d="M55 130 C130 130 180 110 240 48 C280 8 320 8 350 48 C410 110 460 130 645 130"
+        fill="none" stroke="#69C4B5" stroke-width="3"/>
+
+      <line x1="350" y1="35" x2="350" y2="135" stroke="#FFFFFF" stroke-dasharray="4 4"/>
+      <line x1="440" y1="93" x2="440" y2="135" stroke="#69C4B5" stroke-dasharray="4 4"/>
+      <line x1="530" y1="125" x2="530" y2="135" stroke="#69C4B5" stroke-dasharray="4 4"/>
+
+      <circle cx="350" cy="35" r="4" fill="#FFFFFF"/>
+      <circle cx="440" cy="93" r="5" fill="#69C4B5"/>
+      <circle cx="530" cy="125" r="5" fill="#69C4B5"/>
+
+      <text x="350" y="155" text-anchor="middle" class="axis-label">170</text>
+      <text x="440" y="155" text-anchor="middle" class="axis-label">178</text>
+      <text x="530" y="155" text-anchor="middle" class="axis-label">186</text>
+
+      <text x="350" y="177" text-anchor="middle" class="axis-label">Mean</text>
+      <text x="440" y="177" text-anchor="middle" class="axis-label">+1σ</text>
+      <text x="530" y="177" text-anchor="middle" class="axis-label">+2σ</text>
+
+    </svg>
+
+    <div class="formula-caption">
+      186 is two standard deviations above the mean.
+    </div>
+
+  </div>
+
+  <p>
+    This comparison gives us a useful way to describe
+    any value: we measure its distance from the mean
+    in standard deviation units.
+  </p>
+
+  <div class="note">
+    A value above the mean has a positive distance.
+    A value below the mean has a negative distance.
+    A value equal to the mean has a distance of zero.
+  </div>
+
+</section>
+
+<!-- CHECKPOINT 1 -->
+
+<div class="checkpoint" id="check1">
+
+  <div class="checkpoint-title">Quick understanding check 01</div>
+
+  <p>
+    A normal distribution has a mean of 50 and a
+    standard deviation of 5. A value is 60.
+    How many standard deviations above the mean is it?
+  </p>
+
+  <div class="option-list">
+
+    <button class="option" onclick="checkAnswer(1,0,this)">
+      A. One standard deviation
+    </button>
+
+    <button class="option" onclick="checkAnswer(1,1,this)">
+      B. Two standard deviations
+    </button>
+
+    <button class="option" onclick="checkAnswer(1,2,this)">
+      C. Three standard deviations
+    </button>
+
+  </div>
+
+  <div class="feedback" id="feedback1"></div>
+
+</div>
+
+<!-- SECTION 3 -->
+
+<section class="section">
+
+  <div class="section-label">03 · The standardisation formula</div>
+
+  <h2>Introducing the z-score</h2>
+
+  <p>
+    We can express the distance of any value from
+    the mean, measured in standard deviation units,
+    using a single mathematical expression.
+  </p>
+
+  <div class="math-box">
+    \[
+    \boxed{z=\frac{x-\mu}{\sigma}}
+    \]
+  </div>
+
+  <p>Where:</p>
+
+  <div class="note">
+    <p><strong>\(x\)</strong>: the value we are examining.</p>
+    <p><strong>\(\mu\)</strong>: the mean of the original distribution.</p>
+    <p><strong>\(\sigma\)</strong>: the standard deviation of the original distribution.</p>
+    <p><strong>\(z\)</strong>: the number of standard deviations the value is from the mean.</p>
+  </div>
+
+  <p>
+    Notice that we subtract the mean first. This gives
+    the distance from the centre. We then divide by
+    the standard deviation to express that distance
+    in standard deviation units.
+  </p>
+
+  <p>
+    We can now use this idea to transform the original
+    variable into a new variable, \(Z\).
+  </p>
+
+  <div class="math-box">
+    \[
+    \boxed{Z=\frac{X-\mu}{\sigma}}
+    \]
+  </div>
+
+  <p>
+    If \(X\) follows a normal distribution with mean
+    \(\mu\) and standard deviation \(\sigma\), then
+    the transformed variable follows the standard
+    normal distribution:
+  </p>
+
+  <div class="math-box">
+    \[
+    Z\sim N(0,1)
+    \]
+  </div>
+
+  <div class="note">
+    <strong>Important:</strong>
+    Standardisation does not change the probability
+    associated with an event. It simply expresses the
+    same event using the standard normal variable.
+  </div>
+
+</section>
+
+<!-- SECTION 4 -->
+
+<section class="section">
+
+  <div class="section-label">04 · Applying the formula</div>
+
+  <h2>Standardising a variable</h2>
+
+  <p>
+    Let's return to our original distribution and
+    see how the formula works.
+  </p>
+
+  <div class="example">
+
+    <div class="example-heading">
+      <span class="example-number">1</span>
+      Worked example
+    </div>
+
+    <p>
+      A variable \(X\) follows a normal distribution
+      with mean 170 and standard deviation 8.
+      Find the standardised value corresponding to
+      \(X=186\).
+    </p>
+
+    <div class="step">
+      <strong>Step 1: Identify the information.</strong>
+      \[
+      \mu=170,\quad \sigma=8,\quad x=186
+      \]
+    </div>
+
+    <div class="step">
+      <strong>Step 2: Apply the standardisation formula.</strong>
+      \[
+      z=\frac{x-\mu}{\sigma}
+      \]
+      \[
+      z=\frac{186-170}{8}
+      \]
+    </div>
+
+    <div class="step">
+      <strong>Step 3: Simplify.</strong>
+      \[
+      z=\frac{16}{8}=2
+      \]
+    </div>
+
+    <div class="math-box">
+      \[
+      \boxed{z=2}
+      \]
+    </div>
+
+    <p>
+      The value 186 is two standard deviations
+      above the mean.
+    </p>
+
+  </div>
+
+  <div class="example">
+
+    <div class="example-heading">
+      <span class="example-number">2</span>
+      Worked example
+    </div>
+
+    <p>
+      A variable \(X\) follows a normal distribution
+      with mean 80 and standard deviation 10.
+      Find the standardised value corresponding
+      to \(X=65\).
+    </p>
+
+    <div class="step">
+      <strong>Step 1: Identify the information.</strong>
+      \[
+      \mu=80,\quad \sigma=10,\quad x=65
+      \]
+    </div>
+
+    <div class="step">
+      <strong>Step 2: Substitute.</strong>
+      \[
+      z=\frac{65-80}{10}
+      \]
+    </div>
+
+    <div class="step">
+      <strong>Step 3: Simplify.</strong>
+      \[
+      z=\frac{-15}{10}=-1.5
+      \]
+    </div>
+
+    <div class="math-box">
+      \[
+      \boxed{z=-1.5}
+      \]
+    </div>
+
+    <p>
+      The negative sign tells us that 65 is
+      1.5 standard deviations below the mean.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- CHECKPOINT 2 -->
+
+<div class="checkpoint" id="check2">
+
+  <div class="checkpoint-title">Quick understanding check 02</div>
+
+  <p>
+    If a value is below the mean of a normal
+    distribution, what can we say about its z-score?
+  </p>
+
+  <div class="option-list">
+
+    <button class="option" onclick="checkAnswer(2,0,this)">
+      A. It is positive.
+    </button>
+
+    <button class="option" onclick="checkAnswer(2,1,this)">
+      B. It is negative.
+    </button>
+
+    <button class="option" onclick="checkAnswer(2,2,this)">
+      C. It is always zero.
+    </button>
+
+  </div>
+
+  <div class="feedback" id="feedback2"></div>
+
+</div>
+
+<!-- SECTION 5 -->
+
+<section class="section">
+
+  <div class="section-label">05 · Using the standard normal table</div>
+
+  <h2>Calculating probabilities</h2>
+
+  <p>
+    Now that we can standardise a variable, we can
+    use the standard normal table introduced in the
+    previous lesson.
+  </p>
+
+  <p>
+    The most important connection is that the
+    probability remains the same after standardisation.
+  </p>
+
+  <div class="math-box">
+    \[
+    P(X<a)=P\left(Z<\frac{a-\mu}{\sigma}\right)
+    \]
+  </div>
+
+  <p>
+    Similarly:
+  </p>
+
+  <div class="math-box">
+    \[
+    P(X>a)=P\left(Z>\frac{a-\mu}{\sigma}\right)
+    \]
+  </div>
+
+  <p>
+    Let's see how this works through an example.
+  </p>
+
+  <div class="example">
+
+    <div class="example-heading">
+      <span class="example-number">3</span>
+      Worked example
+    </div>
+
+    <p>
+      A variable \(X\) follows the distribution
+      \(N(100,15^2)\). Find:
+    </p>
+
+    <p>
+      \[
+      P(X<115)
+      \]
+    </p>
+
+    <div class="step">
+      <strong>Step 1: Standardise the value.</strong>
+      \[
+      z=\frac{115-100}{15}
+      \]
+      \[
+      z=1
+      \]
+    </div>
+
+    <div class="step">
+      <strong>Step 2: Rewrite the probability.</strong>
+      \[
+      P(X<115)=P(Z<1)
+      \]
+    </div>
+
+    <div class="step">
+      <strong>Step 3: Use the standard normal table.</strong>
+
+      From the standard normal cumulative probability
+      table:
+      \[
+      P(Z<1)=0.8413
+      \]
+    </div>
+
+    <div class="math-box">
+      \[
+      \boxed{P(X<115)=0.8413}
+      \]
+    </div>
+
+    <p>
+      Therefore, the probability that \(X\) is less
+      than 115 is 0.8413.
+    </p>
+
+  </div>
+
+  <div class="diagram-card">
+
+    <h3>Understanding the probability</h3>
+
+    <p>
+      The shaded area represents the probability
+      to the left of \(z=1\).
+    </p>
+
+    <svg viewBox="0 0 700 225" class="curve-svg">
+
+      <defs>
+        <clipPath id="leftArea">
+          <rect x="0" y="0" width="480" height="200"/>
+        </clipPath>
+      </defs>
+
+      <path d="M45 165 C120 165 175 145 225 80 C275 15 325 15 375 80 C425 145 480 165 655 165"
+        class="curve-line"/>
+
+      <path d="M45 165 C120 165 175 145 225 80 C275 15 325 15 375 80 C425 145 480 165 655 165 L655 165 L45 165 Z"
+        fill="rgba(105,196,181,.25)" clip-path="url(#leftArea)"/>
+
+      <line x1="45" y1="165" x2="655" y2="165" class="axis-line"/>
+
+      <line x1="480" y1="128" x2="480" y2="170"
+        stroke="#FFFFFF" stroke-dasharray="4 4"/>
+
+      <text x="480" y="190" text-anchor="middle" class="axis-label">z = 1</text>
+      <text x="350" y="120" text-anchor="middle" class="axis-label">0.8413</text>
+
+    </svg>
+
+    <div class="formula-caption">
+      The area to the left of z = 1 is 0.8413.
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SECTION 6 -->
+
+<section class="section">
+
+  <div class="section-label">06 · More probability situations</div>
+
+  <h2>When the inequality changes</h2>
+
+  <p>
+    The standardisation formula remains the same.
+    What changes is the region of the normal curve
+    that represents the required probability.
+  </p>
+
+  <h3>Case 1: Probability above a value</h3>
+
+  <div class="example">
+
+    <div class="example-heading">
+      Worked example
+    </div>
+
+    <p>
+      If \(X\sim N(100,15^2)\), find:
+      \[
+      P(X>115)
+      \]
+    </p>
+
+    <div class="step">
+      <strong>Step 1: Standardise.</strong>
+      \[
+      z=\frac{115-100}{15}=1
+      \]
+    </div>
+
+    <div class="step">
+      <strong>Step 2: Rewrite the probability.</strong>
+      \[
+      P(X>115)=P(Z>1)
+      \]
+    </div>
+
+    <div class="step">
+      <strong>Step 3: Use the complement.</strong>
+      Since the table gives the cumulative probability:
+      \[
+      P(Z>1)=1-P(Z<1)
+      \]
+      \[
+      =1-0.8413
+      \]
+    </div>
+
+    <div class="math-box">
+      \[
+      \boxed{P(X>115)=0.1587}
+      \]
+    </div>
+
+  </div>
+
+  <h3>Case 2: Probability between two values</h3>
+
+  <div class="example">
+
+    <div class="example-heading">
+      Worked example
+    </div>
+
+    <p>
+      If \(X\sim N(100,15^2)\), find:
+      \[
+      P(85<X<115)
+      \]
+    </p>
+
+    <div class="step">
+      <strong>Step 1: Standardise both boundaries.</strong>
+      \[
+      z_1=\frac{85-100}{15}=-1
+      \]
+      \[
+      z_2=\frac{115-100}{15}=1
+      \]
+    </div>
+
+    <div class="step">
+      <strong>Step 2: Rewrite the probability.</strong>
+      \[
+      P(85<X<115)=P(-1<Z<1)
+      \]
+    </div>
+
+    <div class="step">
+      <strong>Step 3: Find the area between the boundaries.</strong>
+      \[
+      P(-1<Z<1)=P(Z<1)-P(Z<-1)
+      \]
+      \[
+      =0.8413-0.1587
+      \]
+    </div>
+
+    <div class="math-box">
+      \[
+      \boxed{P(85<X<115)=0.6826}
+      \]
+    </div>
+
+    <p>
+      This means that approximately 68.26% of the
+      distribution lies between one standard deviation
+      below and one standard deviation above the mean.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- SECTION 7 -->
+
+<section class="section">
+
+  <div class="section-label">07 · Working backwards</div>
+
+  <h2>Finding an unknown value</h2>
+
+  <p>
+    So far, we have been given a value of \(X\)
+    and calculated its corresponding z-score.
+  </p>
+
+  <p>
+    But what happens when a question gives us a
+    probability and asks us to find the original
+    value instead?
+  </p>
+
+  <p>
+    We simply reverse the standardisation process.
+  </p>
+
+  <p>
+    Starting with:
+  </p>
+
+  <div class="math-box">
+    \[
+    z=\frac{x-\mu}{\sigma}
+    \]
+  </div>
+
+  <p>
+    Multiply both sides by \(\sigma\):
+  </p>
+
+  <div class="math-box">
+    \[
+    z\sigma=x-\mu
+    \]
+  </div>
+
+  <p>
+    Then add \(\mu\):
+  </p>
+
+  <div class="math-box">
+    \[
+    \boxed{x=\mu+z\sigma}
+    \]
+  </div>
+
+  <div class="note">
+    This expression allows us to return from a
+    standardised value to the original variable.
+  </div>
+
+  <div class="example">
+
+    <div class="example-heading">
+      Worked example
+    </div>
+
+    <p>
+      A variable \(X\) follows \(N(100,15^2)\).
+      Find the value \(a\) such that:
+      \[
+      P(X<a)=0.8413
+      \]
+    </p>
+
+    <div class="step">
+      <strong>Step 1: Identify the probability.</strong>
+      From the standard normal table:
+      \[
+      P(Z<1)=0.8413
+      \]
+      Therefore:
+      \[
+      z=1
+      \]
+    </div>
+
+    <div class="step">
+      <strong>Step 2: Use the reverse formula.</strong>
+      \[
+      a=\mu+z\sigma
+      \]
+      \[
+      a=100+(1)(15)
+      \]
+    </div>
+
+    <div class="math-box">
+      \[
+      \boxed{a=115}
+      \]
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CHECKPOINT 3 -->
+
+<div class="checkpoint" id="check3">
+
+  <div class="checkpoint-title">Quick understanding check 03</div>
+
+  <p>
+    A variable has mean 40 and standard deviation 4.
+    Its standardised value is \(z=-2\).
+    What is the original value?
+  </p>
+
+  <div class="option-list">
+
+    <button class="option" onclick="checkAnswer(3,0,this)">
+      A. 48
+    </button>
+
+    <button class="option" onclick="checkAnswer(3,1,this)">
+      B. 32
+    </button>
+
+    <button class="option" onclick="checkAnswer(3,2,this)">
+      C. 36
+    </button>
+
+  </div>
+
+  <div class="feedback" id="feedback3"></div>
+
+</div>
+
+<!-- SECTION 8 -->
+
+<section class="section">
+
+  <div class="section-label">08 · Your reference guide</div>
+
+  <h2>The z-score decision table</h2>
+
+  <p>
+    When a question gives you a probability and asks
+    you to find the corresponding z-score, it is
+    important to identify the correct probability
+    to look up and the sign of the z-score.
+  </p>
+
+  <p>
+    The following table brings the four situations
+    together in one place.
+  </p>
+
+  <div class="reference-card">
+
+    <div class="table-intro">
+      <div class="section-label">Quick reference</div>
+      <h3>Choosing the correct z-score</h3>
+      <p>
+        Use this table when working backwards from
+        a given probability.
+      </p>
+    </div>
+
+    <div class="table-scroll">
+
+      <table class="decision-table">
+
+        <thead>
+          <tr>
+            <th>Question Type</th>
+            <th>Probability (\(P\))</th>
+            <th>Action</th>
+            <th>\(z\)-score result</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>\(P(X < a)\)</td>
+            <td>\(>0.5\)</td>
+            <td>Look up \((P)\) directly</td>
+            <td class="sign-positive">Positive</td>
+          </tr>
+
+          <tr>
+            <td>\(P(X < a)\)</td>
+            <td>\(<0.5\)</td>
+            <td>Look up \((1 - P)\)</td>
+            <td class="sign-negative">Negative</td>
+          </tr>
+
+          <tr>
+            <td>\(P(X > a)\)</td>
+            <td>\(<0.5\)</td>
+            <td>Look up \((1 - P)\)</td>
+            <td class="sign-positive">Positive</td>
+          </tr>
+
+          <tr>
+            <td>\(P(X > a)\)</td>
+            <td>\(>0.5\)</td>
+            <td>Look up \((P)\) directly</td>
+            <td class="sign-negative">Negative</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <div class="note">
+    <strong>How to use it:</strong>
+    First identify the inequality in the question.
+    Then compare the given probability with 0.5.
+    Finally, follow the corresponding action and
+    determine the sign of the z-score.
+  </div>
+
+  <p>
+    Remember that a probability of exactly 0.5
+    corresponds to a z-score of zero.
+  </p>
+
+  <div class="math-box">
+    \[
+    P(Z<0)=0.5
+    \]
+  </div>
+
+</section>
+
+<!-- RECAP -->
+
+<section class="recap">
+
+  <div class="section-label">09 · Before you finish</div>
+
+  <h2>What have we learned?</h2>
+
+  <ul>
+    <li>
+      A normally distributed variable does not
+      necessarily have a mean of zero or a
+      standard deviation of one.
+    </li>
+
+    <li>
+      Standardisation measures the distance of
+      a value from the mean in standard deviation
+      units.
+    </li>
+
+    <li>
+      The standardisation formula is:
+      \[
+      Z=\frac{X-\mu}{\sigma}
+      \]
+    </li>
+
+    <li>
+      The transformed variable follows
+      \(N(0,1)\).
+    </li>
+
+    <li>
+      Probabilities remain unchanged when we
+      standardise a variable.
+    </li>
+
+    <li>
+      We can reverse the process using:
+      \[
+      x=\mu+z\sigma
+      \]
+    </li>
+
+    <li>
+      Your z-score decision table helps organise
+      the four probability situations when finding
+      unknown z-scores.
+    </li>
+  </ul>
+
+</section>
+
+<!-- COMPLETION BUTTON -->
+
+<button class="complete-button" id="completeButton" onclick="completeLesson()">
+  Complete Lesson ✓
+</button>
+
+<div class="save-message" id="saveMessage">
+  Complete the lesson to unlock your practice questions.
+</div>
+
+<!-- CONGRATULATIONS -->
+
+<section class="completion" id="completion">
+
+  <div class="party-icon">🎉</div>
+
+  <div class="section-label">Chapter 08 · Final Topic</div>
+
+  <h2>You did it!</h2>
+
+  <p>
+    You've reached the end of Non-standardised Variables
+    and completed all three topics of the Normal
+    Distribution chapter. Your mathematical journey
+    continues with practice!
+  </p>
+
+  <a href="non-standardised-variable-practice.html"
+     class="practice-button"
+     id="practiceButton">
+    Start Practice <span>→</span>
+  </a>
+
+</section>
+
+</main>
+
+<footer>
+  <strong>Mathematics made clear.</strong>
+
+  <div class="footer-links">
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+</footer>
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="premium-access.js"></script>
+
+<script src="assets/js/content-protection.js"></script>
+
+<script>
+
+/* LESSON SETTINGS */
+
+const LESSON = {
+  chapter: "Normal Distribution",
+  topic_number: 3,
+  storageKey: "edunova_normal_distribution_topic_03_completed"
+};
+
+/* PROGRESS */
+
+function updateProgress() {
+  const completed = localStorage.getItem(LESSON.storageKey) === "true";
+
+  const fill = document.getElementById("progressFill");
+  const text = document.getElementById("progressText");
+
+  if (completed) {
+    fill.style.width = "100%";
+    text.textContent = "100% completed";
+  } else {
+    fill.style.width = "0%";
+    text.textContent = "0% completed";
+  }
+}
+
+/* INTERACTIVE CHECKPOINTS */
+
+const answers = {
+  1: {
+    correct: 1,
+    explanation: "Correct! (60 - 50) / 5 = 2 standard deviations."
+  },
+  2: {
+    correct: 1,
+    explanation: "Correct! A value below the mean has a negative z-score."
+  },
+  3: {
+    correct: 1,
+    explanation: "Correct! x = 40 + (-2 × 4) = 32."
+  }
+};
+
+function checkAnswer(question, selected, button) {
+
+  const data = answers[question];
+  const feedback = document.getElementById("feedback" + question);
+  const options = button.parentElement.querySelectorAll(".option");
+
+  if (feedback.classList.contains("show")) return;
+
+  options.forEach(option => option.disabled = true);
+
+  if (selected === data.correct) {
+
+    button.classList.add("correct");
+    feedback.textContent = data.explanation;
+    feedback.className = "feedback show good";
+
+  } else {
+
+    button.classList.add("wrong");
+
+    options[data.correct].classList.add("correct");
+
+    feedback.textContent =
+      "Not quite. The correct answer is highlighted above. " +
+      data.explanation;
+
+    feedback.className = "feedback show bad";
+  }
+}
+
+/* CONFETTI */
+
+function createConfetti() {
+
+  const container = document.getElementById("completion");
+
+  if (container.dataset.confettiCreated === "true") return;
+
+  container.dataset.confettiCreated = "true";
+
+  const colors = [
+    "#69C4B5",
+    "#F4D35E",
+    "#FF7B72",
+    "#A78BFA",
+    "#FFFFFF",
+    "#80D6C5"
+  ];
+
+  for (let i = 0; i < 65; i++) {
+
+    const piece = document.createElement("span");
+
+    piece.className = "confetti";
+
+    piece.style.left = Math.random() * 100 + "%";
+    piece.style.background =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    piece.style.animationDelay = Math.random() * 3 + "s";
+    piece.style.animationDuration = (2.5 + Math.random() * 2) + "s";
+
+    container.appendChild(piece);
+  }
+}
+
+/* COMPLETION DISPLAY */
+
+function showCompletion() {
+
+  document.getElementById("completion").classList.add("show");
+
+  document.getElementById("practiceButton").classList.add("show");
+
+  document.getElementById("completeButton").style.display = "none";
+
+  document.getElementById("saveMessage").textContent =
+    "Your lesson completion has been saved.";
+
+  createConfetti();
+
+  updateProgress();
+}
+
+/* SUPABASE SAVE */
+
+async function saveLessonProgress() {
+
+  try {
+
+    const client = window.eduNovaSupabase;
+
+    if (!client) {
+      console.warn("EduNova Supabase client is unavailable.");
+      return false;
+    }
+
+    const { data: { user }, error: userError } =
+      await client.auth.getUser();
+
+    if (userError || !user) {
+      console.warn("No authenticated student session.");
+      return false;
+    }
+
+    const { error } = await client
+      .from("lesson_progress")
+      .upsert(
+        {
+          user_id: user.id,
+          chapter: LESSON.chapter,
+          topic_number: LESSON.topic_number,
+          completed_at: new Date().toISOString()
+        },
+        {
+          onConflict: "user_id,chapter,topic_number"
+        }
+      );
+
+    if (error) {
+      console.error("Progress save error:", error);
+      return false;
+    }
+
+    return true;
+
+  } catch (error) {
+
+    console.error("Progress saving failed:", error);
+    return false;
+
+  }
+}
+
+/* COMPLETE LESSON */
+
+async function completeLesson() {
+
+  const button = document.getElementById("completeButton");
+  const message = document.getElementById("saveMessage");
+
+  if (localStorage.getItem(LESSON.storageKey) === "true") {
+    showCompletion();
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Saving your progress...";
+
+  // Local fallback first
+  localStorage.setItem(LESSON.storageKey, "true");
+
+  const saved = await saveLessonProgress();
+
+  if (saved) {
+
+    message.textContent = "Your progress has been saved successfully.";
+
+  } else {
+
+    message.textContent =
+      "Your completion is saved on this device. " +
+      "Online progress synchronisation was unavailable.";
+
+  }
+
+  showCompletion();
+}
+
+/* RESTORE COMPLETED STATE */
+
+function restoreLesson() {
+
+  if (localStorage.getItem(LESSON.storageKey) === "true") {
+    showCompletion();
+  } else {
+    updateProgress();
+  }
+}
+
+/* INITIALISE */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  restoreLesson();
+
+  if (window.MathJax && window.MathJax.typesetPromise) {
+    window.MathJax.typesetPromise();
+  }
+
+});
+
+</script>
+
+</body>
+</html>
