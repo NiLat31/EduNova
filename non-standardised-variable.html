@@ -698,21 +698,22 @@ main {
 .site-footer {
   background: #071B20;
   padding: 30px 6%;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 20px;
   color: #AFCBC5;
   font-size: 12px;
+  gap: 20px;
 }
 
 .footer-left {
-  text-align: right;
+  text-align: left;
 }
-  
+
 .footer-center {
-  display: flex;
-  justify-content: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .footer-links {
@@ -732,9 +733,9 @@ main {
 }
 
 .footer-right {
-  text-align: left;
+  text-align: right;
 }
-  
+
 .footer-logo {
   font-family: 'Playfair Display', serif;
   font-size: 25px;
@@ -747,7 +748,7 @@ main {
   color: #69C4B5;
 }
 
-.footer-right p {
+.footer-left p {
   color: #69C4B5;
   font-size: 12px;
   margin-top: 2px;
@@ -755,22 +756,18 @@ main {
 
 @media(max-width:650px) {
   .site-footer {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 17px;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer-center {
+    position: static;
+    transform: none;
   }
 
   .footer-left,
   .footer-right {
     text-align: center;
-  }
-
-  .footer-center {
-    order: 2;
-  }
-
-  .footer-right {
-    order: 3;
   }
 }
 /* ANIMATIONS */
