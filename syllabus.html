@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e52b20">
+
+<meta name="description" content="Access the official Grade 12 Advanced Mathematics syllabus through EduNova.">
+
+<title>EduNova | Grade 12 Advanced Mathematics Syllabus</title>
+
+<link rel="icon" type="image/png" href="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #e52b20;
+  --red-dark: #b91f18;
+  --red-soft: #fff0ee;
+  --ink: #191919;
+  --muted: #737373;
+  --paper: #f7f7f8;
+  --white: #ffffff;
+  --line: #e9e9ec;
+  --shadow: 0 15px 45px rgba(25,25,25,.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* NAVIGATION */
+
+nav {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 5;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 800;
+  color: var(--red);
+  text-decoration: none;
+}
+
+.back-link {
+  color: #555;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.back-link:hover {
+  color: var(--red);
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #171717, #302020 65%, #571c19);
+  color: white;
+  padding: 85px 8% 95px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  right: -100px;
+  top: -190px;
+  animation: rotate 22s linear infinite;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(229,43,32,.45);
+  border-radius: 50%;
+  right: 70px;
+  bottom: -210px;
+  animation: rotate 18s linear infinite reverse;
+}
+
+.hero-content {
+  max-width: 850px;
+  position: relative;
+  z-index: 2;
+  animation: appear .9s ease both;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffaaa3;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: var(--red);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 66px);
+  line-height: 1.13;
+  margin-bottom: 20px;
+  max-width: 760px;
+}
+
+.hero h1 span {
+  color: #ff7770;
+}
+
+.hero p {
+  max-width: 610px;
+  color: #d3d3d3;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* MAIN */
+
+main {
+  max-width: 1150px;
+  margin: -35px auto 80px;
+  padding: 0 25px;
+  position: relative;
+  z-index: 3;
+}
+
+.document-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: appear 1s ease both;
+}
+
+.document-header {
+  padding: 28px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.document-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pdf-icon {
+  width: 52px;
+  height: 58px;
+  border-radius: 12px;
+  background: var(--red-soft);
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.document-info h2 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.document-info p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 19px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .25s;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: white;
+  border: 1px solid var(--red);
+}
+
+.btn-primary:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: white;
+  color: #333;
+  border: 1px solid var(--line);
+}
+
+.btn-secondary:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* PDF VIEWER */
+
+.viewer-wrapper {
+  padding: 22px;
+  background: #eeeeef;
+}
+
+.pdf-viewer {
+  width: 100%;
+  height: 850px;
+  border: none;
+  border-radius: 8px;
+  background: white;
+  display: block;
+}
+
+.viewer-note {
+  text-align: center;
+  padding: 17px 15px;
+  color: #777;
+  font-size: 12px;
+  background: white;
+  border-top: 1px solid var(--line);
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  color: #777;
+  font-size: 13px;
+}
+
+footer strong {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.footer-links {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+}
+
+.footer-links a {
+  color: #777;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.footer-links a:hover {
+  color: var(--red);
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+  nav {
+    padding: 0 5%;
+    height: 66px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .hero {
+    padding: 65px 7% 80px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  main {
+    padding: 0 12px;
+    margin-top: -25px;
+  }
+
+  .document-header {
+    padding: 22px 18px;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions .btn {
+    flex: 1;
+  }
+
+  .viewer-wrapper {
+    padding: 8px;
+  }
+
+  .pdf-viewer {
+    height: 650px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html" class="logo">EduNova</a>
+  <a href="index.html" class="back-link">← Back to EduNova</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Academic Resources</div>
+
+    <h1>
+      Grade 12 Syllabus
+      <span>Advanced Mathematics</span>
+    </h1>
+
+    <p>
+      Explore the official syllabus for Grade 12 Advanced Mathematics.
+      Access the document below to review the curriculum and its
+      academic requirements.
+    </p>
+  </div>
+</section>
+
+<main>
+
+  <section class="document-card">
+
+    <div class="document-header">
+
+      <div class="document-info">
+        <div class="pdf-icon">PDF</div>
+
+        <div>
+          <h2>Grade 12 Syllabus - Advanced Mathematics</h2>
+          <p>Official syllabus document</p>
+        </div>
+      </div>
+
+      <div class="actions">
+
+        <a
+          href="assets/syllabus/Math%20syllabus%20.pdf"
+          download="Grade_12_Advanced_Mathematics_Syllabus.pdf"
+          class="btn btn-primary">
+          ↓ Download PDF
+        </a>
+
+        <a
+          href="assets/syllabus/Math%20syllabus%20.pdf"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-secondary">
+          ↗ Open PDF
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="viewer-wrapper">
+
+      <iframe
+        class="pdf-viewer"
+        src="assets/syllabus/Math%20syllabus%20.pdf#toolbar=1&navpanes=0"
+        title="Grade 12 Advanced Mathematics Syllabus"
+        loading="lazy">
+      </iframe>
+
+      <div class="viewer-note">
+        If the document does not appear, use the Open PDF or Download PDF button above.
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <strong>Mathematics made clear.</strong>
+
+  <div class="footer-links">
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+</footer>
+
+</body>
+</html>
