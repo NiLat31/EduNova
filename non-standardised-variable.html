@@ -90,12 +90,12 @@ nav {
   font-family: 'Playfair Display', serif;
   font-size: 29px;
   font-weight: 800;
-  color: #191919;
+  color: #FFFFFF;
   text-decoration: none;
 }
 
 .logo span {
-  color: #e52b20;
+  color: #69C4B5;
 }
 
 .nav-right {
@@ -695,35 +695,84 @@ main {
 
 /* FOOTER */
 
-footer {
-  background: var(--ocean);
-  text-align: center;
-  padding: 35px 20px;
+.site-footer {
+  background: #071B20;
+  padding: 30px 6%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 20px;
   color: #AFCBC5;
-  font-size: 13px;
+  font-size: 12px;
 }
 
-footer strong {
-  color: var(--bright);
+.footer-left {
+  text-align: left;
+}
+
+.footer-center {
+  display: flex;
+  justify-content: center;
 }
 
 .footer-links {
   display: flex;
   justify-content: center;
   gap: 25px;
-  margin-top: 12px;
 }
 
 .footer-links a {
   color: #B9D1CB;
   text-decoration: none;
-  font-size: 12px;
+  transition: .2s;
 }
 
 .footer-links a:hover {
-  color: white;
+  color: #69C4B5;
 }
 
+.footer-right {
+  text-align: right;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 800;
+  color: white;
+  text-decoration: none;
+}
+
+.footer-logo span {
+  color: #69C4B5;
+}
+
+.footer-right p {
+  color: #69C4B5;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+@media(max-width:650px) {
+  .site-footer {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 17px;
+  }
+
+  .footer-left,
+  .footer-right {
+    text-align: center;
+  }
+
+  .footer-center {
+    order: 2;
+  }
+
+  .footer-right {
+    order: 3;
+  }
+}
 /* ANIMATIONS */
 
 @keyframes heroEnter {
@@ -1925,13 +1974,26 @@ footer strong {
 
 </main>
 
-<footer>
-  <strong>Mathematics made clear.</strong>
+<footer class="site-footer">
 
-  <div class="footer-links">
-    <a href="terms.html">Terms</a>
-    <a href="privacy.html">Privacy</a>
+  <div class="footer-left">
+    <p>© 2026 EduNova. All rights reserved.</p>
   </div>
+
+  <div class="footer-center">
+    <div class="footer-links">
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+
+  <div class="footer-right">
+    <a href="index.html" class="footer-logo">
+      <span>Edu</span>Nova
+    </a>
+    <p>Mathematics made clear.</p>
+  </div>
+
 </footer>
 
 <!-- SUPABASE -->
