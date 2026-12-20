@@ -152,6 +152,42 @@ a:focus-visible {
     color: white;
 }
 
+/* STUDENT XP BALANCE */
+.xp-nav-link {
+    min-height: 38px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(229,43,32,.32);
+    background: rgba(229,43,32,.075);
+    color: #f3d5a0;
+    text-decoration: none;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    white-space: nowrap;
+    transition: background .25s, border-color .25s, transform .25s;
+}
+
+.xp-nav-link:hover {
+    background: rgba(229,43,32,.17);
+    border-color: rgba(229,43,32,.7);
+    transform: translateY(-1px);
+}
+
+.xp-coin {
+    color: #f4bd55;
+    font-size: 16px;
+    line-height: 1;
+    filter: drop-shadow(0 0 7px rgba(244,189,85,.35));
+}
+
+#xpBalance {
+    color: white;
+    font-variant-numeric: tabular-nums;
+}
+
 .logout {
     padding: 12px 17px;
     border: 1px solid rgba(255,255,255,.22);
@@ -1408,6 +1444,17 @@ body.loading .page-content {
         letter-spacing: .8px;
     }
 
+    .xp-nav-link {
+        min-height: 34px;
+        padding: 0 8px;
+        gap: 5px;
+        font-size: 8px;
+    }
+
+    .xp-coin {
+        font-size: 14px;
+    }
+
     .logout {
         padding: 11px 12px;
         font-size: 8px;
@@ -2053,6 +2100,10 @@ body.loading .page-content {
     <div class="nav">
         <a class="nav-link" href="index.html">← HOME</a>
         <a class="nav-link" href="feedback.html">FEEDBACK</a>
+        <a class="xp-nav-link" href="leaderboard.html" aria-label="Your XP balance and Hall of Scholars">
+            <span class="xp-coin" aria-hidden="true">◉</span>
+            <span id="xpBalance" aria-live="polite">… XP</span>
+        </a>
         <button class="logout" id="logoutButton" type="button" onclick="logout()">
             LOG OUT ↗
         </button>
@@ -2668,6 +2719,34 @@ function hideLoading() {
 
 const loadingStartedAt = Date.now();
 
+/* =========================================
+   STUDENT XP BALANCE
+========================================= */
+
+async function loadXpBalance() {
+    const balanceElement = document.getElementById("xpBalance");
+    if (!balanceElement) return;
+
+    const { data, error } = await supabaseClient.rpc(
+        "get_my_edunova_xp"
+    );
+
+    if (error) {
+        console.error("Could not load XP balance:", error);
+        balanceElement.textContent = "XP";
+        balanceElement.title = "Your XP balance is temporarily unavailable.";
+        return;
+    }
+
+    const totalXp = Number(data ?? 0);
+
+    balanceElement.textContent =
+        `${new Intl.NumberFormat().format(totalXp)} XP`;
+
+    balanceElement.title =
+        `You have earned ${totalXp.toLocaleString()} experience points.`;
+}
+
 async function detectCountry() {
     try {
         const response = await fetch(
@@ -2795,6 +2874,9 @@ async function checkSession() {
             usernameElement.textContent =
                 student.username || "Student";
         }
+
+        /* Load the signed-in student's XP total from the secure RPC. */
+        await loadXpBalance();
 
         /* Premium status remains database-controlled. */
 
